@@ -5,24 +5,40 @@ import React, { useState, useEffect } from "react";
 export interface FormSubmissionItem {
   _id: string;
   formName?: string;
+  leadSource?: string;
+  chatSessionId?: string;
   pageUrl?: string;
   visitorName?: string;
   visitorPhone?: string;
   visitorEmail?: string;
   service?: string;
+  estimatedPrice?: string;
+  address?: string;
+  preferredDate?: string;
+  preferredTime?: string;
+  additionalDetails?: string;
+  transcriptSnippet?: string;
   message?: string;
   replyTo?: string;
   fields?: { label: string; value: string }[];
   photos?: { url: string; fileName?: string }[];
   deliveredTo?: string;
   emailDelivered?: boolean;
+  customerEmailDelivered?: boolean;
   status?: "new" | "contacted" | "booked" | "archived" | string;
   isRead?: boolean;
   notes?: string;
   createdAt?: string;
 }
 
+export function isAiChatLead(item: FormSubmissionItem): boolean {
+  if (item.leadSource === "ai_chat") return true;
+  if (/ai chat|ai lead/i.test(item.formName || "")) return true;
+  return false;
+}
+
 export function isQuoteBookingLead(item: FormSubmissionItem): boolean {
+  if (isAiChatLead(item)) return false;
   if (/quote|booking/i.test(item.formName || "")) return true;
   if (
     (item.fields || []).some((f) =>
@@ -71,7 +87,7 @@ export default function AdminFormSubmissionsPanel({
   onFlash,
 }: {
   items: FormSubmissionItem[];
-  mode?: "all" | "quotes";
+  mode?: "all" | "quotes" | "ai_leads";
   onRefresh: () => Promise<void>;
   onFlash: (type: "ok" | "err", text: string) => void;
 }) {
@@ -82,11 +98,14 @@ export default function AdminFormSubmissionsPanel({
   const [savingNotes, setSavingNotes] = useState(false);
 
   const isQuoteMode = mode === "quotes";
+  const isAiMode = mode === "ai_leads";
 
   const filtered = items.filter((item) => {
     const st = item.status || "new";
     if (statusFilter === "quotes") {
       if (!isQuoteBookingLead(item)) return false;
+    } else if (statusFilter === "ai_leads") {
+      if (!isAiChatLead(item)) return false;
     } else if (statusFilter !== "all" && st !== statusFilter) {
       return false;
     }
@@ -94,9 +113,9 @@ export default function AdminFormSubmissionsPanel({
       const q = search.toLowerCase();
       const hay = `${item.visitorName || ""} ${item.visitorEmail || ""} ${
         item.visitorPhone || ""
-      } ${item.service || ""} ${item.formName || ""} ${item.message || ""} ${(
-        item.fields || []
-      )
+      } ${item.service || ""} ${item.address || ""} ${item.formName || ""} ${
+        item.message || ""
+      } ${(item.fields || [])
         .map((f) => `${f.label} ${f.value}`)
         .join(" ")}`.toLowerCase();
       if (!hay.includes(q)) return false;
@@ -179,22 +198,30 @@ export default function AdminFormSubmissionsPanel({
   const contactedCount = items.filter((i) => i.status === "contacted").length;
   const bookedCount = items.filter((i) => i.status === "booked").length;
 
-  const filterButtons = isQuoteMode
-    ? ["all", "new", "contacted", "booked", "archived"]
-    : ["all", "quotes", "new", "contacted", "booked", "archived"];
+  const filterButtons =
+    isQuoteMode || isAiMode
+      ? ["all", "new", "contacted", "booked", "archived"]
+      : ["all", "ai_leads", "quotes", "new", "contacted", "booked", "archived"];
 
+  const activeIsAi = active ? isAiChatLead(active) : false;
   const activeIsQuote = active ? isQuoteBookingLead(active) : false;
   const activeEstimatedTotal = active
-    ? getFieldValue(active, /estimated total/i)
+    ? active.estimatedPrice || getFieldValue(active, /estimated total|estimated price/i)
     : "";
   const activeQuoteBreakdown = active
     ? getFieldValue(active, /quote breakdown/i)
     : "";
   const activePrefDate = active
-    ? getFieldValue(active, /preferred date/i)
+    ? active.preferredDate || getFieldValue(active, /preferred date/i)
     : "";
   const activePrefTime = active
-    ? getFieldValue(active, /preferred time/i)
+    ? active.preferredTime || getFieldValue(active, /preferred time/i)
+    : "";
+  const activeAddress = active
+    ? active.address || getFieldValue(active, /service address|address/i)
+    : "";
+  const activeAdditional = active
+    ? active.additionalDetails || getFieldValue(active, /additional details/i)
     : "";
 
   return (
@@ -203,13 +230,19 @@ export default function AdminFormSubmissionsPanel({
       <div className="nlh-adm-forms-kpis">
         <div className="nlh-adm-forms-kpi">
           <span>
-            {isQuoteMode ? "Total Quote Bookings" : "Total Submissions"}
+            {isAiMode
+              ? "Total AI Chat Leads"
+              : isQuoteMode
+                ? "Total Quote Bookings"
+                : "Total Submissions"}
           </span>
           <strong>{items.length}</strong>
         </div>
         <div className="nlh-adm-forms-kpi is-orange">
           <span>
-            {isQuoteMode ? "New / Needs Confirmation" : "New / Needs Follow-up"}
+            {isAiMode || isQuoteMode
+              ? "New / Needs Confirmation"
+              : "New / Needs Follow-up"}
           </span>
           <strong>{newCount}</strong>
         </div>
@@ -230,18 +263,22 @@ export default function AdminFormSubmissionsPanel({
             <div className="nlh-adm-chat-live-pill">
               <span className="nlh-adm-chat-live-dot" aria-hidden="true" />
               <span>
-                {isQuoteMode
-                  ? "Instant Quote Bookings Live"
-                  : "Website Forms Synced Live"}
+                {isAiMode
+                  ? "AI Chat Appointments Synced Live"
+                  : isQuoteMode
+                    ? "Instant Quote Bookings Live"
+                    : "Website Forms Synced Live"}
               </span>
             </div>
             <input
               type="search"
               className="nlh-adm-chat-search"
               placeholder={
-                isQuoteMode
-                  ? "Search customer, phone, service, total..."
-                  : "Search name, phone, email, service..."
+                isAiMode
+                  ? "Search customer, phone, service, address..."
+                  : isQuoteMode
+                    ? "Search customer, phone, service, total..."
+                    : "Search name, phone, email, service..."
               }
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -258,7 +295,9 @@ export default function AdminFormSubmissionsPanel({
                 >
                   {st === "quotes"
                     ? "Quotes"
-                    : st.charAt(0).toUpperCase() + st.slice(1)}
+                    : st === "ai_leads"
+                      ? "AI Leads"
+                      : st.charAt(0).toUpperCase() + st.slice(1)}
                 </button>
               ))}
             </div>
@@ -268,14 +307,18 @@ export default function AdminFormSubmissionsPanel({
             {filtered.length === 0 ? (
               <div className="nlh-adm-chat-empty-list">
                 <strong>
-                  {isQuoteMode
-                    ? "No quote bookings yet"
-                    : "No form submissions found"}
+                  {isAiMode
+                    ? "No AI chat leads yet"
+                    : isQuoteMode
+                      ? "No quote bookings yet"
+                      : "No form submissions found"}
                 </strong>
                 <p>
-                  {isQuoteMode
-                    ? "When a visitor adds services on /quote and submits the Book Online Now form, their full quote and contact details appear right here."
-                    : "Whenever a visitor submits any Contact, Estimate, or Quote Booking form on your website, it appears right here immediately."}
+                  {isAiMode
+                    ? "When a visitor asks the Live Chat AI to book an appointment or request a callback, their full booking details, email alert & chat transcript appear right here."
+                    : isQuoteMode
+                      ? "When a visitor adds services on /quote and submits the Book Online Now form, their full quote and contact details appear right here."
+                      : "Whenever a visitor submits any Contact, Estimate, AI Chat Appointment, or Quote Booking form on your website, it appears right here immediately."}
                 </p>
               </div>
             ) : (
@@ -283,10 +326,14 @@ export default function AdminFormSubmissionsPanel({
                 const isSelected = item._id === active?._id;
                 const st = item.status || "new";
                 const isUnread = !item.isRead || st === "new";
+                const itemIsAi = isAiChatLead(item);
                 const itemIsQuote = isQuoteBookingLead(item);
-                const estTotal = itemIsQuote
-                  ? getFieldValue(item, /estimated total/i)
-                  : "";
+                const estTotal = itemIsAi
+                  ? item.estimatedPrice ||
+                    getFieldValue(item, /estimated price/i)
+                  : itemIsQuote
+                    ? getFieldValue(item, /estimated total/i)
+                    : "";
                 const selectedSvcs = itemIsQuote
                   ? getFieldValue(item, /selected services/i)
                   : "";
@@ -324,10 +371,16 @@ export default function AdminFormSubmissionsPanel({
                             {estTotal.split(" ")[0]}
                           </span>
                         ) : null}
-                        <span className="nlh-adm-form-tag">
-                          {itemIsQuote
-                            ? "Quote Booking"
-                            : item.formName || "Website Form"}
+                        <span
+                          className={
+                            itemIsAi ? "nlh-adm-ai-lead-tag" : "nlh-adm-form-tag"
+                          }
+                        >
+                          {itemIsAi
+                            ? "AI Chat Lead"
+                            : itemIsQuote
+                              ? "Quote Booking"
+                              : item.formName || "Website Form"}
                         </span>
                       </div>
                     </div>
@@ -342,17 +395,21 @@ export default function AdminFormSubmissionsPanel({
           {!active ? (
             <div className="nlh-adm-chat-placeholder">
               <div className="nlh-adm-chat-placeholder-icon" aria-hidden="true">
-                {isQuoteMode ? "📋" : "📥"}
+                {isAiMode ? "✨" : isQuoteMode ? "📋" : "📥"}
               </div>
               <h3>
-                {isQuoteMode
-                  ? "Instant Quote Bookings Inbox"
-                  : "Website Form Submissions Inbox"}
+                {isAiMode
+                  ? "AI Chat Leads & Appointments Inbox"
+                  : isQuoteMode
+                    ? "Instant Quote Bookings Inbox"
+                    : "Website Form Submissions Inbox"}
               </h3>
               <p>
-                {isQuoteMode
-                  ? "Select any quote booking on the left to review the selected handyman tasks, flat-rate total, preferred schedule, and homeowner contact info."
-                  : "Select any lead from the left to inspect all submitted details, call or email the homeowner, update booking status, and add notes."}
+                {isAiMode
+                  ? "Select any AI-booked appointment on the left to inspect the requested service, preferred schedule, service address, lockbox/coupon notes, and full chat transcript."
+                  : isQuoteMode
+                    ? "Select any quote booking on the left to review the selected handyman tasks, flat-rate total, preferred schedule, and homeowner contact info."
+                    : "Select any lead from the left to inspect all submitted details, call or email the homeowner, update booking status, and add notes."}
               </p>
             </div>
           ) : (
@@ -430,7 +487,68 @@ export default function AdminFormSubmissionsPanel({
                       ? `Delivered to ${active.deliveredTo || "email"}`
                       : "Saved in Dashboard"}
                   </span>
+                  {active.customerEmailDelivered && (
+                    <span>
+                      <strong>Customer Confirmation:</strong> Sent
+                    </span>
+                  )}
                 </div>
+
+                {/* Highlighted AI Chat Appointment Summary Card */}
+                {activeIsAi && (
+                  <div className="nlh-adm-quote-summary-card">
+                    <div className="nlh-adm-quote-summary-head">
+                      <div>
+                        <span className="nlh-adm-quote-summary-eyebrow">
+                          AI Live Chat Appointment Lead
+                        </span>
+                        <h4>{active.service || "Handyman Appointment Request"}</h4>
+                      </div>
+                      {activeEstimatedTotal && (
+                        <div className="nlh-adm-quote-summary-total">
+                          <span>Estimated Price</span>
+                          <strong>{activeEstimatedTotal}</strong>
+                        </div>
+                      )}
+                    </div>
+
+                    {(activePrefDate || activePrefTime || activeAddress) && (
+                      <div className="nlh-adm-quote-schedule-bar">
+                        {activePrefDate && (
+                          <span>
+                            <strong>Preferred Date:</strong> {activePrefDate}
+                          </span>
+                        )}
+                        {activePrefTime && (
+                          <span>
+                            <strong>Preferred Time:</strong> {activePrefTime}
+                          </span>
+                        )}
+                        {activeAddress && (
+                          <span>
+                            <strong>Address:</strong> {activeAddress}
+                          </span>
+                        )}
+                      </div>
+                    )}
+
+                    {activeAdditional && (
+                      <div className="nlh-adm-ai-lead-notes-strip">
+                        <strong>Additional Details / Codes:</strong>{" "}
+                        {activeAdditional}
+                      </div>
+                    )}
+
+                    {active.transcriptSnippet && (
+                      <details className="nlh-adm-ai-transcript">
+                        <summary>View AI Chat Conversation Transcript</summary>
+                        <pre className="nlh-adm-quote-breakdown-pre">
+                          {active.transcriptSnippet}
+                        </pre>
+                      </details>
+                    )}
+                  </div>
+                )}
 
                 {/* Highlighted Instant Quote Breakdown Card (for Quote Bookings) */}
                 {activeIsQuote && (activeEstimatedTotal || activeQuoteBreakdown) && (

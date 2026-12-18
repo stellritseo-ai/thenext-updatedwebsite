@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: true,
+  serverExternalPackages: ['unpdf', 'mammoth'],
   images: {
     unoptimized: true,
     remotePatterns: [

@@ -10,6 +10,7 @@ import AdminLiveChatPanel, {
 import AdminPopupPanel from "@/components/admin/AdminPopupPanel";
 import AdminCalculatorPanel from "@/components/admin/AdminCalculatorPanel";
 import AdminFormSubmissionsPanel, {
+  isAiChatLead,
   isQuoteBookingLead,
   type FormSubmissionItem,
 } from "@/components/admin/AdminFormSubmissionsPanel";
@@ -17,6 +18,7 @@ import AdminAnalyticsOverview from "@/components/admin/AdminAnalyticsOverview";
 import AdminAccountPanel from "@/components/admin/AdminAccountPanel";
 import AdminCareersPanel from "@/components/admin/AdminCareersPanel";
 import AdminBookingEditorPanel from "@/components/admin/AdminBookingEditorPanel";
+import AdminAiTrainPanel from "@/components/admin/AdminAiTrainPanel";
 import type { CalculatorServiceItem } from "@/lib/calculator-defaults";
 import {
   DEFAULT_BOOKING_MODAL_CONFIG,
@@ -25,9 +27,11 @@ import {
 
 type TabId =
   | "overview"
+  | "ai_leads"
   | "quotes"
   | "forms"
   | "chat"
+  | "ai_train"
   | "popup"
   | "book_online"
   | "homepage"
@@ -47,6 +51,14 @@ function NavIcon({ id }: { id: TabId }) {
           <rect x="14" y="3" width="7" height="7" rx="1.5" />
           <rect x="14" y="14" width="7" height="7" rx="1.5" />
           <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+      );
+    case "ai_leads":
+      return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M19 8l.9 2.1L22 11l-2.1.9L19 14l-.9-2.1L16 11l2.1-.9L19 8z" />
         </svg>
       );
     case "quotes":
@@ -72,6 +84,12 @@ function NavIcon({ id }: { id: TabId }) {
       return (
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+      );
+    case "ai_train":
+      return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z" />
         </svg>
       );
     case "popup":
@@ -226,6 +244,7 @@ export default function AdminDashboardClient({
   const [bookOnlineServiceCount, setBookOnlineServiceCount] = useState(() =>
     countBookingTotals(DEFAULT_BOOKING_MODAL_CONFIG.categories).services
   );
+  const [aiDocCount, setAiDocCount] = useState(0);
   const [calcMeta, setCalcMeta] = useState<{
     hasCustomHtml: boolean;
     fileName: string;
@@ -281,12 +300,13 @@ export default function AdminDashboardClient({
 
   const loadAuxData = useCallback(async () => {
     try {
-      const [mRes, aRes, lRes, cRes, bRes] = await Promise.all([
+      const [mRes, aRes, lRes, cRes, bRes, aiRes] = await Promise.all([
         fetch("/api/admin/media/", { cache: "no-store" }),
         fetch("/api/admin/applications/", { cache: "no-store" }),
         fetch("/api/admin/leads/", { cache: "no-store" }),
         fetch("/api/admin/calculator/", { cache: "no-store" }),
         fetch("/api/admin/booking-config/", { cache: "no-store" }),
+        fetch("/api/admin/ai-train/", { cache: "no-store" }),
       ]);
       if (mRes.ok) {
         const j = await mRes.json();
@@ -315,6 +335,12 @@ export default function AdminDashboardClient({
           setBookOnlineServiceCount(
             countBookingTotals(j.config.categories).services
           );
+        }
+      }
+      if (aiRes.ok) {
+        const j = await aiRes.json();
+        if (Array.isArray(j.docs)) {
+          setAiDocCount(j.docs.length);
         }
       }
     } catch {
@@ -672,6 +698,29 @@ export default function AdminDashboardClient({
           highlight: unreadChats > 0,
         },
         {
+          id: "ai_leads",
+          label: "AI Leads",
+          desc: "Appointments & callback requests booked directly by your Live Chat AI",
+          count:
+            leads.filter(
+              (l) => isAiChatLead(l) && (!l.isRead || (l.status || "new") === "new")
+            ).length > 0
+              ? leads.filter(
+                  (l) => isAiChatLead(l) && (!l.isRead || (l.status || "new") === "new")
+                ).length
+              : leads.filter((l) => isAiChatLead(l)).length,
+          highlight:
+            leads.filter(
+              (l) => isAiChatLead(l) && (!l.isRead || (l.status || "new") === "new")
+            ).length > 0,
+        },
+        {
+          id: "ai_train",
+          label: "AI Train",
+          desc: "Train your Live Chat AI with PDF/Word files, live pricing & free LLM keys",
+          count: aiDocCount > 0 ? aiDocCount : undefined,
+        },
+        {
           id: "popup",
           label: "Popup",
           desc: "Manage one-time entry popup graphic, copy & campaign trigger",
@@ -896,6 +945,18 @@ export default function AdminDashboardClient({
           />
         )}
 
+        {/* TAB: AI CHAT LEADS */}
+        {tab === "ai_leads" && (
+          <div className="nlh-adm-section">
+            <AdminFormSubmissionsPanel
+              mode="ai_leads"
+              items={leads.filter((l) => isAiChatLead(l))}
+              onRefresh={loadLeads}
+              onFlash={flash}
+            />
+          </div>
+        )}
+
         {/* TAB: INSTANT QUOTE BOOKINGS */}
         {tab === "quotes" && (
           <div className="nlh-adm-section">
@@ -927,6 +988,16 @@ export default function AdminDashboardClient({
               sessions={chatSessions}
               onRefresh={loadChats}
               onFlash={flash}
+            />
+          </div>
+        )}
+
+        {/* TAB: AI TRAIN STUDIO */}
+        {tab === "ai_train" && (
+          <div className="nlh-adm-section">
+            <AdminAiTrainPanel
+              onFlash={flash}
+              onDocCountChange={setAiDocCount}
             />
           </div>
         )}

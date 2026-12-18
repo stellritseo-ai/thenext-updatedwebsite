@@ -2,7 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import crypto from "node:crypto";
 import { getDb } from "@/lib/mongodb";
 import { ensureChatIndexes, getLiveChatSettings } from "@/lib/live-chat";
+import { getRawAiChatSettings } from "@/lib/ai-trainer";
+import { generateAiChatReply } from "@/lib/ai-engine";
+import {
+  saveAiChatLeadAndNotify,
+  type SaveAiLeadResult,
+} from "@/lib/ai-lead-saver";
 
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export interface ChatMessage {
@@ -10,6 +17,7 @@ export interface ChatMessage {
   sender: "visitor" | "admin" | "system";
   senderName: string;
   text: string;
+  isAi?: boolean;
   createdAt: string;
 }
 
@@ -20,6 +28,7 @@ export interface ChatSessionDoc {
   visitorEmail?: string;
   pageUrl?: string;
   status: "open" | "resolved";
+  humanTookOver?: boolean;
   unreadByAdmin: number;
   unreadByVisitor: number;
   lastMessageText: string;
@@ -142,7 +151,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const settings = await getLiveChatSettings();
+    const [settings, aiSettings] = await Promise.all([
+      getLiveChatSettings(),
+      getRawAiChatSettings(),
+    ]);
     const now = new Date();
     const existing = await col.findOne({ sessionId });
 
@@ -154,36 +166,120 @@ export async function POST(request: NextRequest) {
       createdAt: now.toISOString(),
     };
 
+    const shouldRunAi =
+      aiSettings.enabled &&
+      !(aiSettings.pauseWhenAdminReplies && existing?.humanTookOver);
+
+    let aiReplyMessage: ChatMessage | null = null;
+    let leadCaptured: SaveAiLeadResult | null = null;
+    let capturedContactName = "";
+    let capturedContactPhone = "";
+    let capturedContactEmail = "";
+
+    if (shouldRunAi) {
+      try {
+        const aiResult = await generateAiChatReply({
+          visitorName: existing?.visitorName || visitorName,
+          visitorPhone: existing?.visitorPhone || visitorPhone,
+          visitorEmail: existing?.visitorEmail || visitorEmail,
+          userMessage: text,
+          history: (existing?.messages || []).map((m) => ({
+            sender: m.sender,
+            text: m.text,
+          })),
+        });
+        if (aiResult.reply) {
+          aiReplyMessage = {
+            id: crypto.randomUUID(),
+            sender: "admin",
+            senderName: aiSettings.assistantName || settings.headerTitle,
+            text: aiResult.reply,
+            isAi: true,
+            createdAt: new Date(now.getTime() + 180).toISOString(),
+          };
+        }
+
+        if (aiResult.capturedLead) {
+          capturedContactName = aiResult.capturedLead.visitorName || "";
+          capturedContactPhone = aiResult.capturedLead.visitorPhone || "";
+          capturedContactEmail = aiResult.capturedLead.visitorEmail || "";
+
+          const transcriptMessages = [
+            ...(existing?.messages || []),
+            visitorMessage,
+            ...(aiReplyMessage ? [aiReplyMessage] : []),
+          ].slice(-14);
+
+          const transcriptSnippet = transcriptMessages
+            .map((m) => {
+              const role =
+                m.sender === "visitor"
+                  ? m.senderName || "Visitor"
+                  : m.isAi
+                    ? "AI Assistant"
+                    : m.senderName || "Team";
+              return `${role}: ${m.text}`;
+            })
+            .join("\n");
+
+          leadCaptured = await saveAiChatLeadAndNotify({
+            sessionId,
+            pageUrl: pageUrl || existing?.pageUrl || "/",
+            lead: aiResult.capturedLead,
+            transcriptSnippet,
+          });
+        }
+      } catch (aiErr) {
+        console.warn("[POST /api/chat] AI reply error:", aiErr);
+      }
+    }
+
+    const resolvedName =
+      capturedContactName &&
+      (!existing?.visitorName || existing.visitorName === "Website Visitor")
+        ? capturedContactName
+        : existing?.visitorName || visitorName;
+    const resolvedPhone =
+      existing?.visitorPhone || visitorPhone || capturedContactPhone;
+    const resolvedEmail =
+      existing?.visitorEmail || visitorEmail || capturedContactEmail;
+
     if (!existing) {
-      const template = settings.isOnline
-        ? settings.autoReplyMessage
-        : settings.offlineAutoReplyMessage;
-      const autoReplyText = template.replace(/\{name\}/gi, visitorName);
+      const initialMessages: ChatMessage[] = [visitorMessage];
+      if (aiReplyMessage) {
+        initialMessages.push(aiReplyMessage);
+      } else {
+        const template = settings.isOnline
+          ? settings.autoReplyMessage
+          : settings.offlineAutoReplyMessage;
+        const autoReplyText = template.replace(/\{name\}/gi, resolvedName);
+        initialMessages.push({
+          id: crypto.randomUUID(),
+          sender: "system",
+          senderName: settings.headerTitle,
+          text: autoReplyText,
+          createdAt: new Date(now.getTime() + 100).toISOString(),
+        });
+      }
 
-      const welcomeMessage: ChatMessage = {
-        id: crypto.randomUUID(),
-        sender: "system",
-        senderName: settings.headerTitle,
-        text: autoReplyText,
-        createdAt: new Date(now.getTime() + 100).toISOString(),
-      };
-
+      const lastMsg = initialMessages[initialMessages.length - 1];
       const newDoc: ChatSessionDoc = {
         sessionId,
-        visitorName,
-        visitorPhone,
-        visitorEmail,
+        visitorName: resolvedName,
+        visitorPhone: resolvedPhone,
+        visitorEmail: resolvedEmail,
         pageUrl,
         status: "open",
+        humanTookOver: false,
         unreadByAdmin: 1,
         unreadByVisitor: 0,
-        lastMessageText: text,
+        lastMessageText: aiReplyMessage ? text : lastMsg.text,
         lastMessageAt: now,
         lastSender: "visitor",
         visitorLastSeenAt: now,
         visitorTypingAt: null,
         adminTypingAt: null,
-        messages: [visitorMessage, welcomeMessage],
+        messages: initialMessages,
         createdAt: now,
         updatedAt: now,
       };
@@ -192,6 +288,7 @@ export async function POST(request: NextRequest) {
 
       return NextResponse.json({
         ok: true,
+        ...(leadCaptured ? { leadCaptured } : {}),
         session: {
           sessionId: newDoc.sessionId,
           visitorName: newDoc.visitorName,
@@ -206,7 +303,10 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    const updatedMessages = [...(existing.messages || []), visitorMessage];
+    const messagesToPush: ChatMessage[] = aiReplyMessage
+      ? [visitorMessage, aiReplyMessage]
+      : [visitorMessage];
+    const updatedMessages = [...(existing.messages || []), ...messagesToPush];
 
     await col.updateOne(
       { sessionId },
@@ -219,22 +319,30 @@ export async function POST(request: NextRequest) {
           visitorLastSeenAt: now,
           visitorTypingAt: null,
           updatedAt: now,
-          ...(visitorPhone && !existing.visitorPhone ? { visitorPhone } : {}),
-          ...(visitorEmail && !existing.visitorEmail ? { visitorEmail } : {}),
+          ...(resolvedName && resolvedName !== existing.visitorName
+            ? { visitorName: resolvedName }
+            : {}),
+          ...(resolvedPhone && !existing.visitorPhone
+            ? { visitorPhone: resolvedPhone }
+            : {}),
+          ...(resolvedEmail && !existing.visitorEmail
+            ? { visitorEmail: resolvedEmail }
+            : {}),
           ...(pageUrl ? { pageUrl } : {}),
         },
         $inc: { unreadByAdmin: 1 },
-        $push: { messages: visitorMessage },
+        $push: { messages: { $each: messagesToPush } },
       }
     );
 
     return NextResponse.json({
       ok: true,
+      ...(leadCaptured ? { leadCaptured } : {}),
       session: {
         sessionId,
-        visitorName: existing.visitorName,
-        visitorPhone: existing.visitorPhone || visitorPhone,
-        visitorEmail: existing.visitorEmail || visitorEmail,
+        visitorName: resolvedName,
+        visitorPhone: resolvedPhone,
+        visitorEmail: resolvedEmail,
         status: "open",
         unreadByVisitor: 0,
         adminIsTyping: isRecent(existing.adminTypingAt, 6000),

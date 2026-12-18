@@ -111,6 +111,7 @@ export async function POST(request: NextRequest) {
       {
         $set: {
           status: "open",
+          humanTookOver: true,
           unreadByAdmin: 0,
           adminTypingAt: null,
           lastMessageText: text,

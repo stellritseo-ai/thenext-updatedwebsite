@@ -104,21 +104,21 @@ export default async function DedicatedContactPage({
   const fieldsToRender: ElementorFormField[] =
     data.formFields.length > 0
       ? data.formFields.map((f) => {
-          const isSelect = f.field_type === "select";
-          const rawLabel =
-            f.field_label ||
-            (isSelect ? "Handyman Service Needed" : f.placeholder) ||
-            f.custom_id;
-          const cleanLabel =
-            rawLabel === "Address" ? "City / Home Address" : rawLabel;
-          return {
-            ...f,
-            field_label: cleanLabel,
-            field_options: isSelect
-              ? HANDYMAN_SERVICE_OPTIONS
-              : f.field_options,
-          };
-        })
+        const isSelect = f.field_type === "select";
+        const rawLabel =
+          f.field_label ||
+          (isSelect ? "Handyman Service Needed" : f.placeholder) ||
+          f.custom_id;
+        const cleanLabel =
+          rawLabel === "Address" ? "City / Home Address" : rawLabel;
+        return {
+          ...f,
+          field_label: cleanLabel,
+          field_options: isSelect
+            ? HANDYMAN_SERVICE_OPTIONS
+            : f.field_options,
+        };
+      })
       : DEFAULT_CONTACT_FIELDS;
 
   return (
