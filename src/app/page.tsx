@@ -2,6 +2,7 @@ import React from "react";
 import { getCmsContent } from "@/lib/cms";
 import {
   HeroSection,
+  ScriptureBand,
   WelcomeSection,
   ServicesSection,
   ProcessSection,
@@ -22,6 +23,7 @@ export default async function HomePage() {
   return (
     <div className="elementor elementor-15 nlh-home-root">
       <HeroSection hero={cms.hero} business={cms.business} />
+      <ScriptureBand />
       <WelcomeSection />
       <ServicesSection
         data={cms.popularServices}

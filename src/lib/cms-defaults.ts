@@ -464,7 +464,7 @@ export const DEFAULT_CMS_CONTENT: CmsSiteContent = {
     imageUrl:
       "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376655/nextlevelhandy/images/ken__jpg.jpg",
     imageAlt:
-      "Ken Farris, Owner of The Next Level Handyman LLC in Bradley, IL",
+      "The Next Level Handyman LLC team serving Bradley, IL and Kankakee County",
     points: [
       {
         id: "upfront-pricing",
@@ -473,8 +473,8 @@ export const DEFAULT_CMS_CONTENT: CmsSiteContent = {
       },
       {
         id: "30-years",
-        title: "30 years of experience.",
-        text: "Owner Ken Farris has spent three decades fixing, building and improving homes in our area.",
+        title: "30+ years of experience.",
+        text: "The Next Level Handyman brings 30+ years of experience fixing, building and improving homes in our area.",
       },
       {
         id: "clear-scope",
@@ -525,7 +525,7 @@ export const DEFAULT_CMS_CONTENT: CmsSiteContent = {
     badge: "Common Inquiries",
     heading: "Frequently Asked Questions",
     intro:
-      "Straightforward answers about our upfront flat-rate pricing, minimum visit charge, materials, and scheduling. Need direct help? Call Ken at (815) 401-2059.",
+      "Straightforward answers about our upfront flat-rate pricing, minimum visit charge, materials, and scheduling. Need direct help? Call us at (815) 401-2059.",
     imageUrl:
       "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376646/nextlevelhandy/images/faq-bg__png.png",
     items: [

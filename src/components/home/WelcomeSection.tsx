@@ -156,11 +156,11 @@ export default function WelcomeSection() {
               {/* Lead Paragraph */}
               <p className="nlh-welcome-desc">
                 Welcome to <strong>The Next Level Handyman LLC</strong>, your
-                trusted local handyman for home repairs, fixture installs, and
-                small home improvement projects. Owner Ken Farris brings three
-                decades of hands-on experience to every job — with upfront
-                flat-rate prices you see before you book, zero material markups,
-                and fast online scheduling across Bradley, Bourbonnais,
+                trusted local handyman team for home repairs, fixture installs,
+                and small home improvement projects. The Next Level Handyman
+                brings 30+ years of hands-on experience to every job — with
+                upfront flat-rate prices you see before you book, $0 material
+                markups, and fast online scheduling across Bradley, Bourbonnais,
                 Kankakee, and a 30-mile radius.
               </p>
 
@@ -233,7 +233,7 @@ export default function WelcomeSection() {
                 <a
                   href={phoneHref}
                   className="nlh-welcome-btn-secondary"
-                  aria-label={`Call Ken Direct at ${phoneDisplay}`}
+                  aria-label={`Call Us Directly at ${phoneDisplay}`}
                 >
                   <span className="nlh-welcome-phone-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="currentColor">
@@ -241,7 +241,7 @@ export default function WelcomeSection() {
                     </svg>
                   </span>
                   <div className="nlh-welcome-phone-text">
-                    <span className="nlh-welcome-phone-label">Call Ken Direct</span>
+                    <span className="nlh-welcome-phone-label">Call Us Directly</span>
                     <span className="nlh-welcome-phone-val">{phoneDisplay}</span>
                   </div>
                 </a>
@@ -257,7 +257,7 @@ export default function WelcomeSection() {
               <div className="nlh-welcome-img-card">
                 <img
                   src="https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376644/nextlevelhandy/images/about-img__png.png"
-                  alt="The Next Level Handyman LLC master craftsman Ken Farris"
+                  alt="The Next Level Handyman LLC trusted local craftsmanship"
                   width={370}
                   height={404}
                   loading="lazy"

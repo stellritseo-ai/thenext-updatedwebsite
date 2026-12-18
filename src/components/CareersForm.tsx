@@ -172,7 +172,7 @@ export default function CareersForm() {
           <span className="nlh-car-step">01</span>
           <div>
             <h3>Personal &amp; Contact Information</h3>
-            <p>Tell us who you are and how Ken can reach you.</p>
+            <p>Tell us who you are and how our team can reach you.</p>
           </div>
         </div>
 
@@ -606,8 +606,8 @@ export default function CareersForm() {
             : "Submit Handyman Application →"}
         </button>
         <p className="nlh-car-submit-note">
-          Sent directly to owner Ken Farris &amp; stored securely for hiring
-          review.
+          Sent directly to The Next Level Handyman LLC hiring team &amp; stored
+          securely for review.
         </p>
       </div>
 

@@ -123,7 +123,7 @@ export default function WhyChooseUsSection({
             </div>
           </div>
 
-          {/* Right Column: Framed Ken Farris Showcase + Metrics Row */}
+          {/* Right Column: Framed Team Showcase + Metrics Row */}
           <div className="nlh-why2-media-col">
             <div className="nlh-why2-photo-card">
               <img
@@ -144,9 +144,11 @@ export default function WhyChooseUsSection({
                   <span className="nlh-why2-glass-eyebrow">
                     Family Owned in Bradley, IL
                   </span>
-                  <div className="nlh-why2-glass-title">Ken Farris</div>
+                  <div className="nlh-why2-glass-title">
+                    The Next Level Team
+                  </div>
                   <div className="nlh-why2-glass-sub">
-                    Honor • Respect • Integrity — 30 Years Serving Neighbors
+                    Honor • Respect • Integrity — 30+ Years Serving Neighbors
                   </div>
                 </div>
                 <span className="nlh-why2-glass-pill">BBB A+</span>

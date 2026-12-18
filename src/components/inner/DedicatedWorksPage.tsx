@@ -72,7 +72,8 @@ export default function DedicatedWorksPage({
               </div>
               <p className="nlh-dp-sub-center">
                 Drag the center handle left or right on any project below to
-                inspect real before-and-after results delivered by Ken Farris.
+                inspect real before-and-after results delivered by The Next
+                Level Handyman team.
               </p>
             </div>
 

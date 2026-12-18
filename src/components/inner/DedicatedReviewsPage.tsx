@@ -229,8 +229,8 @@ export default async function DedicatedReviewsPage({
                       Thumbtack Customer Reviews
                     </h2>
                     <p className="nlh-revp-block-sub">
-                      Verified reviews from homeowners who hired Ken and our
-                      team through Thumbtack across Kankakee County.
+                      Verified reviews from homeowners who hired The Next Level
+                      Handyman team through Thumbtack across Kankakee County.
                     </p>
                   </div>
                 </div>
@@ -307,7 +307,7 @@ export default async function DedicatedReviewsPage({
             <div>
               <strong>Ready to experience 5-star handyman service?</strong>
               <span>
-                Check our upfront flat-rate prices online or call Ken directly at{" "}
+                Check our upfront flat-rate prices online or call us directly at{" "}
                 {phoneDisplay}.
               </span>
             </div>

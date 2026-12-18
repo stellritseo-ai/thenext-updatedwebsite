@@ -29,7 +29,7 @@ export const DEFAULT_LIVE_CHAT_SETTINGS: LiveChatSettings = {
   headerTitle: "The Next Level Handyman",
   onlineStatusText: "Live Chat • Bradley, IL",
   offlineStatusText: "Leave a Message • Replies Mon–Fri 9–5",
-  agentDisplayName: "Ken Farris • Next Level Team",
+  agentDisplayName: "The Next Level Handyman Team",
   welcomeTag: "Upfront Flat-Rate Handyman Help",
   welcomeHeading: "Hi there! How can we help today?",
   welcomeSubtext:

@@ -105,6 +105,9 @@ export default function Footer() {
                 <span className="nlh-efoot-brand-name">
                   The Next Level Handyman LLC
                 </span>
+                <span className="nlh-efoot-brand-slogan">
+                  Don&apos;t settle. Call the Next Level.
+                </span>
                 <span className="nlh-efoot-brand-sub">
                   Bradley, IL • 30+ Years Experience
                 </span>
@@ -301,8 +304,11 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Centered Bible Verse Underneath Contact Information */}
+        {/* Centered Slogan & Bible Verse Underneath Contact Information */}
         <div className="nlh-efoot-verse-wrap">
+          <p className="nlh-efoot-slogan-banner">
+            Don&apos;t settle. Call the Next Level.
+          </p>
           <p className="nlh-efoot-verse">
             &ldquo;Whatever you do, work at it with all your heart, as working
             for the Lord, not for human masters.&rdquo; &mdash;{" "}

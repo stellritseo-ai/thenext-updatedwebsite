@@ -148,6 +148,30 @@ export default async function QuotePage() {
               </div>
             </div>
 
+            {/* Clear Booking Notes Tip Bar */}
+            <div className="nlh-quote-booking-tip">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="16" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12.01" y2="8" />
+              </svg>
+              <span>
+                Have a lockbox code, gate or door code, parking or directions,
+                or a promotion or coupon code? Add it in the{" "}
+                <strong>Additional details</strong> box when you book.
+              </span>
+            </div>
+
             {/* Independent Client Calculator Embed (Untouched Pricing & Logic) */}
             <Suspense
               fallback={
@@ -187,7 +211,7 @@ export default async function QuotePage() {
               </h2>
               <p className="nlh-quote-cta-copy">
                 Send us your project details for a quick custom estimate, call
-                owner Ken Farris directly, or gift a finished to-do list with an
+                our team directly, or gift a finished to-do list with an
                 official Next Level Handyman Gift Card.
               </p>
             </div>

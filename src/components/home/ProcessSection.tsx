@@ -105,6 +105,11 @@ export default function ProcessSection({
               <polyline points="12 5 19 12 12 19" />
             </svg>
           </BookOnlineTrigger>
+          <p className="nlh-process-booking-tip">
+            Have a lockbox code, gate or door code, directions, or a promotion
+            or coupon code? Add it in the <strong>Additional details</strong>{" "}
+            box when you book.
+          </p>
         </div>
       </div>
     </section>

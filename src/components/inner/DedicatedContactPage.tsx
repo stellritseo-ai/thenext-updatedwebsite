@@ -132,7 +132,7 @@ export default async function DedicatedContactPage({
         title={pageTitle || "Contact Us"}
         subtitle={
           isEstimate
-            ? "Tell us about your handyman repair or installation project and owner Ken Farris will follow up promptly with an honest, upfront quote."
+            ? "Tell us about your handyman repair or installation project and our team will follow up promptly with an honest, upfront quote."
             : "Have a home repair, fixture install, or honey-do list in mind? Reach out today — serving Bradley, Bourbonnais, Kankakee, and a 30-mile radius."
         }
         breadcrumbs={[
@@ -152,9 +152,9 @@ export default async function DedicatedContactPage({
                 </svg>
               </span>
               <div className="nlh-conp-chan-body">
-                <span className="nlh-conp-chan-label">Call or Text Ken</span>
+                <span className="nlh-conp-chan-label">Call or Text Us</span>
                 <strong className="nlh-conp-chan-val">{phoneDisplay}</strong>
-                <span className="nlh-conp-chan-sub">Direct owner line</span>
+                <span className="nlh-conp-chan-sub">Direct business line</span>
               </div>
             </a>
 
@@ -222,7 +222,7 @@ export default async function DedicatedContactPage({
                     <span>
                       {isEstimate
                         ? "Custom Handyman Estimate"
-                        : "Direct Message to Ken Farris"}
+                        : "Direct Message to Our Team"}
                     </span>
                   </div>
                   <h2 className="nlh-conp-form-title">
@@ -253,7 +253,7 @@ export default async function DedicatedContactPage({
                     }
                     buttonAlign="stretch"
                     buttonSize="md"
-                    successMessage="Thank you! Your message has been received. Ken will get back to you shortly."
+                    successMessage="Thank you! Your message has been received. Our team will get back to you shortly."
                     errorMessage={`Something went wrong. Please try again or call ${phoneDisplay}.`}
                     requiredMessage="This field is required."
                   />

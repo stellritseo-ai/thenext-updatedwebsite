@@ -219,7 +219,7 @@ export default async function DedicatedAboutPage({
               <div className="nlh-abt2-photo-frame">
                 <img
                   src={featuredPhoto}
-                  alt="Ken Farris - Owner of The Next Level Handyman LLC"
+                  alt="The Next Level Handyman LLC - Trusted Local Handyman Team in Bradley, IL"
                   className="nlh-abt2-photo"
                 />
                 <div className="nlh-abt2-photo-vignette" aria-hidden="true" />
@@ -233,9 +233,11 @@ export default async function DedicatedAboutPage({
                   <div className="nlh-abt2-glass-eyebrow">
                     Licensed • Insured • BBB Accredited
                   </div>
-                  <div className="nlh-abt2-glass-title">Owner Ken Farris</div>
+                  <div className="nlh-abt2-glass-title">
+                    The Next Level Handyman
+                  </div>
                   <div className="nlh-abt2-glass-sub">
-                    Three decades of hands-on residential &amp; commercial
+                    30+ years of hands-on residential &amp; commercial
                     craftsmanship in Bradley, IL.
                   </div>
                 </div>
@@ -408,35 +410,36 @@ export default async function DedicatedAboutPage({
         </section>
       )}
 
-      {/* Section 3: Meet Ken Farris + Why Homeowners & Businesses Choose Us */}
+      {/* Section 3: Our Experience + Why Homeowners & Businesses Choose Us */}
       {(kenBlock || whyBlock) && (
         <section className="nlh-abt2-section is-white">
           <div className="nlh-abt2-container">
             <div className="nlh-abt2-ken-why-grid">
-              {/* Left: Meet Ken Farris Founder Profile Card */}
+              {/* Left: Company Craftsmanship Profile Card */}
               {kenBlock && (
                 <div className="nlh-abt2-ken-card">
                   <div className="nlh-abt2-ken-banner">
                     <img
                       src={featuredPhoto}
-                      alt="Ken Farris"
+                      alt="The Next Level Handyman LLC"
                       className="nlh-abt2-ken-avatar"
                     />
                     <div className="nlh-abt2-ken-id">
                       <span className="nlh-abt2-ken-role">
-                        Founder &amp; Master Craftsman
+                        Family Owned &amp; Operated
                       </span>
-                      <h3 className="nlh-abt2-ken-name">Ken Farris</h3>
+                      <h3 className="nlh-abt2-ken-name">
+                        The Next Level Handyman
+                      </h3>
                       <span className="nlh-abt2-ken-since">
-                        Hands-on expertise since the early 1990s
+                        30+ years of trusted local craftsmanship
                       </span>
                     </div>
                   </div>
 
                   <div className="nlh-abt2-ken-body">
                     <h2 className="nlh-abt2-h3">
-                      {kenBlock.heading ||
-                        "Meet Ken Farris: Your Trusted Local Expert"}
+                      30+ Years of Trusted Local Craftsmanship
                     </h2>
 
                     <div className="nlh-abt2-bars" aria-hidden="true">
@@ -455,7 +458,7 @@ export default async function DedicatedAboutPage({
                   <div className="nlh-abt2-ken-footer">
                     <span className="nlh-abt2-ken-dot" aria-hidden="true" />
                     <span>
-                      Personally involved in every estimate, project plan &amp;
+                      Dedicated craftsmanship on every estimate, repair &amp;
                       quality check
                     </span>
                   </div>
@@ -627,7 +630,7 @@ export default async function DedicatedAboutPage({
                         </span>
                         <div>
                           <span className="nlh-abt2-closing-lbl">
-                            Call Ken Directly
+                            Call Us Directly
                           </span>
                           <span className="nlh-abt2-closing-val is-lg">
                             {phoneDisplay}

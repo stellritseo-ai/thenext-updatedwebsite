@@ -77,9 +77,8 @@ export default function FaqsSection({
                 Still Have a Question About Your Project?
               </h3>
               <p className="nlh-faq2-concierge-copy">
-                Talk directly with owner <strong>{business.ownerName}</strong>{" "}
-                for honest flat-rate pricing — or check your project cost
-                instantly online.
+                Connect with <strong>{business.name}</strong> for honest
+                flat-rate pricing — or check your project cost instantly online.
               </p>
 
               <div className="nlh-faq2-concierge-actions">

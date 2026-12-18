@@ -149,7 +149,7 @@ export default async function CareersPage() {
                 </div>
                 <div>
                   <strong>Questions Before Applying?</strong>
-                  <a href={phoneHref}>Call Ken at {phoneDisplay} →</a>
+                  <a href={phoneHref}>Call Us at {phoneDisplay} →</a>
                 </div>
               </div>
             </aside>
@@ -168,8 +168,8 @@ export default async function CareersPage() {
                     </h2>
                     <p className="nlh-car-app-sub">
                       Complete the 4 quick sections below. Your application,
-                      skill ratings, resume, and work photos go straight to
-                      owner Ken Farris.
+                      skill ratings, resume, and work photos go straight to our
+                      hiring team at The Next Level Handyman LLC.
                     </p>
                   </div>
 

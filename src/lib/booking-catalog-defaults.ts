@@ -57,7 +57,7 @@ export const DEFAULT_BOOKING_MODAL_CONFIG: BookingModalConfig = {
     "Choose a category below or search all flat-rate services with upfront pricing.",
   step2Heading: "Additional details (optional)",
   step2Subtitle:
-    "Share helpful context or photos so Ken arrives fully prepared for your appointment.",
+    "Have a lockbox code, gate or door code, parking directions, or a promotion/coupon code? Add it in the Additional details box below — plus optional photos so our team arrives prepared.",
   allowPhotoUpload: true,
   maxPhotos: 10,
   step3Heading: "Add your contact details",

@@ -576,7 +576,7 @@ export default function BookOnlineModal({ onClose }: { onClose: () => void }) {
                   <div className="nlh-bookm-empty">
                     <strong>No matching services found</strong>
                     <p>
-                      Try another keyword, browse categories, or call Ken at{" "}
+                      Try another keyword, browse categories, or call us at{" "}
                       <a href={phoneHref}>{config.phoneDisplay}</a>.
                     </p>
                   </div>
@@ -804,6 +804,29 @@ export default function BookOnlineModal({ onClose }: { onClose: () => void }) {
                 </div>
               </div>
 
+              <div className="nlh-bookm-tip-banner">
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="16" x2="12" y2="12" />
+                  <line x1="12" y1="8" x2="12.01" y2="8" />
+                </svg>
+                <span>
+                  Have a lockbox code, gate or door code, directions, or a
+                  promotion or coupon code? Add it in the{" "}
+                  <strong>Additional details</strong> box on the next step.
+                </span>
+              </div>
+
               <div className="nlh-bookm-footer-cta">
                 <button
                   type="button"
@@ -824,13 +847,36 @@ export default function BookOnlineModal({ onClose }: { onClose: () => void }) {
                 <p>{config.step2Subtitle}</p>
               </div>
 
+              <div className="nlh-bookm-tip-banner">
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="16" x2="12" y2="12" />
+                  <line x1="12" y1="8" x2="12.01" y2="8" />
+                </svg>
+                <span>
+                  <strong>Tip:</strong> Have a lockbox code, gate or door code,
+                  parking or directions, or a promotion/coupon code? Enter it in
+                  the <strong>Additional details</strong> box below.
+                </span>
+              </div>
+
               <div className="nlh-bookm-textarea-box">
                 <textarea
                   rows={6}
                   maxLength={2000}
                   value={additionalDetails}
                   onChange={(e) => setAdditionalDetails(e.target.value)}
-                  placeholder="Write a short description and include specific details needed for the appointment."
+                  placeholder="Include lockbox/gate/door codes, parking or directions, any promotion or coupon codes, and specific project details for your appointment."
                   aria-label="Additional details"
                 />
                 <div className="nlh-bookm-char-count">
@@ -1310,7 +1356,7 @@ export default function BookOnlineModal({ onClose }: { onClose: () => void }) {
                     {photoFiles.length > 0 && (
                       <small className="nlh-bookm-confirm-photos-note">
                         ✓ {photoFiles.length} photo
-                        {photoFiles.length === 1 ? "" : "s"} attached for Ken
+                        {photoFiles.length === 1 ? "" : "s"} attached for our team
                       </small>
                     )}
                   </div>
@@ -1364,12 +1410,12 @@ export default function BookOnlineModal({ onClose }: { onClose: () => void }) {
                   {formatPrice(selectedService.priceCents)})
                 </strong>{" "}
                 on <strong>{formattedArrivalDay}</strong> ({arrivalWindow} CST)
-                has been sent directly to owner Ken Farris.
+                has been sent directly to The Next Level Handyman LLC.
               </p>
               <div className="nlh-bookm-success-box">
                 <span>Questions or need to adjust your slot?</span>
                 <a href={phoneHref}>
-                  Call Ken directly at {config.phoneDisplay}
+                  Call us at {config.phoneDisplay}
                 </a>
               </div>
               <button

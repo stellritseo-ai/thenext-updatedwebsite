@@ -54,6 +54,10 @@ export default async function CtaSection({
 
               <h2 className="nlh-cta2-title">{data.heading}</h2>
 
+              <p className="nlh-cta2-slogan">
+                Don&apos;t settle. Call the Next Level.
+              </p>
+
               <p className="nlh-cta2-desc">{data.text}</p>
 
               <ul className="nlh-cta2-perks" role="list">
@@ -99,6 +103,12 @@ export default async function CtaSection({
                     <polyline points="12 5 19 12 12 19" />
                   </svg>
                 </BookOnlineTrigger>
+
+                <p className="nlh-cta2-booking-tip">
+                  Lockbox/gate codes, directions, or promo/coupon codes? Add
+                  them in the <strong>Additional details</strong> box when you
+                  book.
+                </p>
 
                 <a
                   href={business.phoneHref || "tel:+18154012059"}

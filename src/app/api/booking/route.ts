@@ -339,7 +339,7 @@ export async function POST(request: Request) {
                           ${arrivalWindow ? `<div><strong>Arrival Window:</strong> ${escapeHtml(arrivalWindow)} CST</div>` : ""}
                           <div><strong>Location:</strong> ${escapeHtml(fullAddress)}</div>
                         </div>
-                        <p style="margin:0;">Need to update your booking or have a quick question? Call Ken directly at <a href="${escapeHtml(sitePhoneHref)}" style="color:#EA580C;font-weight:700;text-decoration:none;">${escapeHtml(sitePhone)}</a>.</p>
+                        <p style="margin:0;">Need to update your booking or have a quick question? Call us at <a href="${escapeHtml(sitePhoneHref)}" style="color:#EA580C;font-weight:700;text-decoration:none;">${escapeHtml(sitePhone)}</a>.</p>
                       </td>
                     </tr>
                     <tr>
@@ -357,7 +357,7 @@ export async function POST(request: Request) {
               to: email,
               replyTo: toEmail,
               subject: `Appointment Request Received — ${serviceName} (${servicePriceFormatted})`,
-              text: `Hi ${firstName},\n\nThank you for booking with The Next Level Handyman LLC!\n\nService: ${serviceName}\nPrice: ${servicePriceFormatted}\nRequested Date: ${preferredDate || "TBD"}\nArrival Window: ${arrivalWindow ? arrivalWindow + " CST" : "TBD"}\nLocation: ${fullAddress}\n\nWe will confirm shortly during business hours (Mon-Fri, 9 AM-5 PM). Questions? Call Ken at ${sitePhone}.`,
+              text: `Hi ${firstName},\n\nThank you for booking with The Next Level Handyman LLC!\n\nService: ${serviceName}\nPrice: ${servicePriceFormatted}\nRequested Date: ${preferredDate || "TBD"}\nArrival Window: ${arrivalWindow ? arrivalWindow + " CST" : "TBD"}\nLocation: ${fullAddress}\n\nWe will confirm shortly during business hours (Mon-Fri, 9 AM-5 PM). Questions? Call us at ${sitePhone}.`,
               html: customerHtml,
             });
             customerEmailDelivered = true;

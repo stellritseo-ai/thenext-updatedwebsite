@@ -255,8 +255,8 @@ export default async function DedicatedServicePage({
                       </span>
                       <div className="nlh-dp-glass-title">{pageTitle}</div>
                       <div className="nlh-dp-glass-sub">
-                        Owner-operated craftsmanship by Ken Farris with zero
-                        hidden fees.
+                        Trusted craftsmanship by The Next Level Handyman team
+                        with zero hidden fees.
                       </div>
                     </div>
                   </div>
@@ -359,7 +359,7 @@ export default async function DedicatedServicePage({
                             href={phoneHref}
                             className="nlh-dp-btn-glass"
                           >
-                            Call Ken: {phoneDisplay}
+                            Call Us: {phoneDisplay}
                           </a>
                         </div>
                       </div>
@@ -461,8 +461,8 @@ export default async function DedicatedServicePage({
                     Request Your Free Estimate
                   </h3>
                   <p className="nlh-dp-side-cta-desc">
-                    Schedule a walk-through with owner Ken Farris. Transparent
-                    written pricing with zero hidden fees.
+                    Schedule an estimate with our experienced handyman team.
+                    Transparent written pricing with zero hidden fees.
                   </p>
 
                   <div className="nlh-dp-side-actions">

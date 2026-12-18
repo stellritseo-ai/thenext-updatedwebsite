@@ -54,6 +54,10 @@ export default function HeroSection({
             <span className="nlh-hero-title-accent">{hero.headline}</span>
           </h1>
 
+          <p className="nlh-hero-slogan">
+            Don&apos;t settle. Call the Next Level.
+          </p>
+
           <p className="nlh-hero-desc">{hero.subheadline}</p>
 
           <div className="nlh-hero-actions">
@@ -75,20 +79,26 @@ export default function HeroSection({
             <a
               href={business.phoneHref || "tel:+18154012059"}
               className="nlh-hero-btn-secondary"
-              aria-label={`Call Ken at ${business.phoneDisplay || "(815) 401-2059"}`}
+              aria-label={`Call Us at ${business.phoneDisplay || "(815) 401-2059"}`}
             >
               <span className="nlh-phone-badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="currentColor">
                   <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z" />
                 </svg>
               </span>
-              <span>Ken {business.phoneDisplay || "(815) 401-2059"}</span>
+              <span>Call Us {business.phoneDisplay || "(815) 401-2059"}</span>
             </a>
 
             <Link href="/quote/" className="nlh-hero-btn-quote">
               <span>Instant Price Calculator →</span>
             </Link>
           </div>
+
+          <p className="nlh-hero-booking-tip">
+            Have a lockbox code, gate or door code, directions, or a promotion
+            or coupon code? Add it in the <strong>Additional details</strong>{" "}
+            box when you book.
+          </p>
 
           <p className="nlh-hero-trust-line">{hero.trustLine}</p>
         </div>

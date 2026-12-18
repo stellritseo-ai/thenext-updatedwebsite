@@ -252,7 +252,7 @@ export async function POST(request: Request) {
               to: replyTo,
               replyTo: toEmail,
               subject: `Your Request Was Received — The Next Level Handyman LLC`,
-              text: `Hi ${visitorName},\n\nThank you for reaching out to The Next Level Handyman LLC! We have received your ${formName} and will follow up shortly during business hours (Mon-Fri, 9 AM-5 PM).\n\nQuestions? Call Ken directly at ${sitePhone}.`,
+              text: `Hi ${visitorName},\n\nThank you for reaching out to The Next Level Handyman LLC! We have received your ${formName} and will follow up shortly during business hours (Mon-Fri, 9 AM-5 PM).\n\nQuestions? Call us at ${sitePhone}.`,
             });
           } catch (custErr) {
             console.error("Quote customer confirmation warning:", custErr);

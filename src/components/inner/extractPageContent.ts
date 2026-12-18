@@ -231,7 +231,23 @@ export function extractPageContent(
         .replace(/tel:\+18154012059/gi, contact.phoneHref)
         .replace(/\(815\)\s*401-2059/g, contact.phoneDisplay)
         .replace(/mailto:thenextlevelhandymanllc@gmail\.com/gi, `mailto:${contact.email}`)
-        .replace(/thenextlevelhandymanllc@gmail\.com/gi, contact.email);
+        .replace(/thenextlevelhandymanllc@gmail\.com/gi, contact.email)
+        .replace(/Owner(?:\s|&nbsp;|\u00a0)+(?:<strong>)?Ken Farris(?:<\/strong>)?(?:\s|&nbsp;|\u00a0)+brings/gi, "The Next Level Handyman brings")
+        .replace(/Owner(?:\s|&nbsp;|\u00a0)+(?:<strong>)?Ken Farris(?:<\/strong>)?/gi, "The Next Level Handyman")
+        .replace(/Meet\s+Ken\s+Farris/gi, "Meet The Next Level Handyman Team")
+        .replace(/contact\s+Ken\s+Farris\s+at\s+The\s+Next\s+Level\s+Handyman\s+LLC/gi, "contact The Next Level Handyman LLC")
+        .replace(/contact\s+Ken\s+Farris/gi, "contact The Next Level Handyman LLC")
+        .replace(/Contact\s+Ken\s+today/gi, "Contact our team today")
+        .replace(/Call\s+Ken\s+Directly/gi, "Call Us Directly")
+        .replace(/Ken\s+Farris(?:'s|’s)/gi, "The Next Level Handyman's")
+        .replace(/Ken\s+Farris/gi, "The Next Level Handyman")
+        .replace(/\bKen\s+will\b/gi, "Our team will")
+        .replace(/\bKen\s+brings\b/gi, "The Next Level Handyman brings")
+        .replace(/\bKen\s+started\b/gi, "The Next Level Handyman started")
+        .replace(/\bKen\s+is\b/gi, "Our team is")
+        .replace(/\bKen\s+has\b/gi, "Our team has")
+        .replace(/\bwith\s+Ken\b/gi, "with our team")
+        .replace(/\bcall\s+Ken\b/gi, "call us");
 
     result.blocks = result.blocks.map((b) => ({
       ...b,

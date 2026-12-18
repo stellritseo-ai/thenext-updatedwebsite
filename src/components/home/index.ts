@@ -1,5 +1,6 @@
 export { default as Header } from "../Header";
 export { default as HeroSection } from "./HeroSection";
+export { default as ScriptureBand } from "./ScriptureBand";
 export { default as WelcomeSection } from "./WelcomeSection";
 export { default as ServicesSection } from "./ServicesSection";
 export { default as ProcessSection } from "./ProcessSection";

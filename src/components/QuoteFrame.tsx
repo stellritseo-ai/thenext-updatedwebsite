@@ -314,7 +314,7 @@ export default function QuoteFrame() {
                 ) : (
                   <p className="nlh-qmodal-empty-note">
                     No specific tasks selected yet — tell us about your project
-                    below and Ken will follow up with an upfront flat-rate quote.
+                    below and our team will follow up with an upfront flat-rate quote.
                   </p>
                 )}
 
@@ -454,12 +454,15 @@ export default function QuoteFrame() {
                   </div>
 
                   <label className="nlh-qmodal-field">
-                    <span>Project Details / Notes</span>
+                    <span>
+                      Additional details (lockbox/gate code, directions, promo
+                      or coupon code)
+                    </span>
                     <textarea
                       rows={3}
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
-                      placeholder="Optional: ceiling height, fixture model, gate access, or anything else helpful..."
+                      placeholder="Have a lockbox code, gate or door code, parking/directions, or a promotion or coupon code? Add it here along with any project notes..."
                     />
                   </label>
 

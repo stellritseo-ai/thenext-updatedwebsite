@@ -109,9 +109,9 @@ export default function ContactSection() {
 
               <h3 className="nlh-con2-info-title">Direct Contact Details</h3>
               <p className="nlh-con2-info-copy">
-                Speak directly with owner Ken Farris for honest guidance,
-                accurate pricing, and dependable scheduling on any home or
-                commercial project.
+                Connect with our team at The Next Level Handyman LLC for honest
+                guidance, accurate upfront pricing, and dependable scheduling on
+                any home or commercial project.
               </p>
 
               <ul className="nlh-con2-contact-list" role="list">
@@ -139,7 +139,7 @@ export default function ContactSection() {
                     </span>
                     <span className="nlh-con2-contact-meta">
                       <span className="nlh-con2-contact-label">
-                        Call or Text Ken
+                        Call or Text Us
                       </span>
                       <span className="nlh-con2-contact-val is-phone">
                         {phoneDisplay}
