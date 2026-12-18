@@ -143,8 +143,10 @@ export default async function ServicesHubPage() {
             <div className="nlh-popsvc-bottom-text">
               <strong>{cms.popularServices.bottomNote}</strong>
               <span>
-                Every visit has a $125 1-hour minimum service charge. Add-on
-                tasks on the same visit are discounted.
+                Every visit has a $125 1-hour minimum service charge. Same-visit
+                add-on rates apply only on services with an &ldquo;Additional …
+                (same visit)&rdquo; line in our price list (such as an
+                additional ceiling fan at $175 or shelf at $60).
               </span>
             </div>
             <div className="nlh-popsvc-bottom-actions">

@@ -1,7 +1,11 @@
 "use client";
 
 import React from "react";
-import { useBookingModal } from "@/components/BookingModalProvider";
+import {
+  useBookingModal,
+  HCP_BOOKING_TOKEN,
+  HCP_ORG_NAME,
+} from "@/components/BookingModalProvider";
 
 export default function BookOnlineTrigger({
   className,
@@ -19,6 +23,8 @@ export default function BookOnlineTrigger({
   return (
     <button
       type="button"
+      data-token={HCP_BOOKING_TOKEN}
+      data-orgname={HCP_ORG_NAME}
       className={className}
       aria-label={ariaLabel}
       onClick={() => {

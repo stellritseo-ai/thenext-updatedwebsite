@@ -79,7 +79,6 @@ export default function AdminAiTrainPanel({
         if (j.settings) setSettings(j.settings);
         if (Array.isArray(j.docs)) {
           setDocs(j.docs);
-          onDocCountChange?.(j.docs.length);
         }
         if (j.websiteStats) setWebsiteStats(j.websiteStats);
       }
@@ -88,11 +87,17 @@ export default function AdminAiTrainPanel({
     } finally {
       setLoading(false);
     }
-  }, [onDocCountChange]);
+  }, []);
 
   useEffect(() => {
     loadData();
   }, [loadData]);
+
+  useEffect(() => {
+    if (!loading) {
+      onDocCountChange?.(docs.length);
+    }
+  }, [docs.length, loading, onDocCountChange]);
 
   const activeEngineLabel = (() => {
     if (settings.provider === "builtin") return "Built-In Free AI";
@@ -124,11 +129,7 @@ export default function AdminAiTrainPanel({
       });
       const json = await res.json();
       if (res.ok && json.ok && json.item) {
-        setDocs((prev) => {
-          const next = [json.item, ...prev];
-          onDocCountChange?.(next.length);
-          return next;
-        });
+        setDocs((prev) => [json.item, ...prev]);
         setUploadTitle("");
         if (fileInputRef.current) fileInputRef.current.value = "";
         onFlash("ok", json.message || "Training file uploaded & indexed!");
@@ -161,11 +162,7 @@ export default function AdminAiTrainPanel({
       });
       const json = await res.json();
       if (res.ok && json.ok && json.item) {
-        setDocs((prev) => {
-          const next = [json.item, ...prev];
-          onDocCountChange?.(next.length);
-          return next;
-        });
+        setDocs((prev) => [json.item, ...prev]);
         setNoteTitle("");
         setNoteContent("");
         onFlash("ok", json.message || "Knowledge note added!");
@@ -198,11 +195,7 @@ export default function AdminAiTrainPanel({
       method: "DELETE",
     });
     if (res.ok) {
-      setDocs((prev) => {
-        const next = prev.filter((d) => d._id !== doc._id);
-        onDocCountChange?.(next.length);
-        return next;
-      });
+      setDocs((prev) => prev.filter((d) => d._id !== doc._id));
       onFlash("ok", `Removed "${doc.title}" from AI training.`);
     }
   };

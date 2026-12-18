@@ -64,14 +64,10 @@ export async function saveAiChatLeadAndNotify(params: {
   const cms = await getCmsContent();
   const sitePhone = cms.business.phoneDisplay || "(815) 401-2059";
   const sitePhoneHref = cms.business.phoneHref || "tel:+18154012059";
-  const siteEmail = cms.business.email || "";
 
-  const toEmail = siteEmail || process.env.CONTACT_TO_EMAIL || "jack@stellrit.com";
-  const ccEmail =
-    process.env.CONTACT_TO_EMAIL &&
-    process.env.CONTACT_TO_EMAIL.toLowerCase() !== toEmail.toLowerCase()
-      ? process.env.CONTACT_TO_EMAIL
-      : undefined;
+  // Notification recipient controlled via CONTACT_TO_EMAIL (client Gmail disabled for now)
+  const toEmail = process.env.CONTACT_TO_EMAIL || "jack@stellrit.com";
+  const ccEmail = undefined;
 
   const fields = [
     { label: "Request Type", value: requestType },

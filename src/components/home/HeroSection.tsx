@@ -3,7 +3,11 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import HeroSlideshow, { SlideItem } from "@/components/HeroSlideshow";
-import { useBookingModal } from "@/components/BookingModalProvider";
+import {
+  useBookingModal,
+  HCP_BOOKING_TOKEN,
+  HCP_ORG_NAME,
+} from "@/components/BookingModalProvider";
 import {
   CmsSiteContent,
   DEFAULT_CMS_CONTENT,
@@ -63,6 +67,8 @@ export default function HeroSection({
           <div className="nlh-hero-actions">
             <button
               type="button"
+              data-token={HCP_BOOKING_TOKEN}
+              data-orgname={HCP_ORG_NAME}
               onClick={openBookingModal}
               className="nlh-hero-btn-primary"
             >

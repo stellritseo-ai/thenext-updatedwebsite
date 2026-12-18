@@ -539,7 +539,7 @@ export const DEFAULT_CMS_CONTENT: CmsSiteContent = {
         id: "faq-minimum",
         question: "Is there a minimum charge?",
         answer:
-          "Yes. Every visit has a 1-hour minimum service charge of $125, which covers travel and setup. Add-on services on the same visit are discounted.",
+          "Yes. Every visit has a 1-hour minimum service charge of $125, which covers travel and setup. Same-visit add-on pricing applies only to services that have an \"Additional ... (same visit)\" line in our price list (such as an additional ceiling fan at $175 or additional shelf at $60); services without a same-visit line, like TV mounting, are full price each.",
       },
       {
         id: "faq-materials",

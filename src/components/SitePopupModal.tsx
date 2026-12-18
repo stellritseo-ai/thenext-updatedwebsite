@@ -4,7 +4,11 @@ import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { SitePopupConfig } from "@/lib/popup-defaults";
-import { useBookingModal } from "@/components/BookingModalProvider";
+import {
+  useBookingModal,
+  HCP_BOOKING_TOKEN,
+  HCP_ORG_NAME,
+} from "@/components/BookingModalProvider";
 
 function getStorageKey(version: number): string {
   return `nlh_site_popup_seen_v${version}`;
@@ -146,6 +150,8 @@ export default function SitePopupModal() {
             {isCtaBooking ? (
               <button
                 type="button"
+                data-token={HCP_BOOKING_TOKEN}
+                data-orgname={HCP_ORG_NAME}
                 onClick={() => {
                   handleClose();
                   openBookingModal();
@@ -219,6 +225,8 @@ export default function SitePopupModal() {
             {isCtaBooking ? (
               <button
                 type="button"
+                data-token={HCP_BOOKING_TOKEN}
+                data-orgname={HCP_ORG_NAME}
                 className="nlh-popup-cta-primary"
                 onClick={() => {
                   handleClose();
@@ -310,6 +318,8 @@ export default function SitePopupModal() {
               isSecondaryBooking ? (
                 <button
                   type="button"
+                  data-token={HCP_BOOKING_TOKEN}
+                  data-orgname={HCP_ORG_NAME}
                   className="nlh-popup-cta-secondary"
                   onClick={() => {
                     handleClose();

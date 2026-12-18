@@ -22,7 +22,7 @@ const PRICING_PILLARS = [
   {
     value: "$125",
     label: "1-Hour Minimum Visit",
-    detail: "Covers travel & setup; add-on tasks on the same visit are discounted.",
+    detail: "Covers travel & setup; same-visit add-on rates apply where listed (e.g., extra fan $175, shelf $60).",
   },
   {
     value: "$0",

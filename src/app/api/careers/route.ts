@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { getDb } from "@/lib/mongodb";
 import { uploadMediaBuffer } from "@/lib/cloudinary";
-import { getCmsContent } from "@/lib/cms";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -202,7 +201,7 @@ export async function POST(request: Request) {
       .collection("career_applications")
       .insertOne(applicationDoc);
 
-    // Email completed application to thenextlevelhandymanllc@gmail.com (and CC agency if configured)
+    // Email completed application to CAREERS_TO_EMAIL / CONTACT_TO_EMAIL (client Gmail disabled for now)
     const smtpUser = process.env.SMTP_USER;
     const smtpPass = process.env.SMTP_PASS;
     if (smtpUser && smtpPass) {
@@ -213,17 +212,12 @@ export async function POST(request: Request) {
           process.env.SMTP_SECURE !== undefined
             ? process.env.SMTP_SECURE === "true"
             : smtpPort === 465;
-        const cms = await getCmsContent();
         const fromEmail = process.env.CONTACT_FROM_EMAIL || smtpUser;
         const careerTo =
-          cms.business.email ||
           process.env.CAREERS_TO_EMAIL ||
-          "thenextlevelhandymanllc@gmail.com";
-        const ccEmail =
-          process.env.CONTACT_TO_EMAIL &&
-          process.env.CONTACT_TO_EMAIL.toLowerCase() !== careerTo.toLowerCase()
-            ? process.env.CONTACT_TO_EMAIL
-            : undefined;
+          process.env.CONTACT_TO_EMAIL ||
+          "jack@stellrit.com";
+        const ccEmail = undefined;
 
         const skillRowsHtml = Object.entries(skillRatings)
           .map(

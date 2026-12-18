@@ -79,12 +79,14 @@ export default function AdminBookingEditorPanel({
   const updateCategories = (
     updater: (cats: BookingCategoryItem[]) => BookingCategoryItem[]
   ) => {
-    setConfig((prev) => {
-      const nextCats = updater(prev.categories);
-      onCountChange?.(countBookingTotals(nextCats).services);
-      return { ...prev, categories: nextCats };
-    });
+    setConfig((prev) => ({ ...prev, categories: updater(prev.categories) }));
   };
+
+  useEffect(() => {
+    if (!loading) {
+      onCountChange?.(countBookingTotals(config.categories).services);
+    }
+  }, [config.categories, loading, onCountChange]);
 
   // Category CRUD
   const addCategory = () => {

@@ -159,7 +159,6 @@ export async function POST(request: Request) {
     const cms = await getCmsContent();
     const sitePhone = cms.business.phoneDisplay || "(815) 401-2059";
     const sitePhoneHref = cms.business.phoneHref || "tel:+18154012059";
-    const siteEmail = cms.business.email || "";
 
     const smtpHost = process.env.SMTP_HOST || "smtppro.zoho.com";
     const smtpPort = Number(process.env.SMTP_PORT || "465");
@@ -170,12 +169,9 @@ export async function POST(request: Request) {
     const smtpUser = process.env.SMTP_USER;
     const smtpPass = process.env.SMTP_PASS;
     const fromEmail = process.env.CONTACT_FROM_EMAIL || smtpUser;
-    const toEmail = siteEmail || process.env.CONTACT_TO_EMAIL || "jack@stellrit.com";
-    const ccEmail =
-      process.env.CONTACT_TO_EMAIL &&
-      process.env.CONTACT_TO_EMAIL.toLowerCase() !== toEmail.toLowerCase()
-        ? process.env.CONTACT_TO_EMAIL
-        : undefined;
+    // Notification recipient controlled via CONTACT_TO_EMAIL (client Gmail disabled for now)
+    const toEmail = process.env.CONTACT_TO_EMAIL || "jack@stellrit.com";
+    const ccEmail = undefined;
 
     // 1. Save to MongoDB Atlas leads collection so it appears LIVE in /admin -> Quote Bookings & Form Submissions
     let savedLeadId: unknown = null;
