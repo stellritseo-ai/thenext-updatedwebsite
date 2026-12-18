@@ -4,8 +4,9 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import siteData from "@/data/siteData.json";
-import { GIFT_UP_CHECKOUT_URL, HOUSECALL_PRO_BOOKING_URL } from "@/lib/cms-defaults";
+import { GIFT_UP_CHECKOUT_URL } from "@/lib/cms-defaults";
 import { useSiteContact } from "@/components/SiteContactProvider";
+import BookOnlineTrigger from "@/components/BookOnlineTrigger";
 
 function normalizePath(p: string) {
   if (!p || p === "/") return "/";
@@ -342,14 +343,9 @@ export default function Header() {
                                 <span className="nlh-dropdown-foot-note">
                                   Upfront flat pricing • Zero material markups
                                 </span>
-                                <a
-                                  href={HOUSECALL_PRO_BOOKING_URL}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="nlh-dropdown-foot-cta"
-                                >
-                                  Book Online ↗
-                                </a>
+                                <BookOnlineTrigger className="nlh-dropdown-foot-cta">
+                                  Book Online →
+                                </BookOnlineTrigger>
                               </div>
                             </div>
                           </div>
@@ -415,22 +411,24 @@ export default function Header() {
               </div>
             </div>
           </div>
+        </div>
+      </header>
 
-          {/* ==================================================================
-            3. MOBILE OFF-CANVAS DRAWER
-            ================================================================== */}
-          <div
-            className={`nlh-drawer-overlay${mobileOpen ? " is-active" : ""}`}
-            onClick={() => setMobileOpen(false)}
-            aria-hidden="true"
-          ></div>
+      {/* ==================================================================
+          3. MOBILE OFF-CANVAS DRAWER (Sibling of sticky header so z-index sits above Live Chat)
+          ================================================================== */}
+      <div
+        className={`nlh-drawer-overlay${mobileOpen ? " is-active" : ""}`}
+        onClick={() => setMobileOpen(false)}
+        aria-hidden="true"
+      ></div>
 
-          <aside
-            id="nlh-mobile-navigation"
-            className={`nlh-mobile-drawer${mobileOpen ? " is-active" : ""}`}
-            aria-label="Mobile Navigation"
-            aria-hidden={!mobileOpen}
-          >
+      <aside
+        id="nlh-mobile-navigation"
+        className={`nlh-mobile-drawer${mobileOpen ? " is-active" : ""}`}
+        aria-label="Mobile Navigation"
+        aria-hidden={!mobileOpen}
+      >
             {/* Drawer Header */}
             <div className="nlh-drawer-header">
               <Link
@@ -561,15 +559,12 @@ export default function Header() {
 
             {/* Drawer Footer */}
             <div className="nlh-drawer-footer">
-              <a
-                href={HOUSECALL_PRO_BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              <BookOnlineTrigger
                 className="nlh-drawer-cta"
-                onClick={() => setMobileOpen(false)}
+                onClickBefore={() => setMobileOpen(false)}
               >
                 <span>Book Online Now</span>
-              </a>
+              </BookOnlineTrigger>
 
               <a
                 href={GIFT_UP_CHECKOUT_URL}
@@ -633,8 +628,6 @@ export default function Header() {
               </div>
             </div>
           </aside>
-        </div>
-      </header>
     </>
   );
 }

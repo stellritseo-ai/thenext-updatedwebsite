@@ -4,6 +4,7 @@ import PageHeader from "@/components/inner/PageHeader";
 import ProcessSection from "@/components/home/ProcessSection";
 import CtaSection from "@/components/home/CtaSection";
 import { getCmsContent } from "@/lib/cms";
+import BookOnlineTrigger from "@/components/BookOnlineTrigger";
 
 const HUB_TRUST_ITEMS = [
   {
@@ -150,14 +151,9 @@ export default async function ServicesHubPage() {
               <Link href="/quote/" className="nlh-popsvc-btn-orange">
                 Open Instant Price Calculator →
               </Link>
-              <a
-                href={cms.business.bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="nlh-popsvc-btn-dark"
-              >
+              <BookOnlineTrigger className="nlh-popsvc-btn-dark">
                 Book Online Now
-              </a>
+              </BookOnlineTrigger>
             </div>
           </div>
         </div>

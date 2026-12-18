@@ -3,13 +3,10 @@ import Link from "next/link";
 import ReviewsEmbed from "@/components/ReviewsEmbed";
 import CtaSection from "@/components/home/CtaSection";
 import PageHeader from "./PageHeader";
-import { getCmsContent } from "@/lib/cms";
+import { getCmsContent, GOOGLE_REVIEWS_URL } from "@/lib/cms";
 import siteData from "@/data/siteData.json";
 import { PageContentNode } from "./extractPageContent";
-import {
-  GOOGLE_REVIEWS_URL,
-  HOUSECALL_PRO_BOOKING_URL,
-} from "@/lib/cms";
+import BookOnlineTrigger from "@/components/BookOnlineTrigger";
 
 const BBB_REVIEWS_URL =
   "https://www.bbb.org/us/il/bradley/profile/handyman/the-next-level-handyman-llc-0654-1000104199/customer-reviews";
@@ -247,14 +244,9 @@ export default async function DedicatedReviewsPage({
                   >
                     View on Thumbtack ↗
                   </a>
-                  <a
-                    href={HOUSECALL_PRO_BOOKING_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="nlh-revp-btn-primary is-thumbtack"
-                  >
+                  <BookOnlineTrigger className="nlh-revp-btn-primary is-thumbtack">
                     Book Online Now →
-                  </a>
+                  </BookOnlineTrigger>
                 </div>
               </header>
 

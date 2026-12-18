@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   DEFAULT_BOOKING_MODAL_CONFIG,
   type BookingCategoryItem,
@@ -109,6 +109,7 @@ export default function BookOnlineModal({ onClose }: { onClose: () => void }) {
   );
   const phoneHref = `tel:+1${phoneDigitsOnly.slice(-10) || "8154012059"}`;
 
+  const bodyRef = useRef<HTMLDivElement>(null);
   const [screen, setScreen] = useState<ScreenId>("categories");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCat, setSelectedCat] = useState<BookingCategoryItem | null>(
@@ -146,6 +147,13 @@ export default function BookOnlineModal({ onClose }: { onClose: () => void }) {
   // Submission
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
+
+  // Always reset modal body scroll to top when moving between steps or categories
+  useEffect(() => {
+    if (bodyRef.current) {
+      bodyRef.current.scrollTop = 0;
+    }
+  }, [screen, selectedCat?.uuid, selectedSub?.uuid, selectedService?.uuid]);
 
   // Flatten all services for instant search
   const allServicesFlat = useMemo(() => {
@@ -482,7 +490,7 @@ export default function BookOnlineModal({ onClose }: { onClose: () => void }) {
         </header>
 
         {/* Scrollable Modal Body */}
-        <div className="nlh-bookm-body">
+        <div ref={bodyRef} className="nlh-bookm-body">
           {screen !== "categories" && screen !== "success" && (
             <div className="nlh-bookm-nav-row">
               <button

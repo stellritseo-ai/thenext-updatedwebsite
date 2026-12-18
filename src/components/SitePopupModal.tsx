@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { SitePopupConfig } from "@/lib/popup-defaults";
+import { useBookingModal } from "@/components/BookingModalProvider";
 
 function getStorageKey(version: number): string {
   return `nlh_site_popup_seen_v${version}`;
@@ -11,6 +12,7 @@ function getStorageKey(version: number): string {
 
 export default function SitePopupModal() {
   const pathname = usePathname() || "/";
+  const { openBookingModal } = useBookingModal();
   const [popup, setPopup] = useState<SitePopupConfig | null>(null);
   const [open, setOpen] = useState(false);
 
@@ -94,9 +96,15 @@ export default function SitePopupModal() {
 
   if (!open || !popup || pathname.startsWith("/admin")) return null;
 
+  const isBookingPopupUrl = (u?: string) =>
+    Boolean(u && /book\.housecallpro\.com/i.test(u));
+  const isCtaBooking = isBookingPopupUrl(popup.ctaUrl);
+  const isSecondaryBooking = isBookingPopupUrl(popup.secondaryUrl);
   const isExternalCta =
-    popup.ctaOpenNewTab || /^https?:\/\//i.test(popup.ctaUrl || "");
-  const isExternalSecondary = /^https?:\/\//i.test(popup.secondaryUrl || "");
+    !isCtaBooking &&
+    (popup.ctaOpenNewTab || /^https?:\/\//i.test(popup.ctaUrl || ""));
+  const isExternalSecondary =
+    !isSecondaryBooking && /^https?:\/\//i.test(popup.secondaryUrl || "");
 
   return (
     <div
@@ -135,7 +143,30 @@ export default function SitePopupModal() {
         {/* Hero Visual Banner (Cloudinary Gift Card Artwork) */}
         {popup.imageUrl && (
           <div className="nlh-popup-media">
-            {isExternalCta ? (
+            {isCtaBooking ? (
+              <button
+                type="button"
+                onClick={() => {
+                  handleClose();
+                  openBookingModal();
+                }}
+                className="nlh-popup-media-link"
+                style={{
+                  border: "none",
+                  padding: 0,
+                  background: "transparent",
+                  width: "100%",
+                  cursor: "pointer",
+                  display: "block",
+                }}
+              >
+                <img
+                  src={popup.imageUrl}
+                  alt={popup.imageAlt || popup.headline || "Promotional banner"}
+                  className="nlh-popup-img"
+                />
+              </button>
+            ) : isExternalCta ? (
               <a
                 href={popup.ctaUrl}
                 target="_blank"
@@ -185,7 +216,32 @@ export default function SitePopupModal() {
           )}
 
           <div className="nlh-popup-actions">
-            {isExternalCta ? (
+            {isCtaBooking ? (
+              <button
+                type="button"
+                className="nlh-popup-cta-primary"
+                onClick={() => {
+                  handleClose();
+                  openBookingModal();
+                }}
+              >
+                <span>{popup.ctaText}</span>
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+            ) : isExternalCta ? (
               <a
                 href={popup.ctaUrl}
                 target="_blank"
@@ -251,7 +307,18 @@ export default function SitePopupModal() {
             )}
 
             {popup.secondaryText && popup.secondaryUrl && (
-              isExternalSecondary ? (
+              isSecondaryBooking ? (
+                <button
+                  type="button"
+                  className="nlh-popup-cta-secondary"
+                  onClick={() => {
+                    handleClose();
+                    openBookingModal();
+                  }}
+                >
+                  {popup.secondaryText}
+                </button>
+              ) : isExternalSecondary ? (
                 <a
                   href={popup.secondaryUrl}
                   target="_blank"

@@ -3,11 +3,9 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  HOUSECALL_PRO_BOOKING_URL,
-  GIFT_UP_CHECKOUT_URL,
-} from "@/lib/cms-defaults";
+import { GIFT_UP_CHECKOUT_URL } from "@/lib/cms-defaults";
 import { useSiteContact } from "@/components/SiteContactProvider";
+import BookOnlineTrigger from "@/components/BookOnlineTrigger";
 
 const QUICK_LINKS = [
   { text: "Home", href: "/" },
@@ -193,14 +191,9 @@ export default function Footer() {
                 </li>
               ))}
               <li>
-                <a
-                  href={HOUSECALL_PRO_BOOKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="nlh-efoot-link"
-                >
+                <BookOnlineTrigger className="nlh-efoot-link">
                   Book Online Now
-                </a>
+                </BookOnlineTrigger>
               </li>
             </ul>
           </div>

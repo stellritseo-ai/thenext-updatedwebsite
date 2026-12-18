@@ -182,6 +182,9 @@
     }
     .option-select {
       flex: 1 1 200px;
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
       padding: 9px 12px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
@@ -189,6 +192,7 @@
       font-size: 13px;
       font-weight: 600;
       color: var(--navy);
+      text-overflow: ellipsis;
     }
     .qty-box {
       display: inline-flex;
@@ -371,14 +375,30 @@
       text-align: center;
       min-height: 18px;
     }
+    .panel,
+    .svc-card,
+    .svc-head,
+    .svc-controls,
+    .calc-topbar,
+    .summary-panel {
+      min-width: 0;
+      max-width: 100%;
+    }
     @media (max-width: 920px) {
-      .calc-shell { grid-template-columns: 1fr; }
+      .calc-shell { grid-template-columns: minmax(0, 1fr); }
       .summary-panel { position: static; }
     }
     @media (max-width: 600px) {
-      body { padding: 12px; }
-      .panel { padding: 16px; }
+      body { padding: 10px; overflow-x: hidden; }
+      .panel { padding: 14px; border-radius: 14px; }
+      .search-input { font-size: 16px; }
+      .svc-card { padding: 14px; }
+      .svc-head { flex-wrap: wrap; gap: 6px; }
       .svc-scope { grid-template-columns: 1fr; }
+      .svc-controls { flex-direction: column; align-items: stretch; gap: 8px; }
+      .option-select { flex: none; width: 100%; font-size: 14px; padding: 10px 10px; }
+      .qty-box { justify-content: space-between; width: 100%; padding: 4px 6px; }
+      .add-btn { width: 100%; padding: 12px 16px; font-size: 14px; }
     }
   </style>
 </head>
@@ -418,7 +438,7 @@
       </div>
 
       <div class="btn-stack">
-        <a id="bookBtn" href="https://book.housecallpro.com/book/The-Next-Level-Handyman-LLC/0f0f84140c8345cd85f07df176d6ee53" target="_blank" rel="noopener noreferrer" class="cta-primary">
+        <a id="bookBtn" href="#book-online" class="cta-primary">
           Book Online Now →
         </a>
         <button id="copyBtn" type="button" class="cta-copy">Copy Quote for Booking Notes</button>
@@ -428,7 +448,7 @@
   </div>
 
   <script>
-    const BOOKING_URL = "https://book.housecallpro.com/book/The-Next-Level-Handyman-LLC/0f0f84140c8345cd85f07df176d6ee53";
+    const BOOKING_URL = "#book-online";
     const MIN_VISIT_CHARGE = 125;
 
     const SERVICES = [
@@ -625,10 +645,17 @@
       }
     }
 
-    function notifyParentHeight() {
+    let lastPostedHeight = 0;
+    function notifyParentHeight(force) {
       if (window.parent && window.parent !== window) {
-        const h = document.documentElement.scrollHeight;
-        window.parent.postMessage({ type: "nlh-quote-height", height: h }, "*");
+        const shell = document.querySelector(".calc-shell");
+        const h = shell
+          ? Math.ceil(shell.getBoundingClientRect().height + 44)
+          : document.body.offsetHeight + 44;
+        if (force || Math.abs(h - lastPostedHeight) > 2) {
+          lastPostedHeight = h;
+          window.parent.postMessage({ type: "nlh-quote-height", height: h }, "*");
+        }
       }
     }
 
@@ -852,7 +879,19 @@
     renderCategories();
     renderServices();
     renderCart();
-    window.addEventListener("resize", notifyParentHeight);
+    notifyParentHeight(true);
+    window.addEventListener("resize", () => notifyParentHeight(false));
+    window.addEventListener("message", (e) => {
+      if (e.data && e.data.type === "nlh-quote-request-height") {
+        notifyParentHeight(true);
+      }
+    });
+    if (typeof ResizeObserver !== "undefined") {
+      const shellEl = document.querySelector(".calc-shell");
+      if (shellEl) {
+        new ResizeObserver(() => notifyParentHeight(false)).observe(shellEl);
+      }
+    }
   </script>
 </body>
 </html>

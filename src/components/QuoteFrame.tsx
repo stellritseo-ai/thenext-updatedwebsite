@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { HOUSECALL_PRO_BOOKING_URL } from "@/lib/cms-defaults";
 import { useSiteContact } from "@/components/SiteContactProvider";
+import BookOnlineTrigger from "@/components/BookOnlineTrigger";
 
 interface QuoteCartItem {
   id: string;
@@ -26,6 +26,7 @@ interface QuoteBookPayload {
 export default function QuoteFrame() {
   const searchParams = useSearchParams();
   const { phoneDisplay } = useSiteContact();
+  const iframeRef = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(1180);
   const serviceParam = searchParams.get("service");
   const iframeSrc = serviceParam
@@ -52,7 +53,8 @@ export default function QuoteFrame() {
         event.data.type === "nlh-quote-height" &&
         typeof event.data.height === "number"
       ) {
-        setHeight(Math.max(760, Math.min(4800, event.data.height + 24)));
+        const nextHeight = Math.max(760, Math.min(12000, Math.ceil(event.data.height)));
+        setHeight((prev) => (Math.abs(nextHeight - prev) > 2 ? nextHeight : prev));
       } else if (
         event.data.type === "nlh-quote-book" &&
         event.data.payload &&
@@ -65,13 +67,18 @@ export default function QuoteFrame() {
           totalHours: Number(p.totalHours) || 0,
           finalTotal: Number(p.finalTotal) || 0,
           minVisitCharge: Number(p.minVisitCharge) || 125,
-          bookingUrl: p.bookingUrl || HOUSECALL_PRO_BOOKING_URL,
+          bookingUrl: p.bookingUrl || "#book-online",
         });
         setErrorMsg("");
         setSubmitted(false);
       }
     };
     window.addEventListener("message", onMessage);
+    // Ping iframe immediately on mount in case it loaded before React hydration
+    iframeRef.current?.contentWindow?.postMessage(
+      { type: "nlh-quote-request-height" },
+      "*"
+    );
     return () => window.removeEventListener("message", onMessage);
   }, []);
 
@@ -201,10 +208,17 @@ export default function QuoteFrame() {
     <>
       <div className="nlh-quote-frame-shell">
         <iframe
+          ref={iframeRef}
           src={iframeSrc}
           title="The Next Level Handyman Instant Price Calculator"
           className="nlh-quote-iframe"
           style={{ height: `${height}px` }}
+          onLoad={() => {
+            iframeRef.current?.contentWindow?.postMessage(
+              { type: "nlh-quote-request-height" },
+              "*"
+            );
+          }}
         />
       </div>
 
@@ -335,14 +349,12 @@ export default function QuoteFrame() {
                     (Mon–Fri, 9 AM–5 PM).
                   </p>
                   <div className="nlh-qmodal-success-actions">
-                    <a
-                      href={bookingQuote.bookingUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <BookOnlineTrigger
                       className="nlh-qmodal-btn-submit"
+                      onClickBefore={closeModal}
                     >
-                      Pick Exact Slot on Housecall Pro ↗
-                    </a>
+                      Book Another Service Online →
+                    </BookOnlineTrigger>
                     <button
                       type="button"
                       className="nlh-qmodal-btn-secondary"

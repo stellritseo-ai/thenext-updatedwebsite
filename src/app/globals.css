@@ -22657,9 +22657,9 @@ body,
   background: rgba(6, 10, 20, 0.78);
   backdrop-filter: blur(8px);
   display: flex;
-  align-items: center;
+  align-items: safe center;
   justify-content: center;
-  padding: 20px;
+  padding: 16px;
   box-sizing: border-box;
   overflow-y: auto;
   animation: nlhPopupFadeIn 0.24s ease-out;
@@ -22670,8 +22670,11 @@ body,
   position: relative;
   width: 100%;
   max-width: 580px;
+  margin: auto;
+  max-height: calc(100dvh - 32px);
   border-radius: 24px;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: #14171F;
   border: 1px solid rgba(255, 107, 0, 0.34);
   box-shadow:
@@ -27960,7 +27963,7 @@ body,
   color: #0F172A;
 }
 
-.nlh-adm-ats-cv-meta span {
+.nlh-adm-ats-cv-meta > div span {
   display: block;
   font-size: 12px;
   color: #64748B;
@@ -29044,5 +29047,297 @@ body,
 @media (max-width: 640px) {
   .nlh-adm-sec-contact-livebar {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   IN-SITE BOOK ONLINE POPUP BUTTON NORMALIZATION (100% PARITY WITH <a> CTAS)
+   ========================================================================== */
+
+button.nlh-dropdown-foot-cta,
+button.nlh-drawer-cta,
+button.nlh-welcome-btn-primary,
+button.nlh-popsvc-btn-dark,
+button.nlh-process-book-btn,
+button.nlh-why2-btn-orange,
+button.nlh-areas2-btn-primary,
+button.nlh-cta2-btn-primary,
+button.nlh-conp-btn-primary,
+button.nlh-revp-btn-primary,
+button.nlh-quote-bar-btn-primary,
+button.nlh-popup-cta-primary,
+button.nlh-popup-cta-secondary {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+button.nlh-efoot-link,
+button.nlh-lchat-foot-link {
+  font-family: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+button.nlh-conp-chan-card {
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+}
+
+/* ==========================================================================
+   GLOBAL MOBILE & TABLET RESPONSIVE PERFECTION SUITE (ALL PAGES, POPUPS & ADMIN)
+   ========================================================================== */
+
+/* Admin Mobile Hamburger: never squish horizontally inside flex header */
+.nlh-adm-mobile-toggle {
+  flex-shrink: 0;
+}
+
+.nlh-adm-topbar-left {
+  min-width: 0;
+}
+
+.nlh-adm-topbar-left > div {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+/* Tablet & Mobile (<= 960px): Reviews trust summary strip wraps cleanly */
+@media (max-width: 960px) {
+  .nlh-rev2-summary-strip {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 14px;
+    padding: 12px 18px;
+    border-radius: 20px;
+    max-width: 100%;
+  }
+
+  .nlh-rev2-summary-sep {
+    display: none;
+  }
+}
+
+/* Mobile & Compact Tablet (<= 640px) */
+@media (max-width: 640px) {
+  /* 1. Homepage Hero: crisp stacked CTA buttons, sleek badge & airy 2x2 glass stats */
+  .nlh-hero-badge {
+    font-size: 10.5px;
+    padding: 6px 12px;
+    letter-spacing: 0.04em;
+    line-height: 1.35;
+    max-width: 100%;
+  }
+
+  .nlh-hero-actions {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    max-width: 100%;
+  }
+
+  .nlh-hero-actions .nlh-hero-btn-primary,
+  .nlh-hero-actions .nlh-hero-btn-secondary,
+  .nlh-hero-actions .nlh-hero-btn-gift,
+  .nlh-hero-actions .nlh-hero-btn-quote {
+    height: 48px;
+    font-size: 13.5px;
+    padding: 0 16px;
+  }
+
+  .nlh-hero-stats-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .nlh-hero-stat-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px;
+    border-radius: 12px;
+    border-right: none;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .nlh-hero-stat-val {
+    font-size: 24px;
+    line-height: 1.05;
+  }
+
+  .nlh-hero-stat-label {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .nlh-hero-stat-sub {
+    font-size: 10.5px;
+    line-height: 1.3;
+  }
+
+  /* 2. Hero 5-Step Book Online Modal: snug mobile sheet + 16px inputs + single-line time slots */
+  .nlh-bookm-backdrop {
+    padding: 10px 8px;
+    align-items: flex-end;
+  }
+
+  .nlh-bookm-dialog {
+    max-height: 93dvh;
+    border-radius: 20px;
+  }
+
+  .nlh-bookm-topbar {
+    padding: 14px 16px 12px;
+  }
+
+  .nlh-bookm-body {
+    padding: 14px 16px 20px;
+  }
+
+  .nlh-bookm-search-wrap input,
+  .nlh-bookm-textarea,
+  .nlh-bookm-field input,
+  .nlh-bookm-field select {
+    font-size: 16px;
+  }
+
+  .nlh-bookm-slot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .nlh-bookm-slot-btn {
+    height: 44px;
+    padding: 0 6px;
+    font-size: 11.5px;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+
+  /* 3. Entry Gift Card Popup: crisp single-line badge & compact mobile spacing */
+  .nlh-popup-backdrop {
+    padding: 12px;
+  }
+
+  .nlh-popup-card {
+    border-radius: 20px;
+    max-height: calc(100dvh - 24px);
+  }
+
+  .nlh-popup-badge {
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+    padding: 5px 10px;
+    white-space: nowrap;
+  }
+
+  .nlh-popup-body {
+    padding: 16px 16px 18px;
+  }
+
+  /* 4. Live Chat Widget: compact mobile layout so Start Live Chat stays above the fold */
+  .nlh-lchat-panel {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+    max-width: none;
+    max-height: 84dvh;
+  }
+
+  .nlh-lchat-header {
+    padding: 12px 14px;
+  }
+
+  .nlh-lchat-header-meta strong {
+    font-size: 13.5px;
+  }
+
+  .nlh-lchat-intro {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .nlh-lchat-intro p {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .nlh-lchat-intro input,
+  .nlh-lchat-intro textarea,
+  .nlh-lchat-input-bar input {
+    font-size: 16px;
+    padding: 9px 12px;
+  }
+
+  /* 5. About & Contact Dark Cards: prevent awkward mid-domain .com email break */
+  .nlh-abt2-closing-val,
+  .nlh-conp-hub-row strong {
+    font-size: 11.5px;
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  /* 6. Admin Dashboard Topbar & Book Online Edit Tabs */
+  .nlh-adm-topbar {
+    padding: 14px 14px;
+    gap: 10px;
+  }
+
+  .nlh-adm-crumb {
+    font-size: 10.5px;
+    white-space: normal;
+    flex-wrap: wrap;
+    line-height: 1.35;
+    row-gap: 2px;
+  }
+
+  .nlh-adm-topbar h1 {
+    font-size: 19px;
+    line-height: 1.2;
+  }
+
+  .nlh-adm-be-topbar {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .nlh-adm-be-top-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nlh-adm-be-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .nlh-adm-be-tab {
+    white-space: normal;
+    text-align: center;
+    padding: 9px 8px;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .nlh-adm-be-top-actions .nlh-adm-btn-secondary,
+  .nlh-adm-be-top-actions .nlh-adm-btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* 7. Admin Careers ATS Skill Matrix: clean stacked mobile rows */
+  .nlh-adm-ats-skill-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
   }
 }

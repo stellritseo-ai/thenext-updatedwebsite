@@ -5,14 +5,13 @@ import Link from "next/link";
 import {
   CmsSiteContent,
   DEFAULT_CMS_CONTENT,
-  HOUSECALL_PRO_BOOKING_URL,
 } from "@/lib/cms-defaults";
+import BookOnlineTrigger from "@/components/BookOnlineTrigger";
 
 const INITIAL_VISIBLE_COUNT = 8; // 2 rows × 4 cards per row
 
 export default function ServicesSection({
   data = DEFAULT_CMS_CONTENT.popularServices,
-  bookingUrl = HOUSECALL_PRO_BOOKING_URL,
 }: {
   data?: CmsSiteContent["popularServices"];
   bookingUrl?: string;
@@ -222,14 +221,9 @@ export default function ServicesSection({
             <Link href="/free-estimate/" className="nlh-popsvc-btn-outline">
               Request Estimate
             </Link>
-            <a
-              href={bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="nlh-popsvc-btn-dark"
-            >
+            <BookOnlineTrigger className="nlh-popsvc-btn-dark">
               Book Online Now
-            </a>
+            </BookOnlineTrigger>
           </div>
         </div>
       </div>

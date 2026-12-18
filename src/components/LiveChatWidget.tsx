@@ -7,6 +7,7 @@ import {
   DEFAULT_LIVE_CHAT_SETTINGS,
   type LiveChatSettings,
 } from "@/lib/live-chat-defaults";
+import BookOnlineTrigger from "@/components/BookOnlineTrigger";
 
 const STORAGE_KEY = "nlh_live_chat_session_id";
 
@@ -578,14 +579,12 @@ export default function LiveChatWidget() {
               Instant Price
             </Link>
             <span aria-hidden="true">•</span>
-            <a
-              href={config.bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <BookOnlineTrigger
               className="nlh-lchat-foot-link"
+              onClickBefore={() => setOpen(false)}
             >
-              Book Online ↗
-            </a>
+              Book Online →
+            </BookOnlineTrigger>
             <span aria-hidden="true">•</span>
             <a href={config.phoneHref} className="nlh-lchat-foot-link">
               {config.phoneDisplay}

@@ -2,8 +2,8 @@ import React from "react";
 import {
   CmsSiteContent,
   DEFAULT_CMS_CONTENT,
-  HOUSECALL_PRO_BOOKING_URL,
 } from "@/lib/cms";
+import BookOnlineTrigger from "@/components/BookOnlineTrigger";
 
 export default function ProcessSection({
   data = DEFAULT_CMS_CONTENT.howItWorks,
@@ -88,12 +88,7 @@ export default function ProcessSection({
 
         {/* Book Online Now CTA */}
         <div className="nlh-process-cta-wrap">
-          <a
-            href={data.ctaUrl || HOUSECALL_PRO_BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nlh-process-book-btn"
-          >
+          <BookOnlineTrigger className="nlh-process-book-btn">
             <span>{data.ctaText || "Book Online Now"}</span>
             <svg
               width="16"
@@ -109,7 +104,7 @@ export default function ProcessSection({
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />
             </svg>
-          </a>
+          </BookOnlineTrigger>
         </div>
       </div>
     </section>

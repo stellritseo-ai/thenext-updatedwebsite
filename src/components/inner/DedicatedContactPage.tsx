@@ -5,7 +5,8 @@ import ContactEstimateForm, {
 } from "@/components/ContactEstimateForm";
 import PageHeader from "./PageHeader";
 import { extractPageContent, PageContentNode } from "./extractPageContent";
-import { HOUSECALL_PRO_BOOKING_URL, getCmsContent } from "@/lib/cms";
+import { getCmsContent } from "@/lib/cms";
+import BookOnlineTrigger from "@/components/BookOnlineTrigger";
 
 const HANDYMAN_SERVICE_OPTIONS = [
   "General Handyman Repairs / Multiple Tasks",
@@ -157,12 +158,7 @@ export default async function DedicatedContactPage({
               </div>
             </a>
 
-            <a
-              href={HOUSECALL_PRO_BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="nlh-conp-chan-card"
-            >
+            <BookOnlineTrigger className="nlh-conp-chan-card">
               <span className="nlh-conp-chan-icon is-navy" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
@@ -173,10 +169,10 @@ export default async function DedicatedContactPage({
               </span>
               <div className="nlh-conp-chan-body">
                 <span className="nlh-conp-chan-label">Online Calendar</span>
-                <strong className="nlh-conp-chan-val">Book Online ↗</strong>
+                <strong className="nlh-conp-chan-val">Book Online →</strong>
                 <span className="nlh-conp-chan-sub">See real openings</span>
               </div>
-            </a>
+            </BookOnlineTrigger>
 
             <Link href="/quote/" className="nlh-conp-chan-card">
               <span className="nlh-conp-chan-icon is-soft" aria-hidden="true">
@@ -361,14 +357,9 @@ export default async function DedicatedContactPage({
                 </div>
 
                 <div className="nlh-conp-hub-actions">
-                  <a
-                    href={HOUSECALL_PRO_BOOKING_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="nlh-conp-btn-primary"
-                  >
+                  <BookOnlineTrigger className="nlh-conp-btn-primary">
                     Book Online Now →
-                  </a>
+                  </BookOnlineTrigger>
                   <Link href="/quote/" className="nlh-conp-btn-glass">
                     Instant Price
                   </Link>

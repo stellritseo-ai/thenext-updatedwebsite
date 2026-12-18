@@ -49,7 +49,12 @@ function parseListItems(html?: string): ParsedListItem[] {
       .trim();
     const strongMatch = inner.match(/^<strong>([\s\S]*?)<\/strong>\s*([\s\S]*)$/i);
     if (strongMatch) {
-      const rawTitle = strongMatch[1].replace(/:\s*$/, "").trim();
+      const rawTitle = strongMatch[1]
+        .replace(/&amp;/gi, "&")
+        .replace(/&rsquo;|&#8217;/gi, "’")
+        .replace(/&nbsp;/gi, " ")
+        .replace(/:\s*$/, "")
+        .trim();
       const bodyHtml = strongMatch[2].replace(/^(&nbsp;|\u00a0|\s)+/, "").trim();
       items.push({ title: rawTitle, bodyHtml });
     } else if (inner) {

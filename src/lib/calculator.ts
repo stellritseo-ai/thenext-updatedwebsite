@@ -221,10 +221,10 @@ export function renderCalculatorHtml(config: CalculatorConfig): string {
   const templatePath = path.resolve(process.cwd(), "public/quote-calculator.html");
   let html = fs.readFileSync(templatePath, "utf8");
 
-  // Inject dynamic MongoDB BOOKING_URL, MIN_VISIT_CHARGE, and SERVICES array cleanly
+  // Keep the calculator booking button wired to the in-site booking modal (never external Housecall Pro redirect)
   html = html.replace(
     /const BOOKING_URL = [^;]+;/,
-    `const BOOKING_URL = ${safeJsonForScript(config.bookingUrl)};`
+    `const BOOKING_URL = "#book-online";`
   );
   html = html.replace(
     /const MIN_VISIT_CHARGE = [^;]+;/,
@@ -238,7 +238,7 @@ export function renderCalculatorHtml(config: CalculatorConfig): string {
   // Sync the HTML sidebar text, booking button href, min visit display, and materials note
   html = html.replace(
     /<a id="bookBtn" href="[^"]*"/,
-    `<a id="bookBtn" href="${escapeHtml(config.bookingUrl)}"`
+    `<a id="bookBtn" href="#book-online"`
   );
   html = html.replace(
     /<span class="summary-eyebrow">[\s\S]*?<\/span>/,

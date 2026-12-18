@@ -2,9 +2,9 @@ import React from "react";
 import {
   CmsSiteContent,
   GIFT_UP_CHECKOUT_URL,
-  HOUSECALL_PRO_BOOKING_URL,
   getCmsContent,
 } from "@/lib/cms";
+import BookOnlineTrigger from "@/components/BookOnlineTrigger";
 
 const CTA_PERKS = [
   "Upfront Flat-Rate Prices",
@@ -82,12 +82,7 @@ export default async function CtaSection({
             {/* Right Column: Frosted Action Pod */}
             <div className="nlh-cta2-right">
               <div className="nlh-cta2-action-card">
-                <a
-                  href={data.primaryCtaUrl || HOUSECALL_PRO_BOOKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="nlh-cta2-btn-primary"
-                >
+                <BookOnlineTrigger className="nlh-cta2-btn-primary">
                   <span>{data.primaryCtaText || "Book Online Now"}</span>
                   <svg
                     width="16"
@@ -103,7 +98,7 @@ export default async function CtaSection({
                     <line x1="5" y1="12" x2="19" y2="12" />
                     <polyline points="12 5 19 12 12 19" />
                   </svg>
-                </a>
+                </BookOnlineTrigger>
 
                 <a
                   href={business.phoneHref || "tel:+18154012059"}

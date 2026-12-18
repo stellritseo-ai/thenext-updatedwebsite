@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/inner/PageHeader";
 import QuoteFrame from "@/components/QuoteFrame";
+import BookOnlineTrigger from "@/components/BookOnlineTrigger";
 import {
   GIFT_UP_CHECKOUT_URL,
-  HOUSECALL_PRO_BOOKING_URL,
   getCmsContent,
 } from "@/lib/cms";
 
@@ -108,12 +108,7 @@ export default async function QuotePage() {
               </div>
 
               <div className="nlh-quote-top-actions">
-                <a
-                  href={HOUSECALL_PRO_BOOKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="nlh-quote-bar-btn-primary"
-                >
+                <BookOnlineTrigger className="nlh-quote-bar-btn-primary">
                   <span>Book Online Now</span>
                   <svg
                     width="14"
@@ -129,7 +124,7 @@ export default async function QuotePage() {
                     <line x1="5" y1="12" x2="19" y2="12" />
                     <polyline points="12 5 19 12 12 19" />
                   </svg>
-                </a>
+                </BookOnlineTrigger>
 
                 <a
                   href={phoneHref}

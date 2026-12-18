@@ -2,8 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { HOUSECALL_PRO_BOOKING_URL } from "@/lib/cms-defaults";
 import { useSiteContact } from "@/components/SiteContactProvider";
+import BookOnlineTrigger from "@/components/BookOnlineTrigger";
 
 const WELCOME_HIGHLIGHTS = [
   {
@@ -215,12 +215,7 @@ export default function WelcomeSection() {
 
               {/* Dual Action Buttons */}
               <div className="nlh-welcome-actions">
-                <a
-                  href={HOUSECALL_PRO_BOOKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="nlh-welcome-btn-primary"
-                >
+                <BookOnlineTrigger className="nlh-welcome-btn-primary">
                   <span>Book Online Now</span>
                   <svg
                     viewBox="0 0 20 20"
@@ -233,7 +228,7 @@ export default function WelcomeSection() {
                       clipRule="evenodd"
                     />
                   </svg>
-                </a>
+                </BookOnlineTrigger>
 
                 <a
                   href={phoneHref}

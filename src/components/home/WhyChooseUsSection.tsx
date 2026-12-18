@@ -3,8 +3,8 @@ import Link from "next/link";
 import {
   CmsSiteContent,
   DEFAULT_CMS_CONTENT,
-  HOUSECALL_PRO_BOOKING_URL,
 } from "@/lib/cms";
+import BookOnlineTrigger from "@/components/BookOnlineTrigger";
 
 const METRICS = [
   { value: "30+", label: "Years Experience" },
@@ -53,7 +53,6 @@ function getPointIcon(index: number) {
 
 export default function WhyChooseUsSection({
   data = DEFAULT_CMS_CONTENT.whyChooseUs,
-  bookingUrl = HOUSECALL_PRO_BOOKING_URL,
 }: {
   data?: CmsSiteContent["whyChooseUs"];
   bookingUrl?: string;
@@ -101,12 +100,7 @@ export default function WhyChooseUsSection({
 
             {/* Action Buttons */}
             <div className="nlh-why2-actions">
-              <a
-                href={bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="nlh-why2-btn-orange"
-              >
+              <BookOnlineTrigger className="nlh-why2-btn-orange">
                 <span>Book Online Now</span>
                 <svg
                   width="15"
@@ -122,7 +116,7 @@ export default function WhyChooseUsSection({
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
                 </svg>
-              </a>
+              </BookOnlineTrigger>
               <Link href="/quote/" className="nlh-why2-btn-dark">
                 <span>See Instant Prices</span>
               </Link>

@@ -2,8 +2,8 @@ import React from "react";
 import {
   CmsSiteContent,
   DEFAULT_CMS_CONTENT,
-  HOUSECALL_PRO_BOOKING_URL,
 } from "@/lib/cms";
+import BookOnlineTrigger from "@/components/BookOnlineTrigger";
 
 function cleanTownName(raw: string): string {
   return raw
@@ -267,12 +267,7 @@ export default function ServiceAreasSection({
 
             {/* Matched-Height Action Row */}
             <div className="nlh-areas2-actions">
-              <a
-                href={business.bookingUrl || HOUSECALL_PRO_BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="nlh-areas2-btn-primary"
-              >
+              <BookOnlineTrigger className="nlh-areas2-btn-primary">
                 <span>Book Online Now</span>
                 <svg
                   width="15"
@@ -288,7 +283,7 @@ export default function ServiceAreasSection({
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
                 </svg>
-              </a>
+              </BookOnlineTrigger>
 
               <a
                 href={business.phoneHref || "tel:+18154012059"}
