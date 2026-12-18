@@ -6,7 +6,7 @@
       "flex_direction": "column",
       "background_background": "classic",
       "background_image": {
-        "url": "/images/broad.jpg",
+        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376645/nextlevelhandy/images/broad__jpg.jpg",
         "id": 644,
         "size": "",
         "alt": "",
@@ -232,14 +232,14 @@
                     "elType": "widget",
                     "settings": {
                       "pafe_before_after_image_comparison_slider_image_before": {
-                        "url": "/images/1-1.jpg",
+                        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376642/nextlevelhandy/images/1-1__jpg.jpg",
                         "id": 1287,
                         "size": "",
                         "alt": "",
                         "source": "library"
                       },
                       "pafe_before_after_image_comparison_slider_image_after": {
-                        "url": "/images/11-2.jpg",
+                        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376640/nextlevelhandy/images/11-2__jpg.jpg",
                         "id": 1288,
                         "size": "",
                         "alt": "",
@@ -266,14 +266,14 @@
                     "elType": "widget",
                     "settings": {
                       "pafe_before_after_image_comparison_slider_image_before": {
-                        "url": "/images/2.jpg",
+                        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376641/nextlevelhandy/images/2__jpg.jpg",
                         "id": 1280,
                         "size": "",
                         "alt": "",
                         "source": "library"
                       },
                       "pafe_before_after_image_comparison_slider_image_after": {
-                        "url": "/images/22.jpg",
+                        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376641/nextlevelhandy/images/22__jpg.jpg",
                         "id": 1279,
                         "size": "",
                         "alt": "",
@@ -300,14 +300,14 @@
                     "elType": "widget",
                     "settings": {
                       "pafe_before_after_image_comparison_slider_image_before": {
-                        "url": "/images/3.jpg",
+                        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376641/nextlevelhandy/images/3__jpg.jpg",
                         "id": 1284,
                         "size": "",
                         "alt": "",
                         "source": "library"
                       },
                       "pafe_before_after_image_comparison_slider_image_after": {
-                        "url": "/images/33.jpg",
+                        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376642/nextlevelhandy/images/33__jpg.jpg",
                         "id": 1285,
                         "size": "",
                         "alt": "",
@@ -369,14 +369,14 @@
                     "elType": "widget",
                     "settings": {
                       "pafe_before_after_image_comparison_slider_image_before": {
-                        "url": "/images/4.jpg",
+                        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376642/nextlevelhandy/images/4__jpg.jpg",
                         "id": 1293,
                         "size": "",
                         "alt": "",
                         "source": "library"
                       },
                       "pafe_before_after_image_comparison_slider_image_after": {
-                        "url": "/images/44.jpg",
+                        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376643/nextlevelhandy/images/44__jpg.jpg",
                         "id": 1294,
                         "size": "",
                         "alt": "",
@@ -403,14 +403,14 @@
                     "elType": "widget",
                     "settings": {
                       "pafe_before_after_image_comparison_slider_image_before": {
-                        "url": "/images/5.jpg",
+                        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376643/nextlevelhandy/images/5__jpg.jpg",
                         "id": 1295,
                         "size": "",
                         "alt": "",
                         "source": "library"
                       },
                       "pafe_before_after_image_comparison_slider_image_after": {
-                        "url": "/images/55.jpg",
+                        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376643/nextlevelhandy/images/55__jpg.jpg",
                         "id": 1296,
                         "size": "",
                         "alt": "",
@@ -437,14 +437,14 @@
                     "elType": "widget",
                     "settings": {
                       "pafe_before_after_image_comparison_slider_image_before": {
-                        "url": "/images/7.jpg",
+                        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376643/nextlevelhandy/images/7__jpg.jpg",
                         "id": 1297,
                         "size": "",
                         "alt": "",
                         "source": "library"
                       },
                       "pafe_before_after_image_comparison_slider_image_after": {
-                        "url": "/images/77.jpg",
+                        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376644/nextlevelhandy/images/77__jpg.jpg",
                         "id": 1298,
                         "size": "",
                         "alt": "",
@@ -505,271 +505,271 @@
               "gallery": [
                 {
                   "id": 1345,
-                  "url": "/images/gggg6.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376654/nextlevelhandy/images/gggg6__jpg.jpg"
                 },
                 {
                   "id": 1344,
-                  "url": "/images/gggg5.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376654/nextlevelhandy/images/gggg5__jpg.jpg"
                 },
                 {
                   "id": 1343,
-                  "url": "/images/gggg4.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376654/nextlevelhandy/images/gggg4__jpg.jpg"
                 },
                 {
                   "id": 1342,
-                  "url": "/images/gggg3.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376654/nextlevelhandy/images/gggg3__jpg.jpg"
                 },
                 {
                   "id": 1341,
-                  "url": "/images/gggg2.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376653/nextlevelhandy/images/gggg2__jpg.jpg"
                 },
                 {
                   "id": 1340,
-                  "url": "/images/gggg1.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376653/nextlevelhandy/images/gggg1__jpg.jpg"
                 },
                 {
                   "id": 1330,
-                  "url": "/images/ggg1.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376653/nextlevelhandy/images/ggg1__jpg.jpg"
                 },
                 {
                   "id": 1331,
-                  "url": "/images/ggg2.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376652/nextlevelhandy/images/ggg2__jpg.jpg"
                 },
                 {
                   "id": 1332,
-                  "url": "/images/ggg3.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376653/nextlevelhandy/images/ggg3__jpg.jpg"
                 },
                 {
                   "id": 1333,
-                  "url": "/images/ggg4.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376654/nextlevelhandy/images/ggg4__jpg.jpg"
                 },
                 {
                   "id": 1334,
-                  "url": "/images/ggg5.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376653/nextlevelhandy/images/ggg5__jpg.jpg"
                 },
                 {
                   "id": 1335,
-                  "url": "/images/ggg6.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376653/nextlevelhandy/images/ggg6__jpg.jpg"
                 },
                 {
                   "id": 1325,
-                  "url": "/images/gg6.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376652/nextlevelhandy/images/gg6__jpg.jpg"
                 },
                 {
                   "id": 1324,
-                  "url": "/images/gg5.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376652/nextlevelhandy/images/gg5__jpg.jpg"
                 },
                 {
                   "id": 1323,
-                  "url": "/images/gg4.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376652/nextlevelhandy/images/gg4__jpg.jpg"
                 },
                 {
                   "id": 1322,
-                  "url": "/images/gg3.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376652/nextlevelhandy/images/gg3__jpg.jpg"
                 },
                 {
                   "id": 1321,
-                  "url": "/images/gg2.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376651/nextlevelhandy/images/gg2__jpg.jpg"
                 },
                 {
                   "id": 1320,
-                  "url": "/images/gg1.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376651/nextlevelhandy/images/gg1__jpg.jpg"
                 },
                 {
                   "id": 1298,
-                  "url": "/images/77.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376644/nextlevelhandy/images/77__jpg.jpg"
                 },
                 {
                   "id": 1297,
-                  "url": "/images/7.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376643/nextlevelhandy/images/7__jpg.jpg"
                 },
                 {
                   "id": 1296,
-                  "url": "/images/55.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376643/nextlevelhandy/images/55__jpg.jpg"
                 },
                 {
                   "id": 1295,
-                  "url": "/images/5.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376643/nextlevelhandy/images/5__jpg.jpg"
                 },
                 {
                   "id": 1294,
-                  "url": "/images/44.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376643/nextlevelhandy/images/44__jpg.jpg"
                 },
                 {
                   "id": 1293,
-                  "url": "/images/4.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376642/nextlevelhandy/images/4__jpg.jpg"
                 },
                 {
                   "id": 1288,
-                  "url": "/images/11-2.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376640/nextlevelhandy/images/11-2__jpg.jpg"
                 },
                 {
                   "id": 1287,
-                  "url": "/images/1-1.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376642/nextlevelhandy/images/1-1__jpg.jpg"
                 },
                 {
                   "id": 1271,
-                  "url": "/images/11.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376641/nextlevelhandy/images/11__jpg.jpg"
                 },
                 {
                   "id": 1278,
-                  "url": "/images/11-1.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376641/nextlevelhandy/images/11-1__jpg.jpg"
                 },
                 {
                   "id": 1279,
-                  "url": "/images/22.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376641/nextlevelhandy/images/22__jpg.jpg"
                 },
                 {
                   "id": 1280,
-                  "url": "/images/2.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376641/nextlevelhandy/images/2__jpg.jpg"
                 },
                 {
                   "id": 1284,
-                  "url": "/images/3.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376641/nextlevelhandy/images/3__jpg.jpg"
                 },
                 {
                   "id": 1285,
-                  "url": "/images/33.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376642/nextlevelhandy/images/33__jpg.jpg"
                 },
                 {
                   "id": 897,
-                  "url": "/images/floor1.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376647/nextlevelhandy/images/floor1__jpg.jpg"
                 },
                 {
                   "id": 882,
-                  "url": "/images/floor.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376647/nextlevelhandy/images/floor__jpg.jpg"
                 },
                 {
                   "id": 899,
-                  "url": "/images/floor2.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376648/nextlevelhandy/images/floor2__jpg.jpg"
                 },
                 {
                   "id": 900,
-                  "url": "/images/floor3.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376648/nextlevelhandy/images/floor3__jpg.jpg"
                 },
                 {
                   "id": 860,
-                  "url": "/images/kit2.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376655/nextlevelhandy/images/kit2__jpg.jpg"
                 },
                 {
                   "id": 858,
-                  "url": "/images/kit1.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376655/nextlevelhandy/images/kit1__jpg.jpg"
                 },
                 {
                   "id": 836,
-                  "url": "/images/win4.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376658/nextlevelhandy/images/win4__jpg.jpg"
                 },
                 {
                   "id": 850,
-                  "url": "/images/kit.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376655/nextlevelhandy/images/kit__jpg.jpg"
                 },
                 {
                   "id": 811,
-                  "url": "/images/bath4.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376652/nextlevelhandy/images/bath4__jpg.jpg"
                 },
                 {
                   "id": 810,
-                  "url": "/images/bath3.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376649/nextlevelhandy/images/bath3__jpg.jpg"
                 },
                 {
                   "id": 778,
-                  "url": "/images/dry2.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376646/nextlevelhandy/images/dry2__jpg.jpg"
                 },
                 {
                   "id": 779,
-                  "url": "/images/dry4.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376647/nextlevelhandy/images/dry4__jpg.jpg"
                 },
                 {
                   "id": 780,
-                  "url": "/images/dry5.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376647/nextlevelhandy/images/dry5__jpg.jpg"
                 },
                 {
                   "id": 797,
-                  "url": "/images/bath.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376645/nextlevelhandy/images/bath__jpg.jpg"
                 },
                 {
                   "id": 808,
-                  "url": "/images/bath1.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376645/nextlevelhandy/images/bath1__jpg.jpg"
                 },
                 {
                   "id": 809,
-                  "url": "/images/bath2.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376645/nextlevelhandy/images/bath2__jpg.jpg"
                 },
                 {
                   "id": 777,
-                  "url": "/images/dry-1.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376646/nextlevelhandy/images/dry-1__jpg.jpg"
                 },
                 {
                   "id": 776,
-                  "url": "/images/drt1.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376646/nextlevelhandy/images/drt1__jpg.jpg"
                 },
                 {
                   "id": 774,
-                  "url": "/images/dry.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376646/nextlevelhandy/images/dry__jpg.jpg"
                 },
                 {
                   "id": 760,
-                  "url": "/images/gen55.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376651/nextlevelhandy/images/gen55__jpg.jpg"
                 },
                 {
                   "id": 759,
-                  "url": "/images/gen44.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376651/nextlevelhandy/images/gen44__jpg.jpg"
                 },
                 {
                   "id": 758,
-                  "url": "/images/gen33.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376652/nextlevelhandy/images/gen33__jpg.jpg"
                 },
                 {
                   "id": 721,
-                  "url": "/images/h3.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376655/nextlevelhandy/images/h3__jpg.jpg"
                 },
                 {
                   "id": 722,
-                  "url": "/images/h4.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376655/nextlevelhandy/images/h4__jpg.jpg"
                 },
                 {
                   "id": 743,
-                  "url": "/images/gen1.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376650/nextlevelhandy/images/gen1__jpg.jpg"
                 },
                 {
                   "id": 757,
-                  "url": "/images/gen22.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376651/nextlevelhandy/images/gen22__jpg.jpg"
                 },
                 {
                   "id": 720,
-                  "url": "/images/h2.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376654/nextlevelhandy/images/h2__jpg.jpg"
                 },
                 {
                   "id": 705,
-                  "url": "/images/handy.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376655/nextlevelhandy/images/handy__jpg.jpg"
                 },
                 {
                   "id": 719,
-                  "url": "/images/h1.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376654/nextlevelhandy/images/h1__jpg.jpg"
                 },
                 {
                   "id": 667,
-                  "url": "/images/ken.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376655/nextlevelhandy/images/ken__jpg.jpg"
                 },
                 {
                   "id": 825,
-                  "url": "/images/win.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376657/nextlevelhandy/images/win__jpg.jpg"
                 },
                 {
                   "id": 833,
-                  "url": "/images/win1.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376658/nextlevelhandy/images/win1__jpg.jpg"
                 },
                 {
                   "id": 834,
-                  "url": "/images/win2.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376658/nextlevelhandy/images/win2__jpg.jpg"
                 },
                 {
                   "id": 835,
-                  "url": "/images/win3.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376658/nextlevelhandy/images/win3__jpg.jpg"
                 },
                 {
                   "id": 1270,
-                  "url": "/images/1.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376641/nextlevelhandy/images/1__jpg.jpg"
                 }
               ],
               "galleries": [

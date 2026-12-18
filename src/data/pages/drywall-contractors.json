@@ -6,7 +6,7 @@
       "flex_direction": "column",
       "background_background": "classic",
       "background_image": {
-        "url": "/images/broad.jpg",
+        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376645/nextlevelhandy/images/broad__jpg.jpg",
         "id": 644,
         "size": "",
         "alt": "",
@@ -253,7 +253,7 @@
                     "custom_attributes": ""
                   },
                   "__dynamic__": {
-                    "link": "[elementor-tag id=\"8466546\" name=\"contact-url\" settings=\"%7B%22link_type%22%3A%22tel%22%2C%22tel_number%22%3A%22(708)%20551-8296%22%7D\"]"
+                    "link": "[elementor-tag id=\"8466546\" name=\"contact-url\" settings=\"%7B%22link_type%22%3A%22tel%22%2C%22tel_number%22%3A%22(815)%20401-2059%22%7D\"]"
                   }
                 },
                 "elements": [],
@@ -291,7 +291,7 @@
                 "settings": {
                   "image": {
                     "id": 774,
-                    "url": "/images/dry.jpg",
+                    "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376646/nextlevelhandy/images/dry__jpg.jpg",
                     "alt": "",
                     "source": "library",
                     "size": ""
@@ -550,19 +550,19 @@
               "gallery": [
                 {
                   "id": 776,
-                  "url": "/images/drt1.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376646/nextlevelhandy/images/drt1__jpg.jpg"
                 },
                 {
                   "id": 778,
-                  "url": "/images/dry2.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376646/nextlevelhandy/images/dry2__jpg.jpg"
                 },
                 {
                   "id": 779,
-                  "url": "/images/dry4.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376647/nextlevelhandy/images/dry4__jpg.jpg"
                 },
                 {
                   "id": 780,
-                  "url": "/images/dry5.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376647/nextlevelhandy/images/dry5__jpg.jpg"
                 }
               ],
               "galleries": [
@@ -676,7 +676,7 @@
             "id": "1fa83a1",
             "elType": "widget",
             "settings": {
-              "editor": "<p class=\"ds-markdown-paragraph\">We provide expert drywall services throughout our\u00a0<strong>20-mile service radius from Bradley, IL</strong>, including:<br /><strong>Bradley, Bourbonnais, Kankakee, Manteno, Momence, Herscher, Grant Park, Aroma Park, Bonfield, Chebanse, St. Anne</strong>, and surrounding communities.</p><hr />",
+              "editor": "<p class=\"ds-markdown-paragraph\">We provide expert drywall services throughout our\u00a0<strong>30-mile service radius from Bradley, IL (including nearby towns in Iroquois and Will County)</strong>, including:<br /><strong>Bradley, Bourbonnais, Kankakee, Manteno, Momence, Herscher, Grant Park, Aroma Park, Bonfield, Chebanse, St. Anne</strong>, and surrounding communities.</p><hr />",
               "typography_typography": "custom",
               "typography_font_family": "Inter",
               "typography_font_size": {
@@ -766,7 +766,7 @@
             "id": "85d7daa",
             "elType": "widget",
             "settings": {
-              "editor": "<p class=\"ds-markdown-paragraph\">For drywall installation, repair, or finishing that stands the test of time, contact The Next Level Handyman LLC.</p><p class=\"ds-markdown-paragraph\"><strong>\ud83d\udcde Call for a Free On-Site Assessment: <a href=\"tel:(708) 551-8296\">(708) 551-8296</a></strong><br /><strong>\ud83d\udce7 Email:\u00a0<a href=\"mailto:thenextlevelhandymanllc@gmail.com\">thenextlevelhandymanllc@gmail.com</a></strong><br /><strong>\ud83d\udd58 Hours: Monday - Saturday, 8:00 AM - 4:00 PM</strong><br /><strong>\ud83d\udccd Proudly Serving Bradley, IL &amp; All Nearby Towns</strong></p><p class=\"ds-markdown-paragraph\"><em><strong>Licensed Drywall Contractor \u2022 Fully Insured \u2022 BBB Accredited \u2022 Free Estimates</strong></em></p>",
+              "editor": "<p class=\"ds-markdown-paragraph\">For drywall installation, repair, or finishing that stands the test of time, contact The Next Level Handyman LLC.</p><p class=\"ds-markdown-paragraph\"><strong>\ud83d\udcde Call for a Free On-Site Assessment: <a href=\"tel:+18154012059\">(815) 401-2059</a></strong><br /><strong>\ud83d\udce7 Email:\u00a0<a href=\"mailto:thenextlevelhandymanllc@gmail.com\">thenextlevelhandymanllc@gmail.com</a></strong><br /><strong>\ud83d\udd58 Hours: Monday–Friday: 9 AM–5 PM | Saturday–Sunday: Closed</strong><br /><strong>\ud83d\udccd Proudly Serving Bradley, IL &amp; All Nearby Towns</strong></p><p class=\"ds-markdown-paragraph\"><em><strong>Licensed Drywall Contractor \u2022 Fully Insured \u2022 BBB Accredited \u2022 Free Estimates</strong></em></p>",
               "typography_typography": "custom",
               "typography_font_family": "Inter",
               "typography_font_size": {

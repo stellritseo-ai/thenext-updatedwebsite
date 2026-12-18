@@ -1,0 +1,1416 @@
+{
+  "industry": "Handyman",
+  "organization": {
+    "name": "The Next Level Handyman LLC",
+    "phone": "(815) 401-2059",
+    "email": "thenextlevelhandymanllc@gmail.com",
+    "timeZone": "America/Chicago",
+    "zipCodes": [
+      "60401",
+      "60468",
+      "60901",
+      "60913",
+      "60914",
+      "60915",
+      "60922",
+      "60940",
+      "60941",
+      "60950",
+      "60954",
+      "60964"
+    ]
+  },
+  "categories": [
+    {
+      "uuid": "pbcat_1615b5adcd1c47ea80ea7506f2747df7",
+      "name": "Mounting",
+      "subcategories": [
+        {
+          "uuid": "pbcat_9b0d7f7c32f7498c8af6b2ba9d6dbb79",
+          "name": "TV mounting",
+          "services": [
+            {
+              "uuid": "olit_1a8820a77ced40c087f44fb8fef38deb",
+              "name": "TV mounting (standard, no in-wall wiring)",
+              "description": "Priced per TV. (Customer provides TV.) TVs mounted on brick or stone, or above a fireplace, are priced separately due to the extra labor and specialty drill bits and tools these surfaces require. (Not included: in-wall wiring or cable concealment.)",
+              "priceCents": 18500,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_2da4dfab4980409c979f4d807008dba2",
+              "name": "TV mounting on brick, stone or above fireplace",
+              "description": "Priced per TV. (Customer provides TV and bracket.) Includes masonry drilling with specialty bits and anchors, safe mount placement above the fireplace, leveling, and cord management on the wall surface. (Not included: cable raceways, recessed power pass-through kits, or in-wall cable management kits.)",
+              "priceCents": 25000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_6eadc42f931e431c92a539f57f980bb0",
+              "name": "TV mounting with in-wall power and cable concealment",
+              "description": "Priced per TV. (Customer provides TV.) Includes mounting the TV, cutting in and installing an in-wall power and cable kit, running power and HDMI behind the wall, and patching the openings. Patches are left smooth and primed, ready for paint. In-wall kit is billed separately unless the customer supplies one. (Not included: new electrical circuits or touch-up painting of patched areas. Touch-up painting is available at our hourly rate with customer-supplied paint. We take pride in our color matching, and in most cases the patch is hard to spot, but because wall age, sheen and lighting vary, an exact match cannot be guaranteed.)",
+              "priceCents": 45000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_13cd17cecf0340309bde14a6dd521822",
+          "name": "Hang art, mirrors or pictures",
+          "services": [
+            {
+              "uuid": "olit_a5ad44da0e9e420f9611b34891a03c3a",
+              "name": "Hang heavy art or mirror",
+              "description": "Hang 1 heavy art piece or mirror, up to about 50 lbs, with proper anchors or cleat, and level. Additional heavy pieces on the same visit are $45 each, and light pictures or frames under about 15 lbs are $25 each. (Not included: pieces over 50 lbs, masonry walls, or framing.)",
+              "priceCents": 12500,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_7800ff12a1084a35ba9665ef19f325f6",
+              "name": "Additional heavy art or mirror (same visit)",
+              "description": "Add-on to a heavy art or mirror visit: hang each additional piece up to about 50 lbs with proper anchors or cleat, and level. (Not included: pieces over 50 lbs, masonry walls, or framing. Only available with a booked visit.)",
+              "priceCents": 4500,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_ced514003ea347609f904068a7096e6f",
+              "name": "Light picture or frame (same visit, under 15 lbs)",
+              "description": "Add-on to any visit: hang each light picture or frame under about 15 lbs with appropriate hangers, and level. (Not included: gallery-wall layout planning, masonry walls, or framing. Only available with a booked visit.)",
+              "priceCents": 2500,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_1273177ae0a5470d8dfbea8b1b5ab8c9",
+          "name": "Hang shelves",
+          "services": [
+            {
+              "uuid": "olit_7b13556bf4c0454f81e0bb190dbbdaac",
+              "name": "Hang shelf (first shelf)",
+              "description": "Install 1 floating or bracket shelf into studs or rated anchors, and level. (Customer provides shelf.) Additional shelves on the same visit are $60 each. (Not included: shelf systems or closet organizers, which are quoted separately, custom-built shelving, or masonry walls.)",
+              "priceCents": 15000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_c82fd03e1bc24a8292d8d65944551d68",
+              "name": "Additional shelf (same visit)",
+              "description": "Add-on to a shelf visit: install each additional floating or bracket shelf into studs or rated anchors, and level. (Customer provides shelves.) (Not included: shelf systems or closet organizers, custom-built shelving, or masonry walls. Only available with a booked visit.)",
+              "priceCents": 6000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_e776abf33eab4f0fbdb47e6f0f1e9d2d",
+          "name": "Furniture assembly",
+          "services": [
+            {
+              "uuid": "olit_168a4bc18c244d9ab2c485e7e72c79c6",
+              "name": "Furniture assembly: small item",
+              "description": "Priced per item. Assemble 1 small flat-pack item, such as a nightstand, end table, TV stand, small bookshelf or chair. Place it in the room and put packaging in the customer's bin. (Customer provides furniture.) (Not included: anchoring to the wall, available as an add-on.)",
+              "priceCents": 12500,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_9bf7964a78934b359e1332017d1295b2",
+              "name": "Furniture assembly: medium item",
+              "description": "Priced per item. Assemble 1 medium flat-pack item, such as a desk, tall bookshelf, bed frame without storage, or dresser with up to 4 drawers. Place it in the room and put packaging in the customer's bin. (Customer provides furniture.) (Not included: anchoring to the wall, available as an add-on.)",
+              "priceCents": 20000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_9d6f8c8cc38e474b9cafbeb046f37d37",
+              "name": "Furniture assembly: large item",
+              "description": "Priced per item. Assemble 1 large flat-pack item, such as a dresser with 5 to 8 drawers, a bed frame with storage drawers, or an entertainment center. Place it in the room and put packaging in the customer's bin. (Customer provides furniture.) (Not included: wardrobes or armoires, bunk or loft beds, sectionals, sheds or playsets, which are quoted separately, or anchoring to the wall, available as an add-on.)",
+              "priceCents": 30000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_e0c0e8731a844ee8adf7a8fb2f3b7afd",
+              "name": "Anchor furniture to wall (add-on)",
+              "description": "Add-on to any visit: secure each dresser, bookshelf or TV stand to a wall stud with an anti-tip kit, to help prevent tip-overs. (Customer provides anti-tip kit, or we use the one included with the furniture.) (Not included: masonry walls or anchoring without a stud. Only available with a booked visit.)",
+              "priceCents": 2500,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_85269d0d18fc406e955f540e8088278c",
+          "name": "Grab bars",
+          "services": [
+            {
+              "uuid": "olit_099d74e96c1146e78f619f065c4526be",
+              "name": "Grab bar installation (first bar)",
+              "description": "Locate studs or install rated anchors, mount 1 grab bar, and load test. Tile walls included. (Customer provides grab bar.) Each additional grab bar on the same visit is $75. (Not included: wall blocking behind finished walls.)",
+              "priceCents": 12500,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_566328874a5d40708552c2ab586d5be8",
+              "name": "Additional grab bar (same visit)",
+              "description": "Add-on to a grab bar visit: locate studs or install rated anchors, mount each additional grab bar, and load test. Tile walls included. (Customer provides grab bars.) (Not included: wall blocking behind finished walls. Only available with a booked visit.)",
+              "priceCents": 7500,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_d1a05b77a40849cebfcf32c4dc99eb08",
+          "name": "Blinds and curtain rods",
+          "services": [
+            {
+              "uuid": "olit_1646941127694b749aae54473ddc4c02",
+              "name": "Blind installation (first blind)",
+              "description": "Install 1 blind or shade, inside or outside mount, and test operation. (Customer provides blind or shade.) Priced at our minimum service charge. Each additional blind on the same visit is $40. (Not included: custom or motorized blinds, or windows over 10 ft.)",
+              "priceCents": 12500,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_307ca59965f94d93a032ad025bab1b03",
+              "name": "Additional blind (same visit)",
+              "description": "Add-on to a blind visit: install each additional blind or shade, inside or outside mount, and test operation. (Customer provides blind or shade.) (Not included: custom or motorized blinds, or windows over 10 ft. Only available with a booked visit.)",
+              "priceCents": 4000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_e98bf148f02c4b6399f6d50239be75a1",
+              "name": "Curtain rod hanging",
+              "description": "Hang 1 to 2 curtain rods with brackets into studs or anchors, level, and hang curtains. (Customer provides curtain rods and curtains.) Each additional curtain rod on the same visit is $40. (Not included: masonry walls or motorized tracks.)",
+              "priceCents": 12500,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_81dc65cda4834d0fb750de2becb7b691",
+              "name": "Additional curtain rod (same visit)",
+              "description": "Add-on to a curtain rod or blind visit: hang each additional curtain rod with brackets into studs or anchors, level, and hang curtains. (Customer provides curtain rods and curtains.) (Not included: masonry walls or motorized tracks. Only available with a booked visit.)",
+              "priceCents": 4000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_2b0cc4169d274451be65e06f4575d278",
+          "name": "Appliance installation",
+          "services": [
+            {
+              "uuid": "olit_bea7586b580140a6bf365f6c20e8778c",
+              "name": "Appliance installation (washer, dryer, range)",
+              "description": "Connect and set 1 washer, dryer or electric range to existing hookups, level, and test. (Customer provides appliance.) (Not included: gas line work, new outlets, or new vents.)",
+              "priceCents": 17500,
+              "bookableAs": "job"
+            }
+          ]
+        }
+      ],
+      "directServices": []
+    },
+    {
+      "uuid": "pbcat_bcb1122bfe2e4b16bc759c14dd4e9806",
+      "name": "Plumbing",
+      "subcategories": [
+        {
+          "uuid": "pbcat_532ae45ded324b13878c8ccc1567e5b8",
+          "name": "Toilet repair",
+          "services": [
+            {
+              "uuid": "olit_9d4401f04b6e40899d906b03d12e7f2a",
+              "name": "Toilet repair (flapper, fill valve or handle)",
+              "description": "Diagnose and repair a running or slow-filling toilet by replacing the flapper and fill valve. Adjust chain and water level. (Materials billed separately.) (Not included: flush valve replacement, which is a separate service, or wax ring and shut-off valve replacements, which are billed hourly plus materials.)",
+              "priceCents": 15000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_aa4c5add7cc349a792c04800cbd5f25d",
+              "name": "Toilet flush valve replacement",
+              "description": "Shut off and drain the tank, remove the tank from the bowl, replace the flush valve with new tank-to-bowl gasket and bolts, reinstall the tank, and test for leaks. Includes new flapper. Standard materials billed separately. (Not included: cracked tank or bowl, wax ring reset, or shut-off valve replacement, billed hourly plus materials.)",
+              "priceCents": 25000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_7cd6c608a6924faf8a0cbf13c153974d",
+          "name": "Toilet installation",
+          "services": [
+            {
+              "uuid": "olit_37f0bfd1a7834646b0c6255993608ea3",
+              "name": "Toilet installation",
+              "description": "Remove existing toilet. Install new wax ring and toilet. (Customer provides toilet.) (Not included: flange repair, subfloor repair and shut-off valve replacement are separate and billed hourly plus materials.)",
+              "priceCents": 22500,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_c8fbe8142041468a92b689d6d37b6e1c",
+          "name": "Faucet replacement",
+          "services": [
+            {
+              "uuid": "olit_f033ccd232cf406ca234db18ed3b46e0",
+              "name": "Faucet replacement, kitchen or bathroom (customer-supplied faucet)",
+              "description": "Remove old faucet, install new faucet and test for leaks. Price generally covers a standard kitchen or bathroom faucet. (Customer provides faucet.) (Not included: shut-off valve or drain/P-trap replacement, billed hourly at $100/hr plus materials, usually up to about 1 hour.)",
+              "priceCents": 20000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_5bf651cddbbb47a596e98193453b1554",
+          "name": "Garbage disposal",
+          "services": [
+            {
+              "uuid": "olit_2493228dbf1245f3ab96e711ac1d238c",
+              "name": "Garbage disposal installation",
+              "description": "Remove old disposal, install new unit on existing wiring and plumbing, and test. (Customer provides garbage disposal.) (Not included: new outlet or new switch. Any drain rerouting is billed hourly, with materials billed separately.)",
+              "priceCents": 14000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_4de6219e7fc3453c916a7479ac627bdc",
+          "name": "Dishwasher installation",
+          "services": [
+            {
+              "uuid": "olit_ab622e9e59854e38b99334f58f1367e1",
+              "name": "Dishwasher installation",
+              "description": "Remove old dishwasher. Install new dishwasher using the existing water supply, drain and electrical. New supply line and power cord kit billed at cost if needed. (Customer provides dishwasher.) Tip: most appliance and home improvement stores deliver, so schedule delivery before your appointment. (Not included: cabinet modifications or new circuit installation. If needed, these are billed hourly, with materials billed separately.)",
+              "priceCents": 25000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_a39621e0ec0346bf8f5e5b26088f12f6",
+          "name": "Re-caulk tub or shower",
+          "services": [
+            {
+              "uuid": "olit_b7fe43ee95af4c17907980054614b800",
+              "name": "Re-caulk tub or shower",
+              "description": "Remove old silicone from 1 tub or shower, clean and dry, and apply new mildew-resistant silicone. Silicone included. Shower usable after 24 hours. (Not included: grout repair, tile replacement, or mold remediation.)",
+              "priceCents": 19000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_5bd43fce30704a0288bce33b3c277782",
+          "name": "Sink installation",
+          "services": [
+            {
+              "uuid": "olit_9316194425c04fe4b143d23bad91a803",
+              "name": "Sink installation",
+              "description": "Remove old sink, install new sink with drain and faucet connections on existing plumbing, and test. (Customer provides sink.) Tip: if your current faucet is more than a couple of years old, we recommend having a new faucet on site for your installation. Older faucets often have worn seals and corroded fittings that can leak or break when removed and reinstalled. (Not included: countertop cutting, or repairs to an existing faucet that leaks or breaks during reinstallation.)",
+              "priceCents": 35000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_4290623a77bc4e9a9b7d376680593e53",
+          "name": "Vanity installation",
+          "services": [
+            {
+              "uuid": "olit_a1c22ad377cd4fa294b94a75beb34b63",
+              "name": "Vanity installation",
+              "description": "Priced for a standard, straightforward single vanity swap. Remove old vanity, install new vanity and top, reconnect faucet and drain, and caulk. (Customer provides vanity and top.) Tip: most home improvement stores deliver, so schedule delivery before your appointment. If we need to pick up the vanity, an hourly trip charge applies (see Item pickup service). Double vanities, floating vanities and heavy stone countertops cost more to maneuver and secure than smaller single vanities, and removal of large or heavy old units can also push the total cost higher. (Not included: moving water lines or drains, drywall repair, water damage repair or flooring repair. If needed, these tasks are billed hourly, with materials billed separately.)",
+              "priceCents": 50000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_3aa951f6dd89414dbbe6a6ccb45d3321",
+          "name": "Shower valve",
+          "services": [
+            {
+              "uuid": "olit_2b85efef447a404890d4b935da2105dd",
+              "name": "Shower cartridge replacement",
+              "description": "Replace the cartridge in a single-handle shower or tub valve to stop drips and fix temperature problems, tested for leaks. Cartridge billed at cost. (Not included: replacing the valve body, work inside the wall, or wall and tile repair.)",
+              "priceCents": 17500,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_7d9018c49fca431b9ff8006db40a3e7a",
+              "name": "Shower valve replacement ($400 to $900, by estimate)",
+              "description": "Replace a worn or leaking shower or tub valve. Most valve replacements run $400 to $900. The range is wide because every shower is different: the price depends on how hard it is to reach the valve (an access panel, drywall or tile), the type of valve and the condition of the pipes, and whether the wall, drywall or tile needs repair afterward. Valve replacement is done by an Illinois licensed plumber; we coordinate the job and handle any wall repair. You'll get an exact price at the estimate visit. (Many drips and temperature problems are fixed with a cartridge replacement instead; ask us at the estimate.)",
+              "priceCents": 40000,
+              "bookableAs": "estimate"
+            }
+          ]
+        }
+      ],
+      "directServices": []
+    },
+    {
+      "uuid": "pbcat_7d7347fde1364ddd9c1370789c806e67",
+      "name": "Electrical",
+      "subcategories": [
+        {
+          "uuid": "pbcat_906acef8fb17425281fd949a5d0184b5",
+          "name": "Light fixtures",
+          "services": [
+            {
+              "uuid": "olit_060d974ad70f436f8f8498d062b787d2",
+              "name": "Additional light fixture (same visit)",
+              "description": "Add-on to a light fixture or ceiling fan visit: remove old light fixture and install each additional new light fixture. (Customer provides light fixture.) (Not included: ceiling fans, which take more time and are a separate service, chandeliers, which are priced separately by weight, new box, new wiring, or ceilings over 10 ft. Only available with a booked visit.)",
+              "priceCents": 5000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_2b46ffaaa415405eabfbafbe8a0905df",
+              "name": "Light fixture replacement (first fixture)",
+              "description": "Remove old light fixture. Install new light fixture. (Customer provides light fixture.) Each additional fixture on the same visit is $50. (Not included: ceiling fans, which take more time and are a separate service, chandeliers, which are priced separately by weight, new box, new wiring, or ceilings over 10 ft.)",
+              "priceCents": 15000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_cf9d05380065447db61ac308dbcee58b",
+          "name": "Chandelier installation",
+          "services": [
+            {
+              "uuid": "olit_92feaefe97b14626906bd96c59eae184",
+              "name": "Chandelier installation: medium (20 to 40 lbs)",
+              "description": "Remove old fixture and install 1 chandelier from 20 to 40 lbs, such as a tiered, multi-arm or beaded style, on an existing box and wiring, with ceilings up to 10 ft. Includes assembly, hanging to the right height, and testing. (Customer provides chandelier. Check the weight on the box.) (Not included: a support-rated box or brace, available as an add-on and usually needed at this weight, new wiring or a new location, or ceilings over 10 ft.)",
+              "priceCents": 30000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_15bdb60a043447c39d948e64deb95251",
+              "name": "Chandelier support box or brace (add-on)",
+              "description": "Add-on to a chandelier or ceiling fan visit: replace the existing ceiling box with a support-rated box or brace, so the ceiling can safely hold the weight. Box or brace billed at cost. (Not included: drywall patching or painting around the new box, or ceilings with no attic or joist access, which are billed hourly. Only available with a booked visit.)",
+              "priceCents": 10000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_88f8274801244fc89517e128f389f96f",
+              "name": "Chandelier installation: small (up to 20 lbs)",
+              "description": "Remove old fixture and install 1 chandelier up to 20 lbs, such as a shaded or simple 3 to 5 arm style, on an existing box and wiring, with ceilings up to 10 ft. Includes light assembly, hanging to the right height, and testing. (Customer provides chandelier. Check the weight on the box.) (Not included: a support-rated box or brace, available as an add-on, new wiring or a new location, or ceilings over 10 ft.)",
+              "priceCents": 20000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_398332b3504448918c094a9e57ff5b2c",
+              "name": "Chandelier installation: large (40 to 60 lbs)",
+              "description": "Remove old fixture and install 1 chandelier from 40 to 60 lbs, such as a crystal or large multi-tier style, on an existing box and wiring, with ceilings up to 10 ft. Includes assembly, hanging crystals, hanging to the right height, and testing. (Customer provides chandelier. Check the weight on the box.) (Not included: a support-rated box or brace, available as an add-on and usually needed at this weight, new wiring or a new location, or ceilings over 10 ft.)",
+              "priceCents": 40000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_c0d640353bcf497fa1fa5fda365e32e8",
+          "name": "Ceiling fans",
+          "services": [
+            {
+              "uuid": "olit_616046c2e95945f79db2739f56fea82f",
+              "name": "Ceiling fan installation (first fan, existing rated box)",
+              "description": "Install 1 ceiling fan on an existing fan-rated box and wiring, balance, and test. (Customer provides ceiling fan.) Each additional ceiling fan on the same visit is $175. Light fixtures added to a ceiling fan visit are $50 each. (Not included: new rated box or brace, new wiring, or ceilings over 10 ft, which are an add-on.)",
+              "priceCents": 22500,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_061a30ef5d43438e8670155f1511c8b6",
+              "name": "Additional ceiling fan (same visit)",
+              "description": "Add-on to a ceiling fan visit: install each additional ceiling fan on an existing fan-rated box and wiring, balance, and test. (Customer provides ceiling fan.) (Not included: new rated box or brace, new wiring, or ceilings over 10 ft, which are an add-on. Only available with a booked visit.)",
+              "priceCents": 17500,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_bb81195b41d449ccafb603cf6509b371",
+          "name": "Bathroom exhaust fan",
+          "services": [
+            {
+              "uuid": "olit_eaf0645539ae4292b108d1764789ac26",
+              "name": "Bathroom exhaust fan repair",
+              "description": "Diagnose and repair 1 bathroom exhaust fan, such as motor or grille replacement on the existing housing. Materials billed separately. Tip: you can often find the exact replacement part yourself. With the fan switched off, gently pull down the grille and squeeze the wire springs to release it, then take a photo of the label inside the housing showing the brand and model number, and search it online. Having the part on hand when we arrive saves you a trip charge. If a matching part isn't available, a full replacement is usually the better choice. (Not included: new ductwork or roof vent.)",
+              "priceCents": 19000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_4a02058b1560418bb4ba145bfa91248e",
+              "name": "Bathroom exhaust fan replacement (same opening)",
+              "description": "Remove old bathroom exhaust fan. Install new exhaust fan in the existing opening, connected to existing wiring and duct, and test. (Customer provides exhaust fan.) If the new fan needs a larger ceiling opening, see the larger opening service. (Not included: new ductwork or roof vent, new wiring, or attic access work.)",
+              "priceCents": 35000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_9d92ccf193c844d9b0d67bef37a6ecea",
+              "name": "Bathroom exhaust fan replacement (larger opening)",
+              "description": "Remove old bathroom exhaust fan, cut the ceiling opening larger to fit the new fan housing, secure it to the framing, reconnect existing wiring and duct, and test. Duct adapter or short duct section billed at cost if needed. (Customer provides exhaust fan.) (Not included: drywall repair or painting beyond the fan grille, a new duct run or roof vent, new wiring, or ceilings with no attic access, which are billed hourly plus materials.)",
+              "priceCents": 45000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_3525328715964494aa78250b5e336814",
+              "name": "Bathroom exhaust fan new installation (no existing fan)",
+              "description": "Install a new bathroom exhaust fan where there is none: cut a new ceiling opening, mount the housing to the framing, run new insulated duct through the attic to a new roof or soffit vent, connect power from the bathroom's existing light circuit with a new switch, and test. Priced for a single-story home or top floor with attic access above the bathroom. Duct, vent cap, switch and wire billed at cost. (Customer provides exhaust fan.) (Not included: bathrooms with no attic above, such as a first floor under a second story, which are quoted separately, new circuits, a permit if your town requires one, or drywall repair or painting beyond the fan grille.) (Roof access: we take care to protect your roof, but we are not responsible for pre-existing damage, or for shingles or flashing that are aged, brittle or already damaged. If the roof appears unsafe, we vent through the soffit or wall instead.)",
+              "priceCents": 85000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_bb79a14ca0bc457d81f20af987f6e98b",
+          "name": "Thermostat",
+          "services": [
+            {
+              "uuid": "olit_f36411eb238a4bfc8723aea7eafb06f2",
+              "name": "Thermostat installation",
+              "description": "Remove old thermostat, install new thermostat on existing wiring, set up schedule and Wi-Fi, and test the system. (Customer provides thermostat.) (Not included: C-wire installation or HVAC repairs.)",
+              "priceCents": 14000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_db454872d7cf473e93e4bccb08e5ca64",
+          "name": "Outlets, switches and GFCIs",
+          "services": [
+            {
+              "uuid": "olit_6912a9d4eff24a0c8fb946b3f159dd11",
+              "name": "Additional outlet or light switch (same visit)",
+              "description": "Add-on to an outlet or switch visit: replace each additional existing outlet or switch with a like-for-like device on existing wiring, and test. (Not included: GFCI outlets, which are priced separately, new circuits or aluminum wiring. Only available with a booked visit.)",
+              "priceCents": 4000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_3c72a6d1edbc4d19aadf9796938d4f2c",
+              "name": "GFCI outlet installation (first GFCI)",
+              "description": "Replace 1 existing outlet with a GFCI outlet and test protection downstream. (Customer provides GFCI outlet, on hand at arrival.) If we supply the GFCI, it is billed separately at cost. Each additional GFCI on the same visit is $50. (Not included: new circuit or box.)",
+              "priceCents": 15000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_81c108e97fb1492aa6bb78a9a7fc4c31",
+              "name": "Outlet or light switch replacement (first device, like-for-like)",
+              "description": "Replace 1 existing outlet or switch with a like-for-like device on existing wiring, and test. Each additional outlet or switch on the same visit is $40. (Not included: new circuits or aluminum wiring.)",
+              "priceCents": 12500,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_ffa7a9485bce489b9fc3c09bb8593d6c",
+              "name": "Additional GFCI outlet (same visit)",
+              "description": "Add-on to an outlet, switch or GFCI visit: replace each additional existing outlet with a GFCI outlet and test protection downstream. (Customer provides GFCI outlet, on hand at arrival.) If we supply the GFCI, it is billed separately at cost. (Not included: new circuit or box. Only available with a booked visit.)",
+              "priceCents": 5000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_145b9e3c77164ddd86d1ebd8bd5e25de",
+          "name": "Smoke and CO detectors",
+          "services": [
+            {
+              "uuid": "olit_bd2793c77a6c4f3ba018dd479ddb4cd9",
+              "name": "Additional smoke / CO detector (same visit)",
+              "description": "Add-on to a detector visit: mount and test each additional battery-powered smoke or carbon monoxide detector. (Customer provides detector.) (Not included: hardwired or interconnected detectors. Only available with a booked visit.)",
+              "priceCents": 2500,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_af0efbd53108450d9654abfbad91d16e",
+              "name": "Smoke / CO detector install (first detector, battery)",
+              "description": "Mount and test 1 battery-powered smoke or carbon monoxide detector. (Customer provides detector.) Each additional detector on the same visit is $25. (Not included: hardwired or interconnected detectors.)",
+              "priceCents": 12500,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_909f169e13244463aba2dfb619451bc9",
+          "name": "Video doorbell",
+          "services": [
+            {
+              "uuid": "olit_748ae5c074c144c9ba1d5ccfcf1659b3",
+              "name": "Video doorbell install (existing wiring)",
+              "description": "Remove old doorbell, install new video doorbell on existing wiring and transformer, connect to app and Wi-Fi, and test. (Customer provides video doorbell.) (Not included: new transformer or wiring.)",
+              "priceCents": 15000,
+              "bookableAs": "job"
+            }
+          ]
+        }
+      ],
+      "directServices": []
+    },
+    {
+      "uuid": "pbcat_40dcc898924348d0af70f1153bd4b3b3",
+      "name": "Doors & Windows",
+      "subcategories": [
+        {
+          "uuid": "pbcat_051672bec4924fc6adfe4175c5d44ac2",
+          "name": "Interior door repair",
+          "services": [
+            {
+              "uuid": "olit_df1ffd4665064dc7a3e1c5698b351bbd",
+              "name": "Interior door repair or adjustment",
+              "description": "Adjust or repair 1 interior door: hinges, latch, strike plate, sticking or rubbing, and minor planing. (Not included: new door or frame rebuild.)",
+              "priceCents": 12500,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_70386aee3df840ffb95144396fc90584",
+          "name": "Door jamb repair",
+          "services": [
+            {
+              "uuid": "olit_c48185998ca3448ab349ef4323d593ba",
+              "name": "Door jamb repair",
+              "description": "Repair 1 damaged door jamb, such as a jamb split at the strike from a forced entry, or a rotted section at the bottom of an exterior door frame. Cut out and replace or reinforce the damaged section, reset the strike with long screws into the framing, reinstall trim as needed, and fill and caulk, ready for paint. Wood, PVC jamb section and hardware billed at cost. (Not included: full door frame replacement, rotted sill or subfloor repair, new door or lock, or painting, which are billed hourly plus materials or are separate services.)",
+              "priceCents": 27500,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_3db457337836423f87b74b9ba72b81d7",
+          "name": "Door installation",
+          "services": [
+            {
+              "uuid": "olit_785e5b8a0a294bc0a530f2f7854cd09f",
+              "name": "Door installation, pre-hung hollow core",
+              "description": "Priced per door, with the door on site. Tip: most home improvement stores deliver, so schedule delivery before your appointment. Install 1 pre-hung hollow core interior door in an existing opening, shim, level, reinstall existing trim, and install hardware. (Customer provides pre-hung door and hardware.) If we need to pick up the door, an hourly trip charge applies (see Item pickup service). Solid core doors are priced separately. Door painting is available for $225 per door. (Not included: framing changes or painting.)",
+              "priceCents": 35000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_9ff5557006164c329e7606e71a514917",
+              "name": "Door installation, pre-hung solid core",
+              "description": "Priced per door, with the door on site. Tip: most home improvement stores deliver, so schedule delivery before your appointment. Install 1 pre-hung solid core interior door in an existing opening. Solid core doors weigh 2 to 3 times as much as hollow core, so they take extra care to carry, set, shim and secure, including long hinge screws into the framing so the door doesn't sag. Reinstall existing trim and install hardware. (Customer provides pre-hung door and hardware.) If we need to pick up the door, an hourly trip charge applies (see Item pickup service). Door painting is available for $225 per door. (Not included: framing changes, exterior doors, or painting.)",
+              "priceCents": 45000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_52e84f17687645059c3a7d552cb32906",
+              "name": "Door installation, pre-hung exterior",
+              "description": "Priced per door, with the door on site. Tip: most home improvement stores deliver, so schedule delivery before your appointment. Remove the old exterior door and frame, and install 1 pre-hung single exterior door, up to 36 inches wide, in the existing opening. Includes a sill pan or flashing under the threshold, shimming, leveling and securing to the framing, low-expansion foam insulation around the frame, reinstalling interior trim, caulking the exterior, installing your lockset and deadbolt, and adjusting the weatherstripping for a tight seal. Flashing, foam, shims and caulk billed at cost. (Customer provides pre-hung door, lockset and deadbolt.) If we need to pick up the door, an hourly trip charge applies (see Item pickup service). (Not included: doors with sidelights or transoms, double or French doors, storm doors, resizing the opening, rotted sill, subfloor or framing repair, brick, siding or exterior trim repair, or painting. If needed, these are billed hourly plus materials or quoted separately.)",
+              "priceCents": 60000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_2db882d6bd08426dbe644feb48daeaea",
+          "name": "Storm doors",
+          "services": [
+            {
+              "uuid": "olit_48e08501583145e8882e4a77df153a6e",
+              "name": "Storm door installation",
+              "description": "Priced per door, with the storm door on site. Tip: most home improvement stores deliver, so schedule delivery before your appointment. Remove the old storm door if there is one, then install 1 new full-view, high-view or screen-and-glass storm door on the existing exterior door frame. Includes the Z-bar or mounting frame, drip cap, sweep, closer, latch and handle, adjusting for a smooth close and tight seal, and caulking the frame. (Customer provides storm door kit.) If we need to pick up the storm door, an hourly trip charge applies (see Item pickup service). (Not included: rotted or out-of-square door frame or brick mold repair, custom-size or retractable-screen doors, or painting. If needed, these are billed hourly plus materials or quoted separately.)",
+              "priceCents": 22500,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_9b0561ac299e40ba9b07153843749905",
+              "name": "Storm door repair or adjustment",
+              "description": "Repair 1 storm door that slams, drags, won't latch or lets in drafts: replace the closer, latch or sweep, tighten or re-hang the hinges, and adjust for a smooth close. Replacement parts billed at cost. (Not included: glass or screen panel replacement, bent or damaged door frames, or rotted door frame repair, which are billed hourly plus materials.)",
+              "priceCents": 12500,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_075b8838a665435e8a6968d0f76b6647",
+          "name": "Door painting",
+          "services": [
+            {
+              "uuid": "olit_972333198fa24e7399b2d15ac5938f77",
+              "name": "Door painting (per door)",
+              "description": "Priced per door. Remove and reinstall hardware, lightly sand, and paint both sides and edges of 1 door, 2 coats. Works for new installs or existing doors. (Customer provides paint.) If we need to pick up or color-match the paint, an hourly trip charge applies (see Item pickup service). (Not included: stripping old paint, door repairs, or painting the frame or trim.)",
+              "priceCents": 22500,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_80f38fa764664ffca0ffdbd4271bf84a",
+          "name": "Exterior door weatherstripping",
+          "services": [
+            {
+              "uuid": "olit_0426e8b702d947639dc4f6068bc2688c",
+              "name": "Weatherstrip, threshold and door sweep (exterior door)",
+              "description": "Priced per door. Remove old weatherstripping, threshold and door sweep on 1 exterior door, and install new. Adjust for a proper seal. Materials billed separately at cost. (Not included: door replacement or rotted sill or subfloor repair, billed hourly plus materials.)",
+              "priceCents": 15000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_022fe921feb5446b9ab174e5b657a1d3",
+          "name": "Door locks and knobs",
+          "services": [
+            {
+              "uuid": "olit_c391f3a3cee3495ea47e90c2be7e7338",
+              "name": "Door lock and deadbolt replacement (per door)",
+              "description": "Priced per door. Remove and replace the knob or lever, the deadbolt, or both on 1 door, using the existing door prep. Adjust the strike plates and test that everything locks smoothly. (Customer provides knob or lever and deadbolt.) Additional interior door knobs or levers on the same visit are $50 each. (Not included: drilling new door prep, smart lock Wi-Fi setup beyond the manufacturer's app, or rekeying.)",
+              "priceCents": 12500,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_72ed42f6b351486d9c83355b34267c4c",
+              "name": "Additional interior door knob or lever (same visit)",
+              "description": "Add-on to a door lock visit: replace each additional interior passage or privacy knob or lever, such as bedroom, bathroom and closet doors, on the existing door prep, and adjust the strike. (Customer provides knobs or levers.) (Not included: drilling new door prep, or exterior locks and deadbolts, which are $125 per door. Only available with a booked visit.)",
+              "priceCents": 5000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_4e716bb89b504edcbc2b541c2446f287",
+          "name": "Window weatherstripping",
+          "services": [
+            {
+              "uuid": "olit_20373971ae81448bb12700f05d53e985",
+              "name": "Weatherstrip window (per window)",
+              "description": "Per window: remove old and install new weatherstripping or seal on 1 window. Standard materials included. Visit minimum applies. (Not included: window repair or glass replacement.)",
+              "priceCents": 10000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_dc5806abe7f94c849ac1af345d708b29",
+          "name": "Window and door screens",
+          "services": [
+            {
+              "uuid": "olit_525ce1b9c9f94ccb8c4f333b6e063974",
+              "name": "Window screen repair (first screen)",
+              "description": "Rescreen 1 standard window screen: remove the old spline and torn mesh, then install new fiberglass or aluminum mesh with new spline, stretched tight in the existing frame. Screen mesh and spline billed at cost. Each additional screen on the same visit is $40. Can be done on site or picked up and returned. (Not included: bent or broken frames, corner keys, or building a new screen frame, which are billed hourly plus materials, or specialty pet-proof or solar mesh, which is billed at cost.)",
+              "priceCents": 12500,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_7a2cce8bd1374bb599a12f8d85260390",
+              "name": "Additional window screen (same visit)",
+              "description": "Add-on to a screen repair visit: rescreen each additional standard window screen with new mesh and spline. Screen mesh and spline billed at cost. (Not included: frame repairs, new frames, or specialty mesh. Only available with a booked visit.)",
+              "priceCents": 4000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_5aa51b5104f54df193a2145dfca803d1",
+              "name": "Patio or sliding door screen repair",
+              "description": "Rescreen 1 patio or sliding screen door with new mesh and spline, and adjust or clean the rollers so it slides smoothly. Screen mesh and spline billed at cost. (Not included: replacement rollers, handles or latches, which are billed at cost, bent or broken frames, which are billed hourly plus materials, or a new screen door.)",
+              "priceCents": 15000,
+              "bookableAs": "job"
+            }
+          ]
+        }
+      ],
+      "directServices": []
+    },
+    {
+      "uuid": "pbcat_9e822e57aafc434ba2ce86994bca4286",
+      "name": "Drywall & Paint",
+      "subcategories": [
+        {
+          "uuid": "pbcat_80f34920d3274f65adedd3cf115d58a4",
+          "name": "Drywall repair",
+          "services": [
+            {
+              "uuid": "olit_0869261b22a24911928a2f40e2de73ad",
+              "name": "Drywall patch (small)",
+              "description": "Patch up to 3 small drywall holes, up to 6 inches each: patch, mud, sand and prime. (Not included: texture matching or full-wall paint, which are add-ons.)",
+              "priceCents": 25000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_405c47c1f41943d58f0a4d23934a0e89",
+              "name": "Drywall repair (larger area)",
+              "description": "Repair a larger damaged drywall area, up to about 4x4 ft: cut out, replace, tape, mud, sand and prime. (Not included: texture matching or paint.)",
+              "priceCents": 50000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_9e6813db46d249c8a1ed3fcd2feeee6e",
+          "name": "Wall painting",
+          "services": [
+            {
+              "uuid": "olit_6c29ca46c84649d7998bc1bb5e70c15f",
+              "name": "Wall painting: small room (up to 100 sq ft floor)",
+              "description": "Paint the walls of 1 room up to 100 square feet of floor, such as a bathroom, laundry room, hallway or walk-in closet, with standard walls up to 9 ft. 2 coats: move and cover furniture, fill nail holes, cut in, roll, and clean up. Paint billed separately at cost. Ceiling painting is available starting at $350. (Not included: ceiling, trim or doors, which are add-ons, wallpaper removal, major drywall repairs, or walls over 9 ft.)",
+              "priceCents": 45000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_505604e24cd544f2adcc4a344fe33866",
+              "name": "Wall painting: medium room (101 to 200 sq ft floor)",
+              "description": "Paint the walls of 1 room from 101 to 200 square feet of floor, such as a bedroom or office up to about 12x16, with standard walls up to 9 ft. 2 coats: move and cover furniture, fill nail holes, cut in, roll, and clean up. Paint billed separately at cost. Ceiling painting is available starting at $350. (Not included: ceiling, trim or doors, which are add-ons, wallpaper removal, major drywall repairs, or walls over 9 ft.)",
+              "priceCents": 75000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_e948d0b61bf142ad859c18c38b3df02c",
+              "name": "Wall painting: large room (201 to 350 sq ft floor)",
+              "description": "Paint the walls of 1 room from 201 to 350 square feet of floor, such as a living room, family room or primary bedroom up to about 15x22, with standard walls up to 9 ft. 2 coats: move and cover furniture, fill nail holes, cut in, roll, and clean up. Paint billed separately at cost. Ceiling painting is available starting at $350. (Not included: ceiling, trim or doors, which are add-ons, wallpaper removal, major drywall repairs, or walls over 9 ft.)",
+              "priceCents": 110000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_eff657d569df4ed2a24b4e568a18a191",
+          "name": "Ceiling painting",
+          "services": [
+            {
+              "uuid": "olit_6cc619df9e924386986ce5f933fc5ab8",
+              "name": "Ceiling painting: small room (up to 100 sq ft)",
+              "description": "One ceiling up to 100 square feet, such as a bathroom, hallway, laundry room or walk-in closet. Cover floors and furniture, cut in along walls, roll 2 coats, and clean up. Paint billed separately at cost. (Not included: popcorn ceiling removal, which may contain asbestos in older homes, texture repair or retexturing, drywall repairs, or ceilings over 10 ft, billed hourly plus materials.)",
+              "priceCents": 35000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_d6445cb4184244b8b3b17b6e9e9dc880",
+              "name": "Ceiling painting: medium room (101 to 200 sq ft)",
+              "description": "One ceiling from 101 to 200 square feet, such as a bedroom or office up to about 12x16. Cover floors and furniture, cut in along walls, roll 2 coats, and clean up. Paint billed separately at cost. (Not included: popcorn ceiling removal, which may contain asbestos in older homes, texture repair or retexturing, drywall repairs, or ceilings over 10 ft, billed hourly plus materials.)",
+              "priceCents": 60000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_dad4a4e468e84495bd48355429112b25",
+              "name": "Ceiling painting: large room (201 to 350 sq ft)",
+              "description": "One ceiling from 201 to 350 square feet, such as a living room, family room or primary bedroom up to about 15x22. Cover floors and furniture, cut in along walls, roll 2 coats, and clean up. Paint billed separately at cost. (Not included: popcorn ceiling removal, which may contain asbestos in older homes, texture repair or retexturing, drywall repairs, or ceilings over 10 ft, billed hourly plus materials.)",
+              "priceCents": 95000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_45a5ce5afefe4c29a863f9ea00e7359c",
+          "name": "Exterior painting",
+          "services": [
+            {
+              "uuid": "olit_8290c3a7d9a1435083f6aeb10341ba2c",
+              "name": "Exterior painting: single-story home up to 1,000 sq ft",
+              "description": "Exterior of a single-story home up to 1,000 sq ft. Paint at cost. We confirm your price at an estimate visit. (Rot repair not included. Two-story homes priced by estimate.)",
+              "priceCents": 275000,
+              "bookableAs": "estimate"
+            },
+            {
+              "uuid": "olit_5672062b346c4f1c85c8e67e5ddbe5e6",
+              "name": "Exterior painting: single-story home 1,001 to 1,500 sq ft",
+              "description": "Exterior of a single-story home from 1,001 to 1,500 sq ft. Paint at cost. We confirm your price at an estimate visit. (Rot repair not included. Two-story homes priced by estimate.)",
+              "priceCents": 410000,
+              "bookableAs": "estimate"
+            },
+            {
+              "uuid": "olit_83e35c100eb34dea859aa90e305f9d2b",
+              "name": "Exterior painting: single-story home 1,501 to 2,000 sq ft",
+              "description": "Exterior of a single-story home from 1,501 to 2,000 sq ft. Paint at cost. We confirm your price at an estimate visit. (Rot repair not included. Two-story homes priced by estimate.)",
+              "priceCents": 550000,
+              "bookableAs": "estimate"
+            },
+            {
+              "uuid": "olit_483448f8877a471794088c9cf5195f63",
+              "name": "Exterior painting: single-story home 2,001 to 2,500 sq ft",
+              "description": "Exterior of a single-story home from 2,001 to 2,500 sq ft. Paint at cost. We confirm your price at an estimate visit. (Rot repair not included. Two-story homes priced by estimate.)",
+              "priceCents": 690000,
+              "bookableAs": "estimate"
+            },
+            {
+              "uuid": "olit_01fb7971b6cc44eeaa8804e2b4ce3606",
+              "name": "Exterior painting: single-story home 2,501 to 3,000 sq ft",
+              "description": "Exterior of a single-story home from 2,501 to 3,000 sq ft. Paint at cost. We confirm your price at an estimate visit. (Rot repair not included. Two-story homes priced by estimate.)",
+              "priceCents": 825000,
+              "bookableAs": "estimate"
+            },
+            {
+              "uuid": "olit_de0ba80aa97b495f9a238ef4d8a26bf6",
+              "name": "Exterior painting: shed",
+              "description": "Exterior of a shed. Paint at cost. We confirm your price at an estimate visit. (Rot repair not included.)",
+              "priceCents": 80000,
+              "bookableAs": "estimate"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_d30aefada5364c7285e7ec1c402a4440",
+          "name": "Ceiling repair",
+          "services": [
+            {
+              "uuid": "olit_aef558fd5b6d4c4088c28dc1d9628fa7",
+              "name": "Ceiling patch (small)",
+              "description": "Patch up to 3 small ceiling holes, up to 6 inches each: patch, mud, sand and stain-blocking prime. Includes drop cloths and cleanup. (Not included: texture matching, billed hourly at $100/hr plus materials, usually 2 to 4 hours; or ceiling paint.) Texture matching includes dry time and priming between coats, and may need a return visit.",
+              "priceCents": 30000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_107139c489004647ab15b7a96c4c3265",
+              "name": "Ceiling repair (medium)",
+              "description": "Repair one damaged ceiling area up to about 2x2 ft: cut out, replace drywall, tape, mud, sand and stain-blocking prime. Includes drop cloths and cleanup. (Not included: texture matching, billed hourly at $100/hr plus materials, usually 4 to 6 hours; ceiling paint; or fixing the source of any leak.) Texture matching includes dry time and priming between coats, and may need a return visit.",
+              "priceCents": 45000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_ad47cd82a8d149e89909a61af022aeb6",
+              "name": "Ceiling repair (large)",
+              "description": "Repair one damaged ceiling area up to about 4x4 ft: cut out, add backing as needed, replace drywall, tape, mud, sand and stain-blocking prime. Includes drop cloths and cleanup. (Not included: texture matching, billed hourly at $100/hr plus materials, usually 6 to 8 hours; ceiling paint; or fixing the source of any leak.) Texture matching includes dry time and priming between coats, and may need a return visit.",
+              "priceCents": 65000,
+              "bookableAs": "job"
+            }
+          ]
+        }
+      ],
+      "directServices": []
+    },
+    {
+      "uuid": "pbcat_afd1775982b64facb33e8dbd7ce67c4f",
+      "name": "Exterior & Maintenance",
+      "subcategories": [
+        {
+          "uuid": "pbcat_c5ed2db927424470a213d279d5d74806",
+          "name": "Gutter cleaning",
+          "services": [
+            {
+              "uuid": "olit_2ec47bd502e946708fdde04f31be1343",
+              "name": "Gutter cleaning (single story)",
+              "description": "Clean gutters and downspouts on a single-story home, up to about 150 linear ft, bag debris, and flush downspouts. Two-story homes are priced separately. (Not included: gutter repair or gutter guard installation.)",
+              "priceCents": 15000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_20006c235d904e9f8d5c49e51581231c",
+              "name": "Gutter cleaning (two-story)",
+              "description": "Clean gutters and downspouts on a two-story home, up to about 150 linear ft, bag debris, and flush downspouts. Includes extended ladder work and safety setup for second-story gutters. (Not included: three-story homes or steep roofs, gutter repair, or gutter guard installation.) (Ladder access: our work requires extended ladders against your home. We take care to protect your siding and gutters, but we are not responsible for pre-existing damage, or for gutters, hangers, siding or trim that are aged, loose, rusted or already damaged and may bend, crack or detach during normal access. If ladder access appears unsafe, we may decline the work, and the minimum service charge applies.)",
+              "priceCents": 30000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_715b9a748063448d9145638b155689fc",
+          "name": "Fence or gate repair",
+          "services": [
+            {
+              "uuid": "olit_175ed01dc5b34073aabd8a855eaa8a90",
+              "name": "Fence or gate repair",
+              "description": "Repair 1 section of fence or gate: reset or replace up to 1 post or 3 to 5 pickets or rails, and adjust gate latch and hinges. Lumber billed separately. (Not included: full section replacement or new fence installation.)",
+              "priceCents": 50000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_ba6600024f964cc5be2503d5b2c36b89",
+          "name": "Dryer vent cleaning",
+          "services": [
+            {
+              "uuid": "olit_4dccd48861104138833df644ad9a68da",
+              "name": "Dryer vent cleaning: basement or first floor",
+              "description": "Clean 1 dryer vent line from a basement or first-floor dryer to the exterior wall, clear lint, and check airflow. (Not included: rerouting or replacing vent duct, roof vents, or long runs, which are priced separately.)",
+              "priceCents": 15000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_8f172e917c0e4e64a9ff77656c0de568",
+              "name": "Dryer vent cleaning: second floor",
+              "description": "Clean 1 dryer vent line from a second-floor dryer to the exterior, including the extra duct length, clear lint, and check airflow. (Not included: rerouting or replacing vent duct, roof vents, or long runs, which are priced separately.)",
+              "priceCents": 20000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_c52a799d094d424f9d25503b3833706a",
+              "name": "Dryer vent cleaning: roof vent",
+              "description": "Clean 1 dryer vent line that exits through the roof, including roof access, clearing the roof cap, clearing lint from the duct, and checking airflow. (Not included: steep or unsafe roofs, roof cap replacement, rerouting or replacing vent duct, or long runs, which are priced separately.) (Roof access: our work requires walking on the roof. We take care to protect your roof, but we are not responsible for pre-existing damage, or for shingles, flashing or roof caps that are aged, brittle or already damaged and may crack or loosen during normal access. If the roof appears unsafe, we may decline roof work, and the minimum service charge applies.)",
+              "priceCents": 25000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_90add59cef5a4eed8ffbd568a5d951db",
+              "name": "Dryer vent cleaning: long run",
+              "description": "Clean 1 long dryer vent run, such as a basement dryer venting out at the second or third floor, clear lint along the full length, and check airflow. (Not included: steep or unsafe roofs, roof cap replacement, or rerouting or replacing vent duct, billed hourly plus materials.) (Roof access: if the vent exits through the roof, our work requires walking on the roof. We take care to protect your roof, but we are not responsible for pre-existing damage, or for shingles, flashing or roof caps that are aged, brittle or already damaged and may crack or loosen during normal access. If the roof appears unsafe, we may decline roof work, and the minimum service charge applies.)",
+              "priceCents": 40000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_258f24cf55c94e6ba5ea17d7ee9fc537",
+          "name": "Garage door opener",
+          "services": [
+            {
+              "uuid": "olit_28a3e143433349a991842ba7daa44810",
+              "name": "Garage door opener installation",
+              "description": "Install 1 garage door opener on an existing door and outlet, program remotes and keypad, and safety test. (Customer provides garage door opener.) (Not included: door or spring repair, or new outlet.)",
+              "priceCents": 37500,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_2999929195ee4b099254570710d51e0e",
+          "name": "Mailbox",
+          "services": [
+            {
+              "uuid": "olit_58dd44421aeb4f80930762db38b4a32e",
+              "name": "Mailbox and post replacement",
+              "description": "Remove old mailbox and post, dig out the old footing, set a new post in concrete, and mount the new mailbox, level and to USPS height and placement rules. Mailbox, post and concrete billed separately at cost, or customer provides mailbox and post. We contact JULIE (811) to mark underground utilities before digging, so allow a few business days before your appointment. (Not included: brick or masonry mailbox structures, removing old footings that are unusually large, or digging into rock, roots or marked utility lines, billed hourly plus materials.)",
+              "priceCents": 45000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_e47cc8369d254c0ca095e3623359762d",
+              "name": "Mailbox installation (mailbox only)",
+              "description": "Remove old mailbox and install 1 new mailbox, either mounted on the house or on an existing post in good condition. Mailbox billed separately at cost, or customer provides. Must meet USPS height and placement rules. Mailbox and post replacement is priced separately. (Not included: post replacement, brick or masonry mailbox structures.)",
+              "priceCents": 12500,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_43168cd588794562ae78019d4e796a5e",
+          "name": "Window and door caulking",
+          "services": [
+            {
+              "uuid": "olit_6e88510e739547debe72b53f55cb0015",
+              "name": "Caulking repair (first 3 windows or doors)",
+              "description": "Remove failing caulk and re-caulk up to 3 windows, doors or trim openings. Standard caulk included. Each additional window or door on the same visit is $50. (Not included: rotted trim or window repair.)",
+              "priceCents": 22500,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_6f8043cfcb0541a4aa9d69435580a127",
+              "name": "Additional window or door caulking (same visit)",
+              "description": "Add-on to a caulking visit, after the first 3 openings: remove failing caulk and re-caulk each additional window, door or trim opening. Standard caulk included. (Not included: rotted trim or window repair. Only available with a booked visit.)",
+              "priceCents": 5000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_cfa3973633f1481c8493b64edac3b595",
+          "name": "Pressure washing",
+          "services": [
+            {
+              "uuid": "olit_81279e3e3a2d4d578884c2783d85c538",
+              "name": "Pressure washing: small (patio, walkway or 1-car driveway, up to 300 sq ft)",
+              "description": "Pressure wash a patio, walkway, porch or 1-car driveway, up to about 300 sq ft, using the customer's water source. (Not included: sealing or stain removal treatments.)",
+              "priceCents": 20000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_3cf1e174f6ab4fd98b19d04ef5bcc10e",
+              "name": "Pressure washing: medium (standard 2-car driveway, 301 to 600 sq ft)",
+              "description": "Pressure wash a standard 2-car driveway or a large patio, about 301 to 600 sq ft, using the customer's water source. (Not included: sealing or stain removal treatments.)",
+              "priceCents": 30000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_378bbfdedaa54de1aecc80ff3e3dfd2e",
+              "name": "Pressure washing: large (3-car or long driveway, 601 to 1,000 sq ft)",
+              "description": "Pressure wash a 3-car driveway, a long driveway, or a driveway plus walkway and patio, about 601 to 1,000 sq ft, using the customer's water source. (Not included: sealing or stain removal treatments.)",
+              "priceCents": 45000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_50e37786ebe54cae8c17753215e4dccd",
+          "name": "Deck and porch repair",
+          "services": [
+            {
+              "uuid": "olit_a91aeb49b2ff4c07a4a078e73470b0eb",
+              "name": "Deck board replacement (first board, up to 12 ft)",
+              "description": "Remove 1 damaged deck board up to 12 ft, then cut, fit and fasten a new board. Lumber billed separately at cost. Each additional board on the same visit is $50. If rot is found in the joists underneath once the board is removed, that repair is billed hourly. (Not included: staining or sealing the new board to match, or structural repairs.)",
+              "priceCents": 17500,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_bd16416148cf4d409d6c447c995c39cb",
+              "name": "Additional deck board (same visit)",
+              "description": "Add-on to a deck board visit: remove each additional damaged board up to 12 ft, then cut, fit and fasten a new board. Lumber billed separately at cost. If rot is found in the joists underneath, that repair is billed hourly. (Not included: staining or sealing to match, or structural repairs. Only available with a booked visit.)",
+              "priceCents": 5000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_8993da75a703465f8d1614677979bad3",
+              "name": "Step tread replacement (per step)",
+              "description": "Remove and replace 1 damaged deck or porch step tread, cut and fastened to the existing stringers. Lumber billed separately at cost. Visit minimum applies when booked on its own. (Not included: stair stringer or structural repairs, which are quoted separately, or staining and sealing to match.)",
+              "priceCents": 7500,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_33a001b87383492187cc645bb3514729",
+              "name": "Railing section repair (up to 8 ft)",
+              "description": "Repair or replace 1 loose or damaged deck or porch railing section up to 8 ft, including balusters and top rail, secured to existing posts. Lumber billed separately at cost. (Not included: replacing railing posts, structural repairs, or staining and sealing to match.)",
+              "priceCents": 20000,
+              "bookableAs": "job"
+            }
+          ]
+        }
+      ],
+      "directServices": []
+    },
+    {
+      "uuid": "pbcat_e2ca993581964e23904d8ca5d742db18",
+      "name": "Tile",
+      "subcategories": [
+        {
+          "uuid": "pbcat_5d312c1853e5410ea8f2c01329484949",
+          "name": "Re-grout tile",
+          "services": [
+            {
+              "uuid": "olit_87531e68a7f845deb0283e0aa5d9ef6a",
+              "name": "Re-grout tile",
+              "description": "Remove old grout and re-grout tile, up to about 1 bathroom floor or shower walls, then clean and seal. Grout and sealer billed separately. (Not included: tile replacement.)",
+              "priceCents": 62500,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_98ba74e399834887b55414bbd6627c53",
+          "name": "Tile backsplash",
+          "services": [
+            {
+              "uuid": "olit_97877d9297834aa582b04bf9f666b7fb",
+              "name": "Tile backsplash: small (up to 15 sq ft)",
+              "description": "Install a tile backsplash up to 15 sq ft, such as behind a stove, wet bar or bathroom vanity. One price covers ceramic, porcelain, subway, glass and mesh-backed mosaic tile in any standard pattern. Includes layout, cuts around outlets and windows, setting, grouting, sealing where needed, and caulking at the countertop. (Customer provides tile.) We supply the thinset, because each tile and application needs the right type, along with grout, caulk and edge trim, all billed at cost. You choose the grout color. (Not included: removing an old backsplash, which is an add-on, drywall repair, moving outlets, natural stone or slab backsplashes, or painting.)",
+              "priceCents": 50000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_39d0ff148dcc47d5a9ea2d4630465409",
+              "name": "Tile backsplash: medium (16 to 30 sq ft)",
+              "description": "Install a tile backsplash from 16 to 30 sq ft, about a standard kitchen. One price covers ceramic, porcelain, subway, glass and mesh-backed mosaic tile in any standard pattern. Done in 2 visits: day 1 to lay out, cut around outlets and windows, and set the tile, and day 2 to grout, seal where needed, and caulk at the countertop. (Customer provides tile.) We supply the thinset, because each tile and application needs the right type, along with grout, caulk and edge trim, all billed at cost. You choose the grout color. (Not included: removing an old backsplash, which is an add-on, drywall repair, moving outlets, natural stone or slab backsplashes, or painting.)",
+              "priceCents": 85000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_adb6978a507a452d91ef54541a38e264",
+              "name": "Tile backsplash: large (31 to 45 sq ft)",
+              "description": "Install a tile backsplash from 31 to 45 sq ft, such as a large or L-shaped kitchen. One price covers ceramic, porcelain, subway, glass and mesh-backed mosaic tile in any standard pattern. Done in 2 visits: day 1 to lay out, cut around outlets and windows, and set the tile, and day 2 to grout, seal where needed, and caulk at the countertop. (Customer provides tile.) We supply the thinset, because each tile and application needs the right type, along with grout, caulk and edge trim, all billed at cost. You choose the grout color. (Not included: removing an old backsplash, which is an add-on, drywall repair, moving outlets, natural stone or slab backsplashes, or painting.)",
+              "priceCents": 120000,
+              "bookableAs": "estimate"
+            }
+          ]
+        }
+      ],
+      "directServices": []
+    },
+    {
+      "uuid": "pbcat_c744e16a48584c8bb6c9689c5c10df88",
+      "name": "Safety",
+      "subcategories": [
+        {
+          "uuid": "pbcat_1fbe0fba36eb43a1901f8f31b84002fa",
+          "name": "Childproofing",
+          "services": [
+            {
+              "uuid": "olit_2377454269974d43a1f5bc5032d02cbd",
+              "name": "Childproofing (whole home)",
+              "description": "Install childproofing in a typical 3-bedroom home: cabinet locks, outlet covers, up to 2 gates, and anchor furniture and TVs to the wall. (Customer provides childproofing products.) Each additional gate is $50. (Not included: custom-built barriers or gates on stairs without a solid mounting surface.)",
+              "priceCents": 45000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_9eed9257958945119c5bc11f6dc89436",
+              "name": "Additional safety gate (same visit)",
+              "description": "Add-on to a childproofing visit: install each additional hardware-mounted or pressure-mounted safety gate. (Customer provides gate.) (Not included: custom-built barriers. Only available with a booked visit.)",
+              "priceCents": 5000,
+              "bookableAs": "job"
+            }
+          ]
+        }
+      ],
+      "directServices": []
+    },
+    {
+      "uuid": "pbcat_8661ea00235e4b249c16f29e36389afc",
+      "name": "Seasonal",
+      "subcategories": [
+        {
+          "uuid": "pbcat_40facc6c799647cdac70bc417a3c75c4",
+          "name": "Christmas light installation",
+          "services": [
+            {
+              "uuid": "olit_58288c3e49b7441f9ad50ac6d18b06a8",
+              "name": "Christmas lights: small (single-story, front roofline, up to 100 ft)",
+              "description": "Install lights along the front roofline of a single-story home, up to about 100 linear ft, with clips, and set the timer. (Customer provides lights, clips and timer.) A working outdoor outlet must be available. (Not included: takedown and storage, new outlets, or bushes and trees.) (Ladder access: we take care to protect your home, but we are not responsible for pre-existing damage, or for gutters, shingles or trim that are aged, loose or already damaged and may bend or crack during normal access.)",
+              "priceCents": 40000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_3807e1f3fc734e07ae3b569e7beca9a1",
+              "name": "Christmas lights: medium (single-story, full house, up to 200 ft)",
+              "description": "Install lights around the full roofline of a single-story home, up to about 200 linear ft, with clips, and set the timer. (Customer provides lights, clips and timer.) A working outdoor outlet must be available. (Not included: takedown and storage, new outlets, or bushes and trees.) (Ladder access: we take care to protect your home, but we are not responsible for pre-existing damage, or for gutters, shingles or trim that are aged, loose or already damaged and may bend or crack during normal access.)",
+              "priceCents": 65000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_ad94492bd22b4759ac0ac5f2082ae0c3",
+              "name": "Christmas lights: two-story front (up to 100 ft)",
+              "description": "Install lights along the front roofline of a two-story home, up to about 100 linear ft, with clips, and set the timer. Includes extended ladder work. (Customer provides lights, clips and timer.) A working outdoor outlet must be available. (Not included: takedown and storage, new outlets, bushes and trees, or steep roofs.) (Ladder access: we take care to protect your home, but we are not responsible for pre-existing damage, or for gutters, shingles or trim that are aged, loose or already damaged and may bend or crack during normal access. If ladder access appears unsafe, we may decline the work, and the minimum service charge applies.)",
+              "priceCents": 60000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_37568a08e73c410ca1f951af77aa973f",
+          "name": "Christmas light takedown",
+          "services": [
+            {
+              "uuid": "olit_90ded86478c04e0b912dcded6212df1c",
+              "name": "Christmas light takedown: single-story",
+              "description": "Take down lights and clips from a single-story roofline, up to about 200 linear ft, then neatly coil, label and pack them into the customer's bins for storage at the home. (Not included: off-site storage or replacing broken lights.) (Ladder access: we take care to protect your home, but we are not responsible for pre-existing damage, or for gutters, shingles or trim that are aged, loose or already damaged.)",
+              "priceCents": 20000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_02735cd287b5467894cc3c641d5eb5c0",
+              "name": "Christmas light takedown: two-story front",
+              "description": "Take down lights and clips from the front roofline of a two-story home, up to about 100 linear ft, with extended ladder work, then neatly coil, label and pack them into the customer's bins for storage at the home. (Not included: off-site storage or replacing broken lights.) (Ladder access: we take care to protect your home, but we are not responsible for pre-existing damage, or for gutters, shingles or trim that are aged, loose or already damaged. If ladder access appears unsafe, we may decline the work, and the minimum service charge applies.)",
+              "priceCents": 30000,
+              "bookableAs": "job"
+            }
+          ]
+        }
+      ],
+      "directServices": []
+    },
+    {
+      "uuid": "pbcat_8a2c764ca2e2409bb786f0a0ac582010",
+      "name": "Flooring",
+      "subcategories": [
+        {
+          "uuid": "pbcat_bb8b8d49dd2f4515bc405433090695fa",
+          "name": "Vinyl flooring",
+          "services": [
+            {
+              "uuid": "olit_f236e194e5df4666976b171b9f805e37",
+              "name": "Click-lock vinyl floor, small room (up to 50 sq ft)",
+              "description": "Install click-lock (floating) luxury vinyl tile or plank in a small room up to 50 sq ft, such as a half bath, laundry room or entry. Includes underlayment install if needed, all cuts around door jambs, toilets and cabinets, and transition strips. In most cases installed right over the existing floor. (Customer provides vinyl flooring and underlayment.) Transition strips billed at cost. (Not included: old flooring removal, toilet pull and reset, subfloor repair, floor leveling, or quarter round and baseboard. These are separate add-ons or billed hourly plus materials.)",
+              "priceCents": 45000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_724bbb579f9f4cc1affd876670eae7e0",
+              "name": "Click-lock vinyl floor, medium room (51 to 150 sq ft)",
+              "description": "Install click-lock (floating) luxury vinyl tile or plank in a room from 51 to 150 sq ft, such as a full bath or small kitchen. Includes underlayment install if needed, all cuts around door jambs, toilets and cabinets, and transition strips. In most cases installed right over the existing floor. (Customer provides vinyl flooring and underlayment.) Transition strips billed at cost. (Not included: old flooring removal, toilet pull and reset, moving appliances, subfloor repair, floor leveling, or quarter round and baseboard. These are separate add-ons or billed hourly plus materials.)",
+              "priceCents": 85000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_dd10b16730a94aca90ebe033ff744e4a",
+              "name": "Click-lock vinyl floor, large room (151 to 300 sq ft)",
+              "description": "Install click-lock (floating) luxury vinyl tile or plank in a room from 151 to 300 sq ft, such as a kitchen, bedroom or living room. Includes underlayment install if needed, all cuts around door jambs and cabinets, and transition strips. In most cases installed right over the existing floor. (Customer provides vinyl flooring and underlayment.) Transition strips billed at cost. Usually takes 2 days. (Not included: old flooring removal, moving furniture or appliances, subfloor repair, floor leveling, or quarter round and baseboard. These are separate add-ons or billed hourly plus materials.)",
+              "priceCents": 140000,
+              "bookableAs": "estimate"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_c2e99b0b4039426990cbe9a743f47a8a",
+          "name": "Tile flooring",
+          "services": [
+            {
+              "uuid": "olit_edf9b804508d4a63967de2cca6a8aa84",
+              "name": "Ceramic or porcelain tile floor: medium room (51 to 100 sq ft)",
+              "description": "Install a ceramic or porcelain tile floor in a room from 51 to 100 sq ft, such as a primary bath, laundry room or small kitchen. One price covers ceramic and porcelain tile up to 24 inches in any standard pattern. Done over 2 to 3 visits: lay out, cut and set the tile, then grout, seal where needed, and install transitions. (Customer provides tile.) We supply the thinset, because each tile and application needs the right type, along with grout, caulk and transition strips, all billed at cost. You choose the grout color. (Not included: removing the old floor, cement board or underlayment, or toilet pull and reset, which are add-ons, subfloor repair, floor leveling, heated floors, natural stone or tile over 24 inches, moving appliances, or baseboard and quarter round.)",
+              "priceCents": 170000,
+              "bookableAs": "estimate"
+            },
+            {
+              "uuid": "olit_e531e8c42d034509a618fe6e3e6265c2",
+              "name": "Ceramic or porcelain tile floor: small room (up to 50 sq ft)",
+              "description": "Install a ceramic or porcelain tile floor in a small room up to 50 sq ft, such as a half bath, full bath, laundry room or entry. One price covers ceramic and porcelain tile up to 24 inches in any standard pattern. Done in 2 visits: day 1 to lay out, cut around the toilet, door jambs and cabinets, and set the tile, and day 2 to grout, seal where needed, and install transitions. (Customer provides tile.) We supply the thinset, because each tile and application needs the right type, along with grout, caulk and transition strips, all billed at cost. You choose the grout color. (Not included: removing the old floor, cement board or underlayment, or toilet pull and reset, which are add-ons, subfloor repair, floor leveling, heated floors, natural stone or tile over 24 inches, or baseboard and quarter round.)",
+              "priceCents": 100000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_513fa02370d6485fa00c1e97344dd42c",
+          "name": "Quarter round or shoe molding",
+          "services": [
+            {
+              "uuid": "olit_0ae919a7c83642d4931f128d6a24c955",
+              "name": "Quarter round or shoe molding",
+              "description": "Cut, install and nail quarter round or shoe molding along the baseboards, priced per linear foot. Can be booked on its own or with a flooring job. When booked on its own, the $125 visit minimum applies. Molding billed at cost. (Not included: caulking or painting the molding, or baseboard replacement. If needed, these are billed hourly plus materials.)",
+              "priceCents": 300,
+              "bookableAs": "job"
+            }
+          ]
+        }
+      ],
+      "directServices": []
+    },
+    {
+      "uuid": "pbcat_6cad4536b12f463180f9c0a5ed74bdb6",
+      "name": "Carpentry & Trim",
+      "subcategories": [
+        {
+          "uuid": "pbcat_527d4744c6254f32bc32b1e64ba7bbaa",
+          "name": "Baseboard",
+          "services": [
+            {
+              "uuid": "olit_f53895825a6b4c2aaaf103afa5c4166b",
+              "name": "Baseboard section repair (up to 16 ft)",
+              "description": "Remove and replace 1 damaged section of baseboard up to 16 ft, matched as closely as possible to the existing profile. Nail holes filled and joints caulked, ready for paint. Baseboard billed at cost. (Not included: painting or staining, custom-milled profiles, or drywall and water damage repair behind the baseboard, which are billed hourly plus materials.)",
+              "priceCents": 17500,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_ff92cf5405084bbbae154f1194dbd55b",
+              "name": "Baseboard installation, 1 room (up to 50 linear ft)",
+              "description": "Remove old baseboard and install new baseboard in 1 average room up to 50 linear ft, such as a 12 x 12 ft bedroom or a bathroom, with mitered or coped corners. Nail holes filled and joints caulked, ready for paint. Baseboard billed at cost. (Not included: painting or staining, quarter round or shoe molding, or wall and floor repairs behind the baseboard, which are billed hourly plus materials.)",
+              "priceCents": 35000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_1a881baefd224d249dc2f5cc265d4757",
+              "name": "Baseboard installation, 2 rooms (up to 100 linear ft)",
+              "description": "Remove old baseboard and install new baseboard in 2 average rooms, up to 100 linear ft total, with mitered or coped corners. Nail holes filled and joints caulked, ready for paint. Baseboard billed at cost. (Not included: painting or staining, quarter round or shoe molding, or wall and floor repairs behind the baseboard, which are billed hourly plus materials.)",
+              "priceCents": 65000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_89ff448783e4411590f28e305779a9cc",
+              "name": "Baseboard installation, 3 rooms (up to 150 linear ft)",
+              "description": "Remove old baseboard and install new baseboard in 3 average rooms, up to 150 linear ft total, with mitered or coped corners. Nail holes filled and joints caulked, ready for paint. Baseboard billed at cost. (Not included: painting or staining, quarter round or shoe molding, or wall and floor repairs behind the baseboard, which are billed hourly plus materials.)",
+              "priceCents": 90000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_6fb2378d1adc4f5e97f1ce7469b1d494",
+              "name": "Baseboard installation, 4 rooms (up to 200 linear ft)",
+              "description": "Remove old baseboard and install new baseboard in 4 average rooms, up to 200 linear ft total, with mitered or coped corners. Nail holes filled and joints caulked, ready for paint. Baseboard billed at cost. Usually takes 1.5 days. (Not included: painting or staining, quarter round or shoe molding, or wall and floor repairs behind the baseboard, which are billed hourly plus materials.)",
+              "priceCents": 115000,
+              "bookableAs": "estimate"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_04f7198980f64be68443b96f035c17f8",
+          "name": "Crown molding",
+          "services": [
+            {
+              "uuid": "olit_ce6137dc772f4269843ea40e830b99cb",
+              "name": "Crown molding installation, 1 room (up to 50 linear ft)",
+              "description": "Install crown molding in 1 room up to 50 linear ft with ceilings up to 9 ft, with coped or mitered corners. Nail holes filled and joints caulked, ready for paint. Crown molding billed at cost. (Not included: painting or staining, removing existing crown, vaulted or ceilings over 9 ft, or built-up and custom profiles, which are quoted separately.)",
+              "priceCents": 60000,
+              "bookableAs": "job"
+            }
+          ]
+        },
+        {
+          "uuid": "pbcat_bb3a4ae8a7ad49519af7733e25ae3d5e",
+          "name": "Door and window casing",
+          "services": [
+            {
+              "uuid": "olit_a60579149ee54daea83f2ba08951006a",
+              "name": "Door or window casing, 1 opening",
+              "description": "Remove old casing and install new casing around 1 opening, with mitered corners. An opening is one door or one window. Nail holes filled and joints caulked, ready for paint. Casing billed at cost. (Not included: painting or staining, window stools and aprons, jamb extensions, or drywall repair around the opening, which are billed hourly plus materials.)",
+              "priceCents": 20000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_90c52fe8d07a4989b1bf389c1b543b56",
+              "name": "Door or window casing, 2 openings",
+              "description": "Remove old casing and install new casing around 2 openings, with mitered corners. An opening is one door or one window. Nail holes filled and joints caulked, ready for paint. Casing billed at cost. (Not included: painting or staining, window stools and aprons, jamb extensions, or drywall repair around the openings, which are billed hourly plus materials.)",
+              "priceCents": 30000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_38a65bf4f8444edf8c9a66cf8caf8e15",
+              "name": "Door or window casing, 3 openings",
+              "description": "Remove old casing and install new casing around 3 openings, with mitered corners. An opening is one door or one window. Nail holes filled and joints caulked, ready for paint. Casing billed at cost. (Not included: painting or staining, window stools and aprons, jamb extensions, or drywall repair around the openings, which are billed hourly plus materials.)",
+              "priceCents": 40000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_f6f66afb277b4ad3b36ec53add0787da",
+              "name": "Door or window casing, 4 openings",
+              "description": "Remove old casing and install new casing around 4 openings, with mitered corners. An opening is one door or one window. Nail holes filled and joints caulked, ready for paint. Casing billed at cost. (Not included: painting or staining, window stools and aprons, jamb extensions, or drywall repair around the openings, which are billed hourly plus materials.)",
+              "priceCents": 50000,
+              "bookableAs": "job"
+            },
+            {
+              "uuid": "olit_3c085b70f63c463fac8b43a7d4dae311",
+              "name": "Door or window casing, 5 openings",
+              "description": "Remove old casing and install new casing around 5 openings, with mitered corners. An opening is one door or one window. Nail holes filled and joints caulked, ready for paint. Casing billed at cost. (Not included: painting or staining, window stools and aprons, jamb extensions, or drywall repair around the openings, which are billed hourly plus materials.)",
+              "priceCents": 60000,
+              "bookableAs": "job"
+            }
+          ]
+        }
+      ],
+      "directServices": []
+    },
+    {
+      "uuid": "pbcat_e1f3bfc402334986982fa1d136ecc643",
+      "name": "Service add-ons",
+      "subcategories": [
+        {
+          "uuid": "pbcat_f41ff2b14fd04b71b6aa875db4a0f574",
+          "name": "Item pickup service",
+          "services": [
+            {
+              "uuid": "olit_2a188cf8a05f4a19b8443ffc67972f81",
+              "name": "Item pickup service (add-on)",
+              "description": "Add-on to any visit: if the customer is unable to provide the item, such as an item too large for their vehicle or no transportation, we will pick it up for them. Charged as drive time at our hourly rate, generally 1 hour. The item is billed at the exact receipt cost, with no markup. (Not included: items that require more than one trip, freight or delivery fees, or returns and exchanges, which are billed hourly. Only available with a booked visit.)",
+              "priceCents": 10000,
+              "bookableAs": "job"
+            }
+          ]
+        }
+      ],
+      "directServices": []
+    },
+    {
+      "uuid": "pbcat_514d307c3f074553ad11c007152ecef3",
+      "name": "Honey-do lists",
+      "subcategories": [],
+      "directServices": [
+        {
+          "uuid": "olit_2954dde845734a929b3ced9c782135d5",
+          "name": "Honey-do list: 2 hours",
+          "description": "Book a block of time and we'll work through your to-do list: small repairs, hanging, adjustments, caulking, minor installs and more. Billed hourly plus materials. Any time left over goes to the next item on your list. You provide any fixtures or products. (Not included: jobs that need a permit, or work beyond the time booked unless you approve it.)",
+          "priceCents": 20000,
+          "bookableAs": "job"
+        },
+        {
+          "uuid": "olit_ddd5ef6dc00a446389bb93c3eea7ae2d",
+          "name": "Honey-do list: 3 hours",
+          "description": "Book a block of time and we'll work through your to-do list: small repairs, hanging, adjustments, caulking, minor installs and more. Billed hourly plus materials. Any time left over goes to the next item on your list. You provide any fixtures or products. (Not included: jobs that need a permit, or work beyond the time booked unless you approve it.)",
+          "priceCents": 30000,
+          "bookableAs": "job"
+        },
+        {
+          "uuid": "olit_51cc06fb2bf7435a87dc3a4e57b60341",
+          "name": "Honey-do list: 4 hours (half day)",
+          "description": "Book a block of time and we'll work through your to-do list: small repairs, hanging, adjustments, caulking, minor installs and more. Billed hourly plus materials. Any time left over goes to the next item on your list. You provide any fixtures or products. (Not included: jobs that need a permit, or work beyond the time booked unless you approve it.)",
+          "priceCents": 35000,
+          "bookableAs": "job"
+        },
+        {
+          "uuid": "olit_666220f0a9cd41f9a6884089e85bc726",
+          "name": "Honey-do list: 6 hours",
+          "description": "Book a block of time and we'll work through your to-do list: small repairs, hanging, adjustments, caulking, minor installs and more. Billed hourly plus materials. Any time left over goes to the next item on your list. You provide any fixtures or products. (Not included: jobs that need a permit, or work beyond the time booked unless you approve it.)",
+          "priceCents": 55000,
+          "bookableAs": "job"
+        },
+        {
+          "uuid": "olit_e760bea94a344d4084e326fac3c0d66b",
+          "name": "Honey-do list: 8 hours (full day)",
+          "description": "Book a block of time and we'll work through your to-do list: small repairs, hanging, adjustments, caulking, minor installs and more. Billed hourly plus materials. Any time left over goes to the next item on your list. You provide any fixtures or products. (Not included: jobs that need a permit, or work beyond the time booked unless you approve it.)",
+          "priceCents": 70000,
+          "bookableAs": "job"
+        },
+        {
+          "uuid": "olit_ec6266e9d26342fd814de4ab2c1227b7",
+          "name": "Handyman service: 1 hour minimum",
+          "description": "Minimum service charge for quick jobs that take less than an hour. Even a quick job includes the technician's drive time, fuel and hourly wage, so this flat $125 covers our minimum cost to come out. Please describe your job in the Additional details box when you book. (Materials not included, billed separately.) (If the job runs past 1 hour, additional time is billed hourly at $100/hr plus materials.)",
+          "priceCents": 12500,
+          "bookableAs": "job"
+        }
+      ]
+    }
+  ]
+}

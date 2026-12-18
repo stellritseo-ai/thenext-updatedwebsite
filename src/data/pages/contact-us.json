@@ -6,7 +6,7 @@
       "flex_direction": "column",
       "background_background": "classic",
       "background_image": {
-        "url": "/images/broad.jpg",
+        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376645/nextlevelhandy/images/broad__jpg.jpg",
         "id": 644,
         "size": "",
         "alt": "",
@@ -517,7 +517,7 @@
                                     "description_color": ""
                                   },
                                   "link": {
-                                    "url": "tel: (815) 401-2059",
+                                    "url": "tel:+18154012059",
                                     "is_external": "",
                                     "nofollow": "",
                                     "custom_attributes": ""
@@ -811,7 +811,7 @@
                                     "library": "fa-regular"
                                   },
                                   "title_text": "Working Hours",
-                                  "description_text": "Mon-Sat: 8am - 4pm",
+                                  "description_text": "Mon–Fri: 9 AM–5 PM | Sat–Sun: Closed",
                                   "position": "left",
                                   "icon_size": {
                                     "unit": "px",

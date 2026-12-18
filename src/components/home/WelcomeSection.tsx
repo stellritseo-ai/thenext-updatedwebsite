@@ -1,91 +1,115 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
+import { HOUSECALL_PRO_BOOKING_URL } from "@/lib/cms-defaults";
+import { useSiteContact } from "@/components/SiteContactProvider";
 
 const WELCOME_HIGHLIGHTS = [
   {
-    id: "remodel",
+    id: "tv-mounting",
+    href: "/quote/?service=tv-mounting",
     containerId: "bc7dce4",
     imgWidgetId: "64d0df9",
     headingWidgetId: "810e0f1",
-    img: "/images/1.png",
-    title: "Remodel Contractors",
-    width: 54,
-    height: 50,
+    img: "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797539392/nextlevelhandy/icons/welcome-tv-mounting.png",
+    title: "TV Mounting",
+    price: "From $185",
   },
   {
-    id: "basement",
+    id: "light-fixture-replacement",
+    href: "/quote/?service=light-fixture-replacement",
     containerId: "541952d",
     imgWidgetId: "e017725",
     headingWidgetId: "dae4a2d",
-    img: "/images/2.png",
-    title: "Basement Remodeling",
-    width: 55,
-    height: 50,
+    img: "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797539393/nextlevelhandy/icons/welcome-light-fixture-replacement.png",
+    title: "Light Fixtures",
+    price: "From $150",
   },
   {
-    id: "door",
+    id: "ceiling-fan-installation",
+    href: "/quote/?service=ceiling-fan-installation",
     containerId: "61393c0",
     imgWidgetId: "9bdfe88",
     headingWidgetId: "a057b6b",
-    img: "/images/3.png",
-    title: "Door Installation",
-    width: 50,
-    height: 50,
+    img: "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797539395/nextlevelhandy/icons/welcome-ceiling-fan-installation.png",
+    title: "Ceiling Fans",
+    price: "From $225",
   },
   {
-    id: "appliance",
+    id: "faucet-replacement",
+    href: "/quote/?service=faucet-replacement",
     containerId: "b5fa2a1",
     imgWidgetId: "c32bfcd",
     headingWidgetId: "e35fb52",
-    img: "/images/4.png",
-    title: "Appliance Installation",
-    width: 51,
-    height: 51,
+    img: "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797539397/nextlevelhandy/icons/welcome-faucet-replacement.png",
+    title: "Faucets & Toilets",
+    price: "From $200",
   },
   {
-    id: "tile",
-    containerId: "1d70031",
-    imgWidgetId: "22c0169",
-    headingWidgetId: "50f800d",
-    img: "/images/5.png",
-    title: "Tile Installation",
-    width: 81,
-    height: 51,
-  },
-  {
-    id: "windows",
-    containerId: "f16dd99",
-    imgWidgetId: "71074fd",
-    headingWidgetId: "e33d3ac",
-    img: "/images/6.png",
-    title: "Replacement Windows",
-    width: 52,
-    height: 51,
-  },
-  {
-    id: "drywall",
+    id: "drywall-patch",
+    href: "/quote/?service=drywall-patch",
     containerId: "b102c65",
     imgWidgetId: "0e3b8f8",
     headingWidgetId: "f4aeea9",
-    img: "/images/7.png",
-    title: "Drywall Repair",
-    titleHtml: "Drywall<br />Repair",
-    width: 53,
-    height: 51,
+    img: "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797539398/nextlevelhandy/icons/welcome-drywall-patch.png",
+    title: "Drywall Patch",
+    price: "From $250",
   },
   {
-    id: "porches",
+    id: "interior-wall-painting",
+    href: "/quote/?service=interior-wall-painting",
+    containerId: "1d70031",
+    imgWidgetId: "22c0169",
+    headingWidgetId: "50f800d",
+    img: "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797539400/nextlevelhandy/icons/welcome-interior-wall-painting.png",
+    title: "Interior Painting",
+    price: "From $350",
+  },
+  {
+    id: "furniture-assembly",
+    href: "/quote/?service=furniture-assembly",
+    containerId: "f16dd99",
+    imgWidgetId: "71074fd",
+    headingWidgetId: "e33d3ac",
+    img: "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797539401/nextlevelhandy/icons/welcome-furniture-assembly.png",
+    title: "Furniture Assembly",
+    price: "From $200",
+  },
+  {
+    id: "gutter-cleaning",
+    href: "/quote/?service=gutter-cleaning",
     containerId: "099fc8f",
     imgWidgetId: "893b1c0",
     headingWidgetId: "75fa9de",
-    img: "/images/8.png",
-    title: "Porches Service",
-    width: 54,
-    height: 51,
+    img: "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797539403/nextlevelhandy/icons/welcome-gutter-cleaning.png",
+    title: "Gutters & Vents",
+    price: "From $150",
+  },
+  {
+    id: "outlet-switch-smoke-detector",
+    href: "/quote/?service=outlet-switch-smoke-detector",
+    containerId: "099fc90",
+    imgWidgetId: "893b1c1",
+    headingWidgetId: "75fa9df",
+    img: "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797539405/nextlevelhandy/icons/welcome-outlet-switch-smoke-detector.png",
+    title: "Outlets & Switches",
+    price: "From $125",
+  },
+  {
+    id: "door-repair-adjustment",
+    href: "/quote/?service=door-repair-adjustment",
+    containerId: "099fc91",
+    imgWidgetId: "893b1c2",
+    headingWidgetId: "75fa9e0",
+    img: "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797539406/nextlevelhandy/icons/welcome-door-repair-adjustment.png",
+    title: "Doors & Hardware",
+    price: "From $125",
   },
 ];
 
 export default function WelcomeSection() {
+  const { phoneDisplay, phoneHref } = useSiteContact();
   return (
     <section
       className="elementor-element elementor-element-653af6f e-con-full e-flex e-con e-parent nlh-welcome-section"
@@ -118,26 +142,26 @@ export default function WelcomeSection() {
               {/* Trust Badge Eyebrow */}
               <div className="nlh-welcome-badge">
                 <span className="nlh-welcome-badge-icon" aria-hidden="true">★</span>
-                <span>Licensed, Insured &amp; BBB Accredited Handyman</span>
+                <span>Insured · BBB A+ Rated · Family Owned in Bradley</span>
               </div>
 
               {/* Main Headline */}
               <h2 className="nlh-welcome-title">
-                Elevate Your Space with{" "}
+                Trusted Handyman Repairs with{" "}
                 <span className="nlh-welcome-title-accent">
-                  30 Years of Expertise
+                  30 Years of Experience
                 </span>
               </h2>
 
               {/* Lead Paragraph */}
               <p className="nlh-welcome-desc">
-                Welcome to <strong>The Next Level Handyman LLC</strong>, where
-                three decades of master craftsmanship meet unwavering reliability.
-                Owner Ken Farris brings 30 years of hands-on experience to every
-                project, big or small. We are your trusted local solution for
-                home repairs, renovations, and property improvements—dedicated to
-                quality craftsmanship and your complete satisfaction. Serving a
-                20-mile radius from Bradley.
+                Welcome to <strong>The Next Level Handyman LLC</strong>, your
+                trusted local handyman for home repairs, fixture installs, and
+                small home improvement projects. Owner Ken Farris brings three
+                decades of hands-on experience to every job — with upfront
+                flat-rate prices you see before you book, zero material markups,
+                and fast online scheduling across Bradley, Bourbonnais,
+                Kankakee, and a 30-mile radius.
               </p>
 
               {/* Value Checklist */}
@@ -155,7 +179,7 @@ export default function WelcomeSection() {
                       clipRule="evenodd"
                     />
                   </svg>
-                  <span>Owner Ken Farris on Every Job Site</span>
+                  <span>Upfront Flat-Rate Pricing — Zero Material Markups</span>
                 </li>
                 <li>
                   <svg
@@ -170,7 +194,7 @@ export default function WelcomeSection() {
                       clipRule="evenodd"
                     />
                   </svg>
-                  <span>Serving Bradley, Bourbonnais, Kankakee &amp; Beyond</span>
+                  <span>Serving Bradley, Kankakee, Iroquois &amp; Will County (30 Miles)</span>
                 </li>
                 <li>
                   <svg
@@ -185,17 +209,19 @@ export default function WelcomeSection() {
                       clipRule="evenodd"
                     />
                   </svg>
-                  <span>100% Satisfaction Guarantee on Workmanship</span>
+                  <span>5-Star Rated on Google, Thumbtack &amp; BBB • 3× Nextdoor Faves</span>
                 </li>
               </ul>
 
               {/* Dual Action Buttons */}
               <div className="nlh-welcome-actions">
-                <Link
-                  href="/free-estimate/"
+                <a
+                  href={HOUSECALL_PRO_BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="nlh-welcome-btn-primary"
                 >
-                  <span>Get Your Free Estimate Today</span>
+                  <span>Book Online Now</span>
                   <svg
                     viewBox="0 0 20 20"
                     fill="currentColor"
@@ -207,12 +233,12 @@ export default function WelcomeSection() {
                       clipRule="evenodd"
                     />
                   </svg>
-                </Link>
+                </a>
 
                 <a
-                  href="tel:(815) 401-2059"
+                  href={phoneHref}
                   className="nlh-welcome-btn-secondary"
-                  aria-label="Call Ken Direct at (815) 401-2059"
+                  aria-label={`Call Ken Direct at ${phoneDisplay}`}
                 >
                   <span className="nlh-welcome-phone-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="currentColor">
@@ -221,7 +247,7 @@ export default function WelcomeSection() {
                   </span>
                   <div className="nlh-welcome-phone-text">
                     <span className="nlh-welcome-phone-label">Call Ken Direct</span>
-                    <span className="nlh-welcome-phone-val">(815) 401-2059</span>
+                    <span className="nlh-welcome-phone-val">{phoneDisplay}</span>
                   </div>
                 </a>
               </div>
@@ -235,7 +261,7 @@ export default function WelcomeSection() {
             >
               <div className="nlh-welcome-img-card">
                 <img
-                  src="/images/about-img.png"
+                  src="https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376644/nextlevelhandy/images/about-img__png.png"
                   alt="The Next Level Handyman LLC master craftsman Ken Farris"
                   width={370}
                   height={404}
@@ -281,97 +307,48 @@ export default function WelcomeSection() {
               <div className="nlh-marquee-track">
                 {/* First Set of Items */}
                 {WELCOME_HIGHLIGHTS.map((card) => (
-                  <div
+                  <Link
                     key={`first-${card.id}`}
-                    className={`elementor-element elementor-element-${card.containerId} e-con-full e-flex e-con e-child nlh-marquee-card`}
-                    data-id={card.containerId}
-                    data-element_type="container"
+                    href={card.href}
+                    className="nlh-marquee-card"
                   >
-                    <div
-                      className={`elementor-element elementor-element-${card.imgWidgetId} elementor-widget elementor-widget-image`}
-                      data-id={card.imgWidgetId}
-                      data-element_type="widget"
-                      data-widget_type="image.default"
-                    >
-                      <div className="elementor-widget-container">
-                        <img
-                          src={card.img}
-                          alt={card.title}
-                          width={card.width}
-                          height={card.height}
-                          loading="lazy"
-                        />
-                      </div>
+                    <div className="elementor-widget-image">
+                      <img
+                        src={card.img}
+                        alt={card.title}
+                        width={52}
+                        height={52}
+                        loading="lazy"
+                      />
                     </div>
-                    <div
-                      className={`elementor-element elementor-element-${card.headingWidgetId} elementor-widget elementor-widget-heading`}
-                      data-id={card.headingWidgetId}
-                      data-element_type="widget"
-                      data-widget_type="heading.default"
-                    >
-                      <div className="elementor-widget-container">
-                        <h3 className="elementor-heading-title elementor-size-default">
-                          {card.titleHtml ? (
-                            <span
-                              dangerouslySetInnerHTML={{
-                                __html: card.titleHtml,
-                              }}
-                            />
-                          ) : (
-                            card.title
-                          )}
-                        </h3>
-                      </div>
-                    </div>
-                  </div>
+                    <h3 className="elementor-heading-title">{card.title}</h3>
+                    <span className="nlh-marquee-price">{card.price}</span>
+                  </Link>
                 ))}
 
                 {/* Duplicated Set for Seamless Infinite Loop */}
                 {WELCOME_HIGHLIGHTS.map((card) => (
-                  <div
+                  <Link
                     key={`second-${card.id}`}
-                    className={`elementor-element elementor-element-${card.containerId} e-con-full e-flex e-con e-child nlh-marquee-card`}
-                    data-id={card.containerId}
-                    data-element_type="container"
+                    href={card.href}
+                    className="nlh-marquee-card"
                     aria-hidden="true"
+                    tabIndex={-1}
                   >
-                    <div
-                      className={`elementor-element elementor-element-${card.imgWidgetId} elementor-widget elementor-widget-image`}
-                      data-id={card.imgWidgetId}
-                      data-element_type="widget"
-                      data-widget_type="image.default"
-                    >
-                      <div className="elementor-widget-container">
-                        <img
-                          src={card.img}
-                          alt=""
-                          width={card.width}
-                          height={card.height}
-                          loading="lazy"
-                        />
-                      </div>
+                    <div className="elementor-widget-image">
+                      <img
+                        src={card.img}
+                        alt=""
+                        width={52}
+                        height={52}
+                        loading="lazy"
+                      />
                     </div>
-                    <div
-                      className={`elementor-element elementor-element-${card.headingWidgetId} elementor-widget elementor-widget-heading`}
-                      data-id={card.headingWidgetId}
-                      data-element_type="widget"
-                      data-widget_type="heading.default"
-                    >
-                      <div className="elementor-widget-container">
-                        <span className="elementor-heading-title elementor-size-default">
-                          {card.titleHtml ? (
-                            <span
-                              dangerouslySetInnerHTML={{
-                                __html: card.titleHtml,
-                              }}
-                            />
-                          ) : (
-                            card.title
-                          )}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
+                    <span className="elementor-heading-title">
+                      {card.title}
+                    </span>
+                    <span className="nlh-marquee-price">{card.price}</span>
+                  </Link>
                 ))}
               </div>
             </div>

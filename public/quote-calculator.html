@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Instant Price Calculator — The Next Level Handyman LLC</title>
+  <style>
+    :root {
+      --navy: #0F172A;
+      --slate: #475569;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --bg: #F8FAFC;
+      --white: #FFFFFF;
+      --orange: #FF6B00;
+      --orange-dark: #E05E00;
+      --green: #059669;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--navy);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .calc-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.85fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.14);
+    }
+    .calc-topbar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .search-wrap {
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      padding: 13px 16px 13px 42px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--navy);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .search-input:focus {
+      background: var(--white);
+      border-color: var(--orange);
+      box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.12);
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .cats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--slate);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cat-btn:hover { border-color: var(--orange); color: var(--orange); }
+    .cat-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .svc-card {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      background: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .svc-card.in-cart {
+      border-color: rgba(255, 107, 0, 0.55);
+      background: #FFFBF7;
+    }
+    .svc-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .svc-cat-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--orange);
+      background: rgba(255, 107, 0, 0.1);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .svc-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .svc-price {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .svc-price small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: right;
+    }
+    .svc-meta {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--slate);
+      margin: 0 0 10px;
+    }
+    .svc-scope {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    .scope-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: var(--slate);
+    }
+    .scope-box strong { display: block; color: var(--navy); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
+    .svc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #F1F5F9;
+    }
+    .option-select {
+      flex: 1 1 200px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .qty-btn:hover { background: var(--orange); color: var(--white); }
+    .qty-val { min-width: 24px; text-align: center; font-weight: 800; font-size: 14px; }
+    .add-btn {
+      padding: 9px 16px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px -6px rgba(255, 107, 0, 0.55);
+    }
+    .add-btn:hover { filter: brightness(1.06); }
+
+    /* Quote Summary Sidebar */
+    .summary-panel {
+      position: sticky;
+      top: 16px;
+      background: linear-gradient(160deg, #0F172A 0%, #16223C 75%, #2B1A10 100%);
+      color: var(--white);
+      border: 1px solid rgba(255, 107, 0, 0.3);
+    }
+    .summary-eyebrow {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #FF8C38;
+      background: rgba(255, 107, 0, 0.14);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .summary-title {
+      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 800;
+    }
+    .summary-sub {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: #CBD5E1;
+      line-height: 1.5;
+    }
+    .cart-empty {
+      padding: 22px 16px;
+      text-align: center;
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      color: #94A3B8;
+      font-size: 13.5px;
+      margin-bottom: 16px;
+    }
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+    .cart-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .cart-name { font-size: 13.5px; font-weight: 700; color: #FFFFFF; }
+    .cart-opt { font-size: 11.5px; color: #CBD5E1; margin-top: 2px; }
+    .cart-right { text-align: right; flex-shrink: 0; }
+    .cart-line-price { font-size: 14px; font-weight: 800; color: #FF8C38; }
+    .cart-rm {
+      display: inline-block;
+      margin-top: 4px;
+      border: none;
+      background: transparent;
+      color: #94A3B8;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+    }
+    .cart-rm:hover { color: #FCA5A5; }
+    .totals-box {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 16px;
+    }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #CBD5E1;
+      margin-bottom: 7px;
+    }
+    .total-row.grand {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+    .total-row.grand span:last-child { color: #FF8C38; }
+    .policy-notes {
+      font-size: 12px;
+      line-height: 1.55;
+      color: #CBD5E1;
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+    .policy-notes strong { color: #FFFFFF; }
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cta-primary {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
+      color: var(--white);
+      font-size: 14.5px;
+      font-weight: 800;
+      box-shadow: 0 12px 24px -6px rgba(255, 107, 0, 0.55);
+    }
+    .cta-copy {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cta-copy:hover { background: rgba(255, 255, 255, 0.18); }
+    .copy-toast {
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #6EE7B7;
+      text-align: center;
+      min-height: 18px;
+    }
+    @media (max-width: 920px) {
+      .calc-shell { grid-template-columns: 1fr; }
+      .summary-panel { position: static; }
+    }
+    @media (max-width: 600px) {
+      body { padding: 12px; }
+      .panel { padding: 16px; }
+      .svc-scope { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="calc-shell">
+    <div class="panel">
+      <div class="calc-topbar">
+        <div class="search-wrap">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input id="searchInput" type="search" class="search-input" placeholder="Search handyman services (e.g. TV mounting, faucet, drywall, fan)..." />
+        </div>
+        <div id="categoryBar" class="cats"></div>
+      </div>
+      <div id="serviceList" class="service-list"></div>
+    </div>
+
+    <aside class="panel summary-panel" aria-label="Your Instant Quote Summary">
+      <span class="summary-eyebrow">Upfront Flat-Rate Estimate</span>
+      <h2 class="summary-title">Your Running Quote</h2>
+      <p class="summary-sub">Add one or more services to see your upfront price and estimated booking time. Copy your quote to paste into Housecall Pro booking notes.</p>
+
+      <div id="cartContainer"></div>
+
+      <div class="totals-box">
+        <div class="total-row"><span>Selected Services Subtotal</span><span id="subtotalVal">$0</span></div>
+        <div class="total-row"><span>1-Hour Minimum Visit Charge</span><span>$125 min</span></div>
+        <div class="total-row"><span>Estimated Booking Time</span><span id="timeVal">0 hrs</span></div>
+        <div class="total-row grand"><span>Estimated Total</span><span id="totalVal">$0</span></div>
+      </div>
+
+      <div class="policy-notes">
+        <strong>Minimum Charge:</strong> Every visit has a $125 1-hour minimum service charge covering travel &amp; setup.<br/>
+        <strong>No Material Markups:</strong> Customer normally supplies fixtures/items. If we buy materials, you pay exact receipt cost — $0 markup.<br/>
+        <strong>Pickup Service:</strong> Need us to pick up an item? Drive time (~1 hr) + exact receipt cost.
+      </div>
+
+      <div class="btn-stack">
+        <a id="bookBtn" href="https://book.housecallpro.com/book/The-Next-Level-Handyman-LLC/0f0f84140c8345cd85f07df176d6ee53" target="_blank" rel="noopener noreferrer" class="cta-primary">
+          Book Online Now →
+        </a>
+        <button id="copyBtn" type="button" class="cta-copy">Copy Quote for Booking Notes</button>
+      </div>
+      <div id="copyToast" class="copy-toast" role="status" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <script>
+    const BOOKING_URL = "https://book.housecallpro.com/book/The-Next-Level-Handyman-LLC/0f0f84140c8345cd85f07df176d6ee53";
+    const MIN_VISIT_CHARGE = 125;
+
+    const SERVICES = [
+      {
+        id: "tv-mounting",
+        name: "TV mounting",
+        category: "Mounting & Installs",
+        included: "Stud mounting on drywall, leveling, and bracket installation.",
+        excluded: "Customer supplies mount; masonry/fireplace or in-wall cord kits quoted separately.",
+        options: [
+          { label: "Standard TV Mount (up to 65\") — $185", price: 185, hours: 1.5 },
+          { label: "Large TV Mount (65\"–85\") — $225", price: 225, hours: 2.0 }
+        ]
+      },
+      {
+        id: "light-fixture-replacement",
+        name: "Light fixture replacement",
+        category: "Electrical & Lighting",
+        included: "Swap existing interior or exterior light fixture on existing box (up to 10 ft).",
+        excluded: "Customer provides new fixture; running new wiring or tall chandeliers.",
+        options: [
+          { label: "Standard Light Fixture Swap — $150", price: 150, hours: 1.0 },
+          { label: "High Ceiling / Multi-Tier Fixture — $210", price: 210, hours: 1.5 }
+        ]
+      },
+      {
+        id: "ceiling-fan-installation",
+        name: "Ceiling fan installation",
+        category: "Electrical & Lighting",
+        included: "Assemble and install customer-supplied fan on existing fan-rated box.",
+        excluded: "Installing new fan-rated brace/box or running new circuits.",
+        options: [
+          { label: "Standard Ceiling Fan (up to 10 ft) — $225", price: 225, hours: 1.75 },
+          { label: "Vaulted / High Ceiling Fan — $285", price: 285, hours: 2.25 }
+        ]
+      },
+      {
+        id: "faucet-replacement",
+        name: "Faucet replacement",
+        category: "Plumbing Fixtures",
+        included: "Remove old faucet, install customer-supplied faucet, connect supply lines & leak-test.",
+        excluded: "Customer provides faucet; replacing corroded shut-off valves or sink traps if damaged.",
+        options: [
+          { label: "Bathroom or Kitchen Faucet Replacement — $200", price: 200, hours: 1.5 },
+          { label: "Utility / Laundry Tub Faucet Replacement — $200", price: 200, hours: 1.5 }
+        ]
+      },
+      {
+        id: "toilet-installation",
+        name: "Toilet installation",
+        category: "Plumbing Fixtures",
+        included: "Remove old toilet, install new customer-supplied toilet with wax ring & bolts, leak-test.",
+        excluded: "Flange repair, subfloor repair, or haul-away disposal if requested separately.",
+        options: [
+          { label: "Standard Toilet Installation — $225", price: 225, hours: 1.75 }
+        ]
+      },
+      {
+        id: "drywall-patch",
+        name: "Drywall patch",
+        category: "Drywall & Surfaces",
+        included: "Backing, drywall board patch, tape, compound coats, and smooth sand ready for paint.",
+        excluded: "Color-matched painting (available as add-on) or major water-damage framing.",
+        options: [
+          { label: "Standard Wall Drywall Patch — $250", price: 250, hours: 2.0 },
+          { label: "Ceiling Repair — Small Patch — $250", price: 250, hours: 2.0 },
+          { label: "Ceiling Repair — Medium / Textured Tier — $350", price: 350, hours: 3.0 }
+        ]
+      },
+      {
+        id: "interior-wall-painting",
+        name: "Interior wall painting",
+        category: "Painting",
+        included: "Surface prep, masking, drop cloths, and two coats on standard room walls.",
+        excluded: "Customer supplies paint (or exact receipt cost); heavy drywall repair.",
+        options: [
+          { label: "Standard Room Interior Walls — $450", price: 450, hours: 4.0 },
+          { label: "Large Room / High Wall Interior — $575", price: 575, hours: 5.5 }
+        ]
+      },
+      {
+        id: "ceiling-painting",
+        name: "Ceiling painting",
+        category: "Painting",
+        included: "Floor/furniture protection, edge masking, and smooth ceiling coverage.",
+        excluded: "Paint at receipt cost if provided by us; stain-blocking primer for heavy water stains.",
+        options: [
+          { label: "Standard Room Ceiling Painting — $350", price: 350, hours: 3.0 },
+          { label: "Large / Open-Concept Ceiling Painting — $450", price: 450, hours: 4.0 }
+        ]
+      },
+      {
+        id: "furniture-assembly",
+        name: "Furniture assembly",
+        category: "Home Projects",
+        included: "Assembly, leveling, hardware check, and tidy box breakdown.",
+        excluded: "Wall anchoring brackets unless provided; hauling away old furniture.",
+        options: [
+          { label: "Standard Furniture Assembly — $200", price: 200, hours: 1.5 },
+          { label: "Large Wardrobe / Multi-Piece Unit — $275", price: 275, hours: 2.5 }
+        ]
+      },
+      {
+        id: "gutter-cleaning",
+        name: "Gutter cleaning",
+        category: "Exterior Maintenance",
+        included: "Hand-clear debris from accessible gutters, flush check downspouts, bag debris.",
+        excluded: "Gutter guard removal/reinstall or steep 3-story roofs.",
+        options: [
+          { label: "Single-Story Gutter Cleaning — $150", price: 150, hours: 1.5 },
+          { label: "Two-Story Gutter Cleaning — $225", price: 225, hours: 2.25 }
+        ]
+      },
+      {
+        id: "dryer-vent-cleaning",
+        name: "Dryer vent cleaning",
+        category: "Exterior Maintenance",
+        included: "Disconnect dryer, rotary-brush & vacuum vent duct, reconnect, verify airflow.",
+        excluded: "Replacing damaged rigid ducts inside walls or roof-cap replacements.",
+        options: [
+          { label: "Standard Dryer Vent Cleaning — $150", price: 150, hours: 1.0 }
+        ]
+      },
+      {
+        id: "outlet-switch-smoke-detector",
+        name: "Outlet, switch and smoke detector replacement",
+        category: "Electrical & Lighting",
+        included: "Safe swap on existing wiring with voltage test and cover plate alignment.",
+        excluded: "Running new wiring or diagnosing panel/breaker faults.",
+        options: [
+          { label: "Outlet / Switch / Smoke Detector Swap — $125", price: 125, hours: 1.0 }
+        ]
+      },
+      {
+        id: "door-repair-adjustment",
+        name: "Door repair and adjustment",
+        category: "Doors & Hardware",
+        included: "Adjust sticking/rubbing door, tighten hinges, align strike plate, or swap lockset.",
+        excluded: "Full pre-hung frame replacement or custom millwork.",
+        options: [
+          { label: "Door Repair / Adjustment / Lockset — $125", price: 125, hours: 1.0 }
+        ]
+      },
+      {
+        id: "grab-bar-installation",
+        name: "Grab bar installation",
+        category: "Safety & Accessibility",
+        included: "Anchored securely into studs or rated hollow-wall mounts; waterproof silicone seal.",
+        excluded: "Customer supplies grab bar (or receipt cost); drilling porcelain tile if specialist bit needed.",
+        options: [
+          { label: "Standard Grab Bar Installation — $140", price: 140, hours: 1.0 }
+        ]
+      },
+      {
+        id: "blind-curtain-rod-installation",
+        name: "Blind and curtain rod installation",
+        category: "Mounting & Installs",
+        included: "Precision measurement, stud/anchor mounting, level check, and hardware install.",
+        excluded: "Customer supplies blinds/rods; high two-story foyer windows.",
+        options: [
+          { label: "Blind or Curtain Rod Installation — $125", price: 125, hours: 1.0 }
+        ]
+      }
+    ];
+
+    const state = {
+      search: "",
+      category: "All",
+      selectedOption: {},
+      qty: {},
+      cart: []
+    };
+
+    const categories = ["All", ...Array.from(new Set(SERVICES.map(s => s.category)))];
+    SERVICES.forEach(s => { state.selectedOption[s.id] = 0; state.qty[s.id] = 1; });
+
+    // Support deep link ?service=<id> — pre-select in cart & bubble to top of list
+    const params = new URLSearchParams(window.location.search);
+    const preselect = params.get("service");
+    if (preselect) {
+      const matchIdx = SERVICES.findIndex(s => s.id === preselect);
+      if (matchIdx > -1) {
+        const [match] = SERVICES.splice(matchIdx, 1);
+        SERVICES.unshift(match);
+        state.cart.push({
+          key: match.id + ":0",
+          id: match.id,
+          name: match.name,
+          optionLabel: match.options[0].label,
+          unitPrice: match.options[0].price,
+          unitHours: match.options[0].hours,
+          qty: 1
+        });
+      }
+    }
+
+    function notifyParentHeight() {
+      if (window.parent && window.parent !== window) {
+        const h = document.documentElement.scrollHeight;
+        window.parent.postMessage({ type: "nlh-quote-height", height: h }, "*");
+      }
+    }
+
+    function renderCategories() {
+      const el = document.getElementById("categoryBar");
+      el.innerHTML = categories.map(cat =>
+        `<button type="button" class="cat-btn ${state.category === cat ? "active" : ""}" data-cat="${cat}">${cat}</button>`
+      ).join("");
+      el.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          renderCategories();
+          renderServices();
+        });
+      });
+    }
+
+    function renderServices() {
+      const list = document.getElementById("serviceList");
+      const q = state.search.trim().toLowerCase();
+      const filtered = SERVICES.filter(s => {
+        const catOk = state.category === "All" || s.category === state.category;
+        const textOk = !q || s.name.toLowerCase().includes(q) || s.category.toLowerCase().includes(q) || s.included.toLowerCase().includes(q);
+        return catOk && textOk;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div style="padding:28px;text-align:center;color:#64748B;font-weight:600;">No matching services found. Try clearing your search or call (815) 401-2059 for a custom estimate.</div>`;
+        notifyParentHeight();
+        return;
+      }
+
+      list.innerHTML = filtered.map(s => {
+        const optIdx = state.selectedOption[s.id] || 0;
+        const opt = s.options[optIdx] || s.options[0];
+        const qty = state.qty[s.id] || 1;
+        const inCart = state.cart.some(c => c.id === s.id);
+
+        return `
+          <div class="svc-card ${inCart ? "in-cart" : ""}">
+            <div class="svc-head">
+              <div>
+                <span class="svc-cat-tag">${s.category}</span>
+                <h3 class="svc-title">${s.name}</h3>
+              </div>
+              <div class="svc-price">
+                $${opt.price}
+                <small>~${opt.hours} hr${opt.hours === 1 ? "" : "s"}</small>
+              </div>
+            </div>
+            <div class="svc-scope">
+              <div class="scope-box"><strong>Included</strong>${s.included}</div>
+              <div class="scope-box"><strong>Not Included</strong>${s.excluded}</div>
+            </div>
+            <div class="svc-controls">
+              <select class="option-select" data-opt="${s.id}" aria-label="Select option for ${s.name}">
+                ${s.options.map((o, idx) => `<option value="${idx}" ${idx === optIdx ? "selected" : ""}>${o.label}</option>`).join("")}
+              </select>
+              <div class="qty-box">
+                <button type="button" class="qty-btn" data-dec="${s.id}" aria-label="Decrease quantity">−</button>
+                <span class="qty-val">${qty}</span>
+                <button type="button" class="qty-btn" data-inc="${s.id}" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" class="add-btn" data-add="${s.id}">+ Add to Quote</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll("[data-opt]").forEach(sel => {
+        sel.addEventListener("change", (e) => {
+          state.selectedOption[sel.dataset.opt] = Number(e.target.value);
+          renderServices();
+        });
+      });
+      list.querySelectorAll("[data-dec]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.dec;
+          state.qty[id] = Math.max(1, (state.qty[id] || 1) - 1);
+          renderServices();
+        });
+      });
+      list.querySelectorAll("[data-inc]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.inc;
+          state.qty[id] = Math.min(20, (state.qty[id] || 1) + 1);
+          renderServices();
+        });
+      });
+      list.querySelectorAll("[data-add]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.add;
+          const svc = SERVICES.find(x => x.id === id);
+          const optIdx = state.selectedOption[id] || 0;
+          const opt = svc.options[optIdx];
+          const qty = state.qty[id] || 1;
+          const key = id + ":" + optIdx;
+          const existing = state.cart.find(c => c.key === key);
+          if (existing) {
+            existing.qty += qty;
+          } else {
+            state.cart.push({
+              key,
+              id,
+              name: svc.name,
+              optionLabel: opt.label,
+              unitPrice: opt.price,
+              unitHours: opt.hours,
+              qty
+            });
+          }
+          renderServices();
+          renderCart();
+        });
+      });
+
+      notifyParentHeight();
+    }
+
+    function computeTotals() {
+      const subtotal = state.cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+      const totalHours = state.cart.reduce((sum, item) => sum + item.unitHours * item.qty, 0);
+      const finalTotal = state.cart.length === 0 ? 0 : Math.max(MIN_VISIT_CHARGE, subtotal);
+      return { subtotal, totalHours, finalTotal };
+    }
+
+    function renderCart() {
+      const box = document.getElementById("cartContainer");
+      const { subtotal, totalHours, finalTotal } = computeTotals();
+      document.getElementById("subtotalVal").textContent = "$" + subtotal;
+      document.getElementById("timeVal").textContent = totalHours ? (Math.round(totalHours * 4) / 4) + " hrs" : "0 hrs";
+      document.getElementById("totalVal").textContent = "$" + finalTotal;
+
+      if (state.cart.length === 0) {
+        box.innerHTML = `<div class="cart-empty">Select services on the left to build your instant flat-rate quote.</div>`;
+      } else {
+        box.innerHTML = `<div class="cart-items">${state.cart.map((c, idx) => `
+          <div class="cart-row">
+            <div>
+              <div class="cart-name">${c.name} × ${c.qty}</div>
+              <div class="cart-opt">${c.optionLabel}</div>
+            </div>
+            <div class="cart-right">
+              <div class="cart-line-price">$${c.unitPrice * c.qty}</div>
+              <button type="button" class="cart-rm" data-rm="${idx}">Remove</button>
+            </div>
+          </div>
+        `).join("")}</div>`;
+
+        box.querySelectorAll("[data-rm]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.cart.splice(Number(btn.dataset.rm), 1);
+            renderServices();
+            renderCart();
+          });
+        });
+      }
+      notifyParentHeight();
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderServices();
+    });
+
+    document.getElementById("bookBtn").addEventListener("click", (e) => {
+      if (window.parent && window.parent !== window) {
+        e.preventDefault();
+        const { subtotal, totalHours, finalTotal } = computeTotals();
+        window.parent.postMessage(
+          {
+            type: "nlh-quote-book",
+            payload: {
+              items: state.cart.map((c) => ({
+                id: c.id,
+                name: c.name,
+                optionLabel: c.optionLabel,
+                unitPrice: c.unitPrice,
+                unitHours: c.unitHours,
+                qty: c.qty,
+              })),
+              subtotal,
+              totalHours: Math.round(totalHours * 4) / 4,
+              finalTotal,
+              minVisitCharge: MIN_VISIT_CHARGE,
+              bookingUrl: BOOKING_URL,
+            },
+          },
+          "*"
+        );
+      }
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const toast = document.getElementById("copyToast");
+      const { subtotal, totalHours, finalTotal } = computeTotals();
+      if (state.cart.length === 0) {
+        toast.textContent = "Add at least one service first to copy your quote.";
+        return;
+      }
+      const lines = [
+        "The Next Level Handyman LLC — Instant Quote Summary",
+        "----------------------------------------------------",
+        ...state.cart.map(c => `- ${c.name} (x${c.qty}): ${c.optionLabel} = $${c.unitPrice * c.qty}`),
+        "----------------------------------------------------",
+        `Subtotal: $${subtotal}`,
+        `Estimated Total ($125 min visit): $${finalTotal}`,
+        `Estimated Time: ${Math.round(totalHours * 4) / 4} hrs`,
+        `Book Online: ${BOOKING_URL}`
+      ].join("\n");
+
+      try {
+        await navigator.clipboard.writeText(lines);
+        toast.textContent = "Quote copied! Paste into Housecall Pro booking notes.";
+      } catch {
+        toast.textContent = "Ready! Copy your selected items above when booking.";
+      }
+      setTimeout(() => { toast.textContent = ""; }, 4000);
+    });
+
+    renderCategories();
+    renderServices();
+    renderCart();
+    window.addEventListener("resize", notifyParentHeight);
+  </script>
+</body>
+</html>

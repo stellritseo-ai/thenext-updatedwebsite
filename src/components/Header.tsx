@@ -4,14 +4,72 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import siteData from "@/data/siteData.json";
+import { GIFT_UP_CHECKOUT_URL, HOUSECALL_PRO_BOOKING_URL } from "@/lib/cms-defaults";
+import { useSiteContact } from "@/components/SiteContactProvider";
 
 function normalizePath(p: string) {
   if (!p || p === "/") return "/";
   return p.endsWith("/") ? p : `${p}/`;
 }
 
+function getSubServiceMeta(url: string, title: string): {
+  subtitle: string;
+  icon: React.ReactNode;
+} {
+  const key = `${url} ${title}`.toLowerCase();
+  if (key.includes("drywall")) {
+    return {
+      subtitle: "Wall & ceiling patches, tape & smooth finish",
+      icon: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="7" rx="1.5" />
+          <path d="M12 10v11" />
+          <path d="M9 18h6" />
+          <path d="M7 21h10" />
+        </svg>
+      ),
+    };
+  }
+  if (key.includes("door") || key.includes("window")) {
+    return {
+      subtitle: "Door adjustments, locksets, hinges & sealing",
+      icon: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17" />
+          <path d="M3 21h18" />
+          <circle cx="15" cy="12" r="1" fill="currentColor" />
+        </svg>
+      ),
+    };
+  }
+  if (key.includes("quote") || key.includes("price") || key.includes("calculator")) {
+    return {
+      subtitle: "Upfront flat-rate pricing starting at $125",
+      icon: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="4" y="2" width="16" height="20" rx="2" />
+          <line x1="8" y1="6" x2="16" y2="6" />
+          <line x1="8" y1="12" x2="10" y2="12" />
+          <line x1="14" y1="12" x2="16" y2="12" />
+          <line x1="8" y1="16" x2="10" y2="16" />
+          <line x1="14" y1="16" x2="16" y2="16" />
+        </svg>
+      ),
+    };
+  }
+  return {
+    subtitle: "TV mounting, fans, faucets & home fixes",
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+      </svg>
+    ),
+  };
+}
+
 export default function Header() {
   const pathname = normalizePath(usePathname() || "/");
+  const { phoneDisplay, phoneHref } = useSiteContact();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openSubmenuId, setOpenSubmenuId] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -54,6 +112,8 @@ export default function Header() {
       document.body.style.overflow = "";
     }
   }, [mobileOpen]);
+
+  if (pathname.startsWith("/admin")) return null;
 
   return (
     <>
@@ -117,17 +177,19 @@ export default function Header() {
               </ul>
             </div>
 
-            {/* Right: Hours + 24/7 Emergency Callout with Live Status Pulse */}
+            {/* Right: Business Hours & Free Estimates */}
             <div className="nlh-topbar-right">
-              <span className="nlh-topbar-hours">Mon–Sat: 8am – 4pm</span>
+              <span className="nlh-topbar-hours">Mon–Fri: 9 AM–5 PM</span>
+              <span className="nlh-topbar-sep" aria-hidden="true">|</span>
+              <span className="nlh-topbar-hours">Sat–Sun: Closed</span>
               <span className="nlh-topbar-sep" aria-hidden="true">|</span>
               <a
-                href="tel:(815) 401-2059"
+                href={phoneHref}
                 className="nlh-topbar-emergency"
-                aria-label="Call for 24/7 Emergency Services On Weekends"
+                aria-label={`Call The Next Level Handyman LLC at ${phoneDisplay}`}
               >
                 <span className="nlh-pulse-dot" aria-hidden="true"></span>
-                <span>24/7 Emergency Services On Weekends</span>
+                <span>Book Online or Call {phoneDisplay}</span>
               </a>
             </div>
           </div>
@@ -210,25 +272,27 @@ export default function Header() {
                           )}
                         </Link>
 
-                        {/* Rich 2-Column Dropdown Card matching electrical */}
+                        {/* Premium 2-Column Icon Mega-Dropdown */}
                         {hasChildren && (
                           <div className="nlh-dropdown-menu">
                             <div className="nlh-dropdown-card nlh-dropdown-mega">
                               <div className="nlh-dropdown-header">
                                 <span className="nlh-dropdown-eyebrow">
-                                  Our Core Services
+                                  <span className="nlh-dropdown-eyebrow-dot" aria-hidden="true" />
+                                  Flat-Rate Handyman Services
                                 </span>
                                 <Link
                                   href="/services/"
                                   className="nlh-dropdown-all-link"
                                 >
-                                  View All →
+                                  View All Services →
                                 </Link>
                               </div>
                               <ul className="nlh-dropdown-grid" role="menu">
                                 {item.children.map((sub) => {
                                   const subUrl = normalizePath(sub.url);
                                   const subActive = pathname === subUrl;
+                                  const meta = getSubServiceMeta(subUrl, sub.title);
                                   return (
                                     <li
                                       key={sub.id}
@@ -244,22 +308,24 @@ export default function Header() {
                                           subActive ? "page" : undefined
                                         }
                                       >
-                                        <span className="nlh-dropdown-link-left">
-                                          <span
-                                            className="nlh-dropdown-dot"
-                                            aria-hidden="true"
-                                          />
-                                          <span>{sub.title}</span>
+                                        <span className="nlh-dropdown-icon-box" aria-hidden="true">
+                                          {meta.icon}
+                                        </span>
+                                        <span className="nlh-dropdown-copy">
+                                          <span className="nlh-dropdown-title">
+                                            {sub.title}
+                                          </span>
+                                          <span className="nlh-dropdown-sub">
+                                            {meta.subtitle}
+                                          </span>
                                         </span>
                                         <svg
-                                          width="14"
-                                          height="14"
+                                          className="nlh-dropdown-arrow"
+                                          width="15"
+                                          height="15"
                                           viewBox="0 0 20 20"
                                           fill="currentColor"
                                           aria-hidden="true"
-                                          style={{
-                                            opacity: subActive ? 1 : 0.45,
-                                          }}
                                         >
                                           <path
                                             fillRule="evenodd"
@@ -272,23 +338,54 @@ export default function Header() {
                                   );
                                 })}
                               </ul>
+                              <div className="nlh-dropdown-footer">
+                                <span className="nlh-dropdown-foot-note">
+                                  Upfront flat pricing • Zero material markups
+                                </span>
+                                <a
+                                  href={HOUSECALL_PRO_BOOKING_URL}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="nlh-dropdown-foot-cta"
+                                >
+                                  Book Online ↗
+                                </a>
+                              </div>
                             </div>
                           </div>
                         )}
                       </li>
                     );
                   })}
+                  <li className="nlh-desktop-nav-item" role="none">
+                    <a
+                      href={GIFT_UP_CHECKOUT_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="nlh-desktop-nav-link nlh-nav-gift-link"
+                      role="menuitem"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <polyline points="20 12 20 22 4 22 4 12" />
+                        <rect width="20" height="5" x="2" y="7" />
+                        <line x1="12" y1="22" x2="12" y2="7" />
+                        <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+                        <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+                      </svg>
+                      <span>Gift Cards</span>
+                    </a>
+                  </li>
                 </ul>
               </nav>
 
-              {/* Right Cluster: Phone CTA + BBB Badge + Hamburger */}
+              {/* Right Cluster: Phone CTA + Hamburger */}
               <div className="nlh-right-cluster">
                 {/* Phone CTA Button */}
                 <div className="nlh-cta-wrap" data-elementor-id="438839b">
                   <a
                     className="nlh-call-button"
-                    href="tel:(815) 401-2059"
-                    aria-label="Call The Next Level Handyman at (815) 401-2059"
+                    href={phoneHref}
+                    aria-label={`Call The Next Level Handyman at ${phoneDisplay}`}
                   >
                     <svg
                       className="nlh-phone-icon"
@@ -297,27 +394,8 @@ export default function Header() {
                     >
                       <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
                     </svg>
-                    <span className="nlh-button-text-full">(815) 401-2059</span>
+                    <span className="nlh-button-text-full">{phoneDisplay}</span>
                     <span className="nlh-button-text-short">Call</span>
-                  </a>
-                </div>
-
-                <span className="nlh-cluster-divider" aria-hidden="true" />
-
-                {/* BBB Accredited Business Logo (Enlarged & Premium) */}
-                <div className="nlh-bbb-wrap" data-elementor-id="eca4965">
-                  <a
-                    href="https://www.bbb.org/us/il/bradley/profile/handyman/the-next-level-handyman-llc-0654-1000104199"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="nlh-bbb-link"
-                    aria-label="BBB Accredited Business Profile"
-                  >
-                    <img
-                      src="/images/bbb-logo.png"
-                      alt="BBB Accredited Business"
-                      className="nlh-bbb-img"
-                    />
                   </a>
                 </div>
 
@@ -452,6 +530,7 @@ export default function Header() {
                           {item.children.map((sub) => {
                             const subUrl = normalizePath(sub.url);
                             const subActive = pathname === subUrl;
+                            const meta = getSubServiceMeta(subUrl, sub.title);
                             return (
                               <li
                                 key={sub.id}
@@ -464,7 +543,10 @@ export default function Header() {
                                   onClick={() => setMobileOpen(false)}
                                   aria-current={subActive ? "page" : undefined}
                                 >
-                                  {sub.title}
+                                  <span className="nlh-drawer-subicon" aria-hidden="true">
+                                    {meta.icon}
+                                  </span>
+                                  <span>{sub.title}</span>
                                 </Link>
                               </li>
                             );
@@ -480,14 +562,34 @@ export default function Header() {
             {/* Drawer Footer */}
             <div className="nlh-drawer-footer">
               <a
-                href="tel:(815) 401-2059"
+                href={HOUSECALL_PRO_BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="nlh-drawer-cta"
+                onClick={() => setMobileOpen(false)}
+              >
+                <span>Book Online Now</span>
+              </a>
+
+              <a
+                href={GIFT_UP_CHECKOUT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nlh-drawer-gift-cta"
+                onClick={() => setMobileOpen(false)}
+              >
+                <span>Buy Gift Cards ↗</span>
+              </a>
+
+              <a
+                href={phoneHref}
+                className="nlh-drawer-cta is-phone"
                 onClick={() => setMobileOpen(false)}
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
                 </svg>
-                <span>Call Ken: (815) 401-2059</span>
+                <span>Call {phoneDisplay}</span>
               </a>
 
               <div className="nlh-drawer-socials">

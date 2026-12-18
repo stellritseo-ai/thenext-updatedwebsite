@@ -22,7 +22,7 @@ export default function PageHeader({
       {/* Background image + electrical dark navy vertical gradient overlay */}
       <div className="nlh-elec-page-header-bg" aria-hidden="true">
         <img
-          src="/images/broad.jpg"
+          src="https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376645/nextlevelhandy/images/broad__jpg.jpg"
           alt=""
           className="nlh-elec-page-header-img"
         />

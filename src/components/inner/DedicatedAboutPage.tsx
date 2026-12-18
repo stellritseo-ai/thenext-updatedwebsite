@@ -4,6 +4,7 @@ import ProcessSection from "@/components/home/ProcessSection";
 import CtaSection from "@/components/home/CtaSection";
 import PageHeader from "./PageHeader";
 import { extractPageContent, PageContentNode } from "./extractPageContent";
+import { getCmsContent } from "@/lib/cms";
 
 const STATS = [
   { value: "30+", label: "Years Exp." },
@@ -21,9 +22,14 @@ const SERVICE_TOWNS = [
   "Herscher",
   "Grant Park",
   "Aroma Park",
-  "Bonfield",
   "Chebanse",
   "St. Anne",
+  "Peotone (Will Co.)",
+  "Beecher (Will Co.)",
+  "Monee (Will Co.)",
+  "Clifton (Iroquois Co.)",
+  "Ashkum (Iroquois Co.)",
+  "Watseka (Iroquois Co.)",
 ];
 
 interface ParsedListItem {
@@ -141,14 +147,21 @@ function renderWhyIcon(index: number) {
   }
 }
 
-export default function DedicatedAboutPage({
+export default async function DedicatedAboutPage({
   pageTitle,
   elements,
 }: {
   pageTitle: string;
   elements: PageContentNode[];
 }) {
-  const data = extractPageContent(elements, pageTitle);
+  const cms = await getCmsContent();
+  const { phoneDisplay, phoneHref, email } = cms.business;
+  const emailHref = `mailto:${email}`;
+  const data = extractPageContent(elements, pageTitle, {
+    phoneDisplay,
+    phoneHref,
+    email,
+  });
 
   const introBlock = data.blocks[0];
   const missionBlock =
@@ -175,7 +188,7 @@ export default function DedicatedAboutPage({
     (p) => !/call ken directly|proudly serving/i.test(p)
   );
 
-  const featuredPhoto = data.featuredImage || "/images/ken.jpg";
+  const featuredPhoto = data.featuredImage || "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376655/nextlevelhandy/images/ken__jpg.jpg";
 
   return (
     <div className="nlh-elec-page nlh-abt2-page">
@@ -267,7 +280,7 @@ export default function DedicatedAboutPage({
                   </svg>
                 </Link>
 
-                <a href="tel:(815) 401-2059" className="nlh-abt2-btn-outline">
+                <a href={phoneHref} className="nlh-abt2-btn-outline">
                   <svg
                     width="15"
                     height="15"
@@ -281,7 +294,7 @@ export default function DedicatedAboutPage({
                   >
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                   </svg>
-                  <span>Call (815) 401-2059</span>
+                  <span>Call {phoneDisplay}</span>
                 </a>
               </div>
 
@@ -508,7 +521,7 @@ export default function DedicatedAboutPage({
                 <div className="nlh-abt2-area-card">
                   <div className="nlh-abt2-badge">
                     <span className="nlh-abt2-badge-dot" aria-hidden="true" />
-                    <span>20-Mile Bradley Radius</span>
+                    <span>30-Mile Radius • Kankakee, Iroquois &amp; Will County</span>
                   </div>
 
                   <h2 className="nlh-abt2-h3">
@@ -599,7 +612,7 @@ export default function DedicatedAboutPage({
 
                     <div className="nlh-abt2-closing-contacts">
                       <a
-                        href="tel:(708) 551-8296"
+                        href={phoneHref}
                         className="nlh-abt2-closing-row is-link"
                       >
                         <span className="nlh-abt2-closing-icon is-orange" aria-hidden="true">
@@ -612,13 +625,13 @@ export default function DedicatedAboutPage({
                             Call Ken Directly
                           </span>
                           <span className="nlh-abt2-closing-val is-lg">
-                            (708) 551-8296
+                            {phoneDisplay}
                           </span>
                         </div>
                       </a>
 
                       <a
-                        href="mailto:thenextlevelhandymanllc@gmail.com"
+                        href={emailHref}
                         className="nlh-abt2-closing-row is-link"
                       >
                         <span className="nlh-abt2-closing-icon" aria-hidden="true">
@@ -630,7 +643,7 @@ export default function DedicatedAboutPage({
                         <div>
                           <span className="nlh-abt2-closing-lbl">Email</span>
                           <span className="nlh-abt2-closing-val">
-                            thenextlevelhandymanllc@gmail.com
+                            {email}
                           </span>
                         </div>
                       </a>
@@ -645,7 +658,7 @@ export default function DedicatedAboutPage({
                         <div>
                           <span className="nlh-abt2-closing-lbl">Hours</span>
                           <span className="nlh-abt2-closing-val">
-                            Monday – Saturday, 8:00 AM – 4:00 PM
+                            Monday–Friday: 9 AM–5 PM · Saturday–Sunday: Closed
                           </span>
                         </div>
                       </div>

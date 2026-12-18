@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useId, useRef } from "react";
+import { useSiteContact } from "@/components/SiteContactProvider";
 
 export interface ElementorFormField {
   _id: string;
@@ -55,13 +56,16 @@ export default function ContactEstimateForm({
   buttonAlign = "stretch",
   buttonSize = "sm",
   successMessage = "Thank you! Your submission was received. We will contact you shortly.",
-  errorMessage = "Your submission failed because of an error. Please try again or call (815) 401-2059.",
+  errorMessage,
   requiredMessage = "This field is required.",
 }: ContactEstimateFormProps) {
+  const { phoneDisplay } = useSiteContact();
+  const resolvedErrorMessage =
+    errorMessage ||
+    `Your submission failed because of an error. Please try again or call ${phoneDisplay}.`;
   const formUid = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const [values, setValues] = useState<Record<string, string>>({});
-  const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [submitting, setSubmitting] = useState(false);
@@ -168,7 +172,6 @@ export default function ContactEstimateForm({
           formName,
           pageUrl: typeof window !== "undefined" ? window.location.href : "",
           replyTo,
-          honeypot,
           labeledFields,
           values: normalizedValues,
         }),
@@ -181,17 +184,16 @@ export default function ContactEstimateForm({
       if (res.ok && json?.ok !== false) {
         setStatus({ type: "success", text: successMessage });
         setValues({});
-        setHoneypot("");
         setErrors({});
         setTouched({});
       } else {
         setStatus({
           type: "error",
-          text: json?.message || errorMessage,
+          text: json?.message || resolvedErrorMessage,
         });
       }
     } catch {
-      setStatus({ type: "error", text: errorMessage });
+      setStatus({ type: "error", text: resolvedErrorMessage });
     } finally {
       setSubmitting(false);
     }
@@ -207,29 +209,6 @@ export default function ContactEstimateForm({
       noValidate
       onSubmit={handleSubmit}
     >
-      {/* Hidden honeypot for spam bots */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          left: "-9999px",
-          width: "1px",
-          height: "1px",
-          overflow: "hidden",
-        }}
-      >
-        <label htmlFor={`${formUid}-company-website`}>Company Website</label>
-        <input
-          id={`${formUid}-company-website`}
-          name="company_website"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          value={honeypot}
-          onChange={(e) => setHoneypot(e.target.value)}
-        />
-      </div>
-
       <div className="elementor-form-fields-wrapper elementor-labels-above">
         {fields.map((field) => {
           const key = field.custom_id || field._id;

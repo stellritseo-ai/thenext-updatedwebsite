@@ -1,14 +1,28 @@
 import React from "react";
-import Link from "next/link";
+import {
+  CmsSiteContent,
+  GIFT_UP_CHECKOUT_URL,
+  HOUSECALL_PRO_BOOKING_URL,
+  getCmsContent,
+} from "@/lib/cms";
 
 const CTA_PERKS = [
-  "30+ Years Master Craftsmanship",
-  "Licensed, Bonded & Insured",
-  "BBB Accredited (A+ Rating)",
-  "100% Satisfaction Guarantee",
+  "Upfront Flat-Rate Prices",
+  "Zero Material Markups",
+  "Insured & BBB A+ Rated",
+  "Nextdoor Faves 2024–2026",
 ];
 
-export default function CtaSection() {
+export default async function CtaSection({
+  data: dataProp,
+  business: businessProp,
+}: {
+  data?: CmsSiteContent["closingCta"];
+  business?: CmsSiteContent["business"];
+}) {
+  const cms = !dataProp || !businessProp ? await getCmsContent() : null;
+  const data = dataProp || cms!.closingCta;
+  const business = businessProp || cms!.business;
   return (
     <section className="nlh-cta2-section" aria-label="Call to Action">
       <div className="nlh-cta2-container">
@@ -16,7 +30,7 @@ export default function CtaSection() {
           {/* Atmospheric Background Image + Rich Navy Scrim + Glow Orbs */}
           <div className="nlh-cta2-bg" aria-hidden="true">
             <img
-              src="/images/estimate-bg.png"
+              src="https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376646/nextlevelhandy/images/estimate-bg__png.png"
               alt=""
               loading="lazy"
               className="nlh-cta2-bg-img"
@@ -28,26 +42,19 @@ export default function CtaSection() {
           </div>
 
           <div className="nlh-cta2-grid">
-            {/* Left Column: Headline, Description & 2x2 Trust Perks */}
+            {/* Left Column */}
             <div className="nlh-cta2-left">
               <div className="nlh-cta2-pill">
                 <span className="nlh-cta2-ping-wrap" aria-hidden="true">
                   <span className="nlh-cta2-ping-ring" />
                   <span className="nlh-cta2-ping-dot" />
                 </span>
-                <span>Free On-Site Estimates • No Hidden Fees</span>
+                <span>{data.badge}</span>
               </div>
 
-              <h2 className="nlh-cta2-title">
-                Book Your Free On-Site{" "}
-                <span className="nlh-cta2-accent">Estimate Today</span>
-              </h2>
+              <h2 className="nlh-cta2-title">{data.heading}</h2>
 
-              <p className="nlh-cta2-desc">
-                Transform your property with professional, thorough
-                craftsmanship—delivered by our licensed, insured, and
-                experienced specialists.
-              </p>
+              <p className="nlh-cta2-desc">{data.text}</p>
 
               <ul className="nlh-cta2-perks" role="list">
                 {CTA_PERKS.map((perk) => (
@@ -75,8 +82,13 @@ export default function CtaSection() {
             {/* Right Column: Frosted Action Pod */}
             <div className="nlh-cta2-right">
               <div className="nlh-cta2-action-card">
-                <Link href="/free-estimate/" className="nlh-cta2-btn-primary">
-                  <span>Book My Free Estimate</span>
+                <a
+                  href={data.primaryCtaUrl || HOUSECALL_PRO_BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="nlh-cta2-btn-primary"
+                >
+                  <span>{data.primaryCtaText || "Book Online Now"}</span>
                   <svg
                     width="16"
                     height="16"
@@ -91,12 +103,12 @@ export default function CtaSection() {
                     <line x1="5" y1="12" x2="19" y2="12" />
                     <polyline points="12 5 19 12 12 19" />
                   </svg>
-                </Link>
+                </a>
 
                 <a
-                  href="tel:(815) 401-2059"
+                  href={business.phoneHref || "tel:+18154012059"}
                   className="nlh-cta2-phone-card"
-                  aria-label="Call The Next Level Handyman LLC at (815) 401-2059"
+                  aria-label={`Call ${business.name} at ${business.phoneDisplay}`}
                 >
                   <span className="nlh-cta2-phone-icon" aria-hidden="true">
                     <svg
@@ -114,15 +126,26 @@ export default function CtaSection() {
                   </span>
                   <div className="nlh-cta2-phone-meta">
                     <span className="nlh-cta2-phone-label">
-                      Call Ken Directly
+                      {data.secondaryCtaText || `Call ${business.phoneDisplay}`}
                     </span>
-                    <span className="nlh-cta2-phone-num">(815) 401-2059</span>
+                    <span className="nlh-cta2-phone-num">
+                      {business.phoneDisplay}
+                    </span>
                   </div>
+                </a>
+
+                <a
+                  href={business.giftCardUrl || GIFT_UP_CHECKOUT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="nlh-cta2-gift-link"
+                >
+                  <span>Give the Gift of Home Repairs — Buy Gift Cards ↗</span>
                 </a>
 
                 <div className="nlh-cta2-availability">
                   <span className="nlh-cta2-green-dot" aria-hidden="true" />
-                  <span>Serving Greater Bradley • Mon–Sat 8am–4pm</span>
+                  <span>30-Mile Bradley Radius • Mon–Fri 9 AM–5 PM</span>
                 </div>
               </div>
             </div>

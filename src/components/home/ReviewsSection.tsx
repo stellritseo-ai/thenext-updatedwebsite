@@ -1,16 +1,21 @@
 import React from "react";
 import Link from "next/link";
 import ReviewsEmbed from "@/components/ReviewsEmbed";
+import { GOOGLE_REVIEWS_URL } from "@/lib/cms";
 
 const VALUE_BADGES = [
-  "Expertise",
-  "Quality",
-  "Trust",
-  "30 Years Of Experience",
-  "Workmanship",
+  "Honor",
+  "Respect",
+  "Integrity",
+  "30 Years Experience",
+  "Upfront Flat-Rate Pricing",
 ];
 
-export default function ReviewsSection() {
+export default function ReviewsSection({
+  googleReviewsUrl = GOOGLE_REVIEWS_URL,
+}: {
+  googleReviewsUrl?: string;
+}) {
   return (
     <>
       <section className="nlh-rev2-section" aria-label="Client Reviews">
@@ -23,8 +28,8 @@ export default function ReviewsSection() {
             </div>
 
             <h2 className="nlh-rev2-title">
-              100% Verified{" "}
-              <span className="nlh-rev2-accent">Client Reviews</span>
+              5-Star Rated by{" "}
+              <span className="nlh-rev2-accent">Kankakee County Neighbors</span>
             </h2>
 
             <div className="nlh-rev2-bars" aria-hidden="true">
@@ -33,11 +38,12 @@ export default function ReviewsSection() {
             </div>
 
             <p className="nlh-rev2-subtitle">
-              See what your neighbors in Bradley, Bourbonnais, and Kankakee
-              County say about Ken&apos;s master craftsmanship and reliability.
+              Real, verified reviews from homeowners across Bradley,
+              Bourbonnais, and Kankakee — rated 5 stars on Google, Thumbtack,
+              and BBB, and voted Nextdoor Neighborhood Faves 2024–2026.
             </p>
 
-            {/* Rating Summary Trust Bar */}
+            {/* Rating Summary Trust Bar + Direct Google Reviews Link */}
             <div className="nlh-rev2-summary-strip">
               <div className="nlh-rev2-summary-stars" aria-label="5 out of 5 stars">
                 {[1, 2, 3, 4, 5].map((n) => (
@@ -56,18 +62,27 @@ export default function ReviewsSection() {
               </div>
               <span className="nlh-rev2-summary-sep" aria-hidden="true">•</span>
               <span className="nlh-rev2-summary-label">
-                Verified on Thumbtack, Google &amp; BBB (A+ Rated)
+                Google · Thumbtack · BBB A+ Rated
               </span>
               <span className="nlh-rev2-summary-sep" aria-hidden="true">•</span>
+              <a
+                href={googleReviewsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nlh-rev2-summary-link"
+              >
+                Read Google Reviews ↗
+              </a>
+              <span className="nlh-rev2-summary-sep" aria-hidden="true">•</span>
               <Link href="/reviews/" className="nlh-rev2-summary-link">
-                View All Platforms →
+                All Platforms →
               </Link>
             </div>
           </div>
 
-          {/* Dual-Direction Infinite Review Marquee (Row 1 RTL, Row 2 LTR) */}
+          {/* Deduplicated Interactive Reviews Carousel (Each review shown once) */}
           <div className="nlh-rev2-embed-wrap">
-            <ReviewsEmbed kind="thumbtack" layout="marquee" />
+            <ReviewsEmbed kind="thumbtack" layout="carousel" />
           </div>
         </div>
       </section>

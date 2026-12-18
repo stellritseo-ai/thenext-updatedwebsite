@@ -6,7 +6,7 @@
       "flex_direction": "column",
       "background_background": "classic",
       "background_image": {
-        "url": "/images/broad.jpg",
+        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376645/nextlevelhandy/images/broad__jpg.jpg",
         "id": 644,
         "size": "",
         "alt": "",
@@ -261,7 +261,7 @@
                 "id": "5dd92c0",
                 "elType": "widget",
                 "settings": {
-                  "editor": "<p class=\"ds-markdown-paragraph\">Call us today to schedule your free estimate:<br />\ud83d\udcde\u00a0<strong>(708) 551-8296</strong><br />\ud83d\udce7\u00a0<strong>thenextlevelhandymanllc@gmail.com</strong></p>",
+                  "editor": "<p class=\"ds-markdown-paragraph\">Call us today to schedule your free estimate:<br />\ud83d\udcde\u00a0<strong>(815) 401-2059</strong><br />\ud83d\udce7\u00a0<strong>thenextlevelhandymanllc@gmail.com</strong></p>",
                   "typography_typography": "custom",
                   "typography_font_family": "Inter",
                   "typography_font_weight": "400",
@@ -297,7 +297,7 @@
                 "elType": "widget",
                 "settings": {
                   "image": {
-                    "url": "/images/handy.jpg",
+                    "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376655/nextlevelhandy/images/handy__jpg.jpg",
                     "id": 1488,
                     "size": "",
                     "alt": "Handyman Near Me in Bradley",

@@ -6,7 +6,7 @@
       "flex_direction": "column",
       "background_background": "classic",
       "background_image": {
-        "url": "/images/broad.jpg",
+        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376645/nextlevelhandy/images/broad__jpg.jpg",
         "id": 644,
         "size": "",
         "alt": "",
@@ -252,7 +252,7 @@
                     "custom_attributes": ""
                   },
                   "__dynamic__": {
-                    "link": "[elementor-tag id=\"8466546\" name=\"contact-url\" settings=\"%7B%22link_type%22%3A%22tel%22%2C%22tel_number%22%3A%22(708)%20551-8296%22%7D\"]"
+                    "link": "[elementor-tag id=\"8466546\" name=\"contact-url\" settings=\"%7B%22link_type%22%3A%22tel%22%2C%22tel_number%22%3A%22(815)%20401-2059%22%7D\"]"
                   }
                 },
                 "elements": [],
@@ -290,7 +290,7 @@
                 "settings": {
                   "image": {
                     "id": 705,
-                    "url": "/images/handy.jpg",
+                    "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376655/nextlevelhandy/images/handy__jpg.jpg",
                     "alt": "",
                     "source": "library",
                     "size": ""
@@ -439,19 +439,19 @@
           "gallery": [
             {
               "id": 719,
-              "url": "/images/h1.jpg"
+              "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376654/nextlevelhandy/images/h1__jpg.jpg"
             },
             {
               "id": 720,
-              "url": "/images/h2.jpg"
+              "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376654/nextlevelhandy/images/h2__jpg.jpg"
             },
             {
               "id": 721,
-              "url": "/images/h3.jpg"
+              "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376655/nextlevelhandy/images/h3__jpg.jpg"
             },
             {
               "id": 722,
-              "url": "/images/h4.jpg"
+              "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376655/nextlevelhandy/images/h4__jpg.jpg"
             }
           ],
           "galleries": [
@@ -632,7 +632,7 @@
             "isLinked": false
           },
           "background_image": {
-            "url": "/images/process-bg.png",
+            "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376656/nextlevelhandy/images/process-bg__png.png",
             "id": 287,
             "size": "",
             "alt": "",
@@ -774,7 +774,7 @@
                 "id": "029320c",
                 "elType": "widget",
                 "settings": {
-                  "text": "Call (708) 551-8296",
+                  "text": "Call (815) 401-2059",
                   "selected_icon": {
                     "value": "icon icon-phone-call1",
                     "library": "ekiticons"
@@ -953,7 +953,7 @@
             "id": "51537c0",
             "elType": "widget",
             "settings": {
-              "editor": "<p class=\"ds-markdown-paragraph\"><strong>1. Free, Detailed Consultation &amp; Quote</strong><br />Call us at\u00a0<strong>(708) 551-8296</strong>\u00a0to discuss your project. We'll listen to your needs, ask the right questions, and schedule a time to view the job in person at your home or business in\u00a0<strong>Bradley, Bourbonnais, Kankakee</strong>, or the surrounding area. You\u2019ll receive a transparent, written estimate with no obligation.</p><p class=\"ds-markdown-paragraph\"><strong>2. Scheduled, Punctual Service</strong><br />Once you approve the estimate, we schedule your service at a time that works for you. Our team arrives\u00a0<strong>on time, fully equipped</strong>, and ready to work efficiently while respecting your property.</p><p class=\"ds-markdown-paragraph\"><strong>3. Quality Completion &amp; Clean-Up</strong><br />We perform the job to the highest standard, ensuring you are satisfied with the results. We believe the job isn't done until we've\u00a0<strong>cleaned up our work area</strong>\u00a0and you are happy with the finished project.</p>",
+              "editor": "<p class=\"ds-markdown-paragraph\"><strong>1. Free, Detailed Consultation &amp; Quote</strong><br />Call us at\u00a0<strong>(815) 401-2059</strong>\u00a0to discuss your project. We'll listen to your needs, ask the right questions, and schedule a time to view the job in person at your home or business in\u00a0<strong>Bradley, Bourbonnais, Kankakee</strong>, or the surrounding area. You\u2019ll receive a transparent, written estimate with no obligation.</p><p class=\"ds-markdown-paragraph\"><strong>2. Scheduled, Punctual Service</strong><br />Once you approve the estimate, we schedule your service at a time that works for you. Our team arrives\u00a0<strong>on time, fully equipped</strong>, and ready to work efficiently while respecting your property.</p><p class=\"ds-markdown-paragraph\"><strong>3. Quality Completion &amp; Clean-Up</strong><br />We perform the job to the highest standard, ensuring you are satisfied with the results. We believe the job isn't done until we've\u00a0<strong>cleaned up our work area</strong>\u00a0and you are happy with the finished project.</p>",
               "typography_typography": "custom",
               "typography_font_family": "Inter",
               "typography_font_size": {
@@ -998,7 +998,7 @@
             "id": "2d10512",
             "elType": "widget",
             "settings": {
-              "editor": "<p class=\"ds-markdown-paragraph\">We are proud to be the trusted local handyman for communities throughout a\u00a0<strong>20-mile radius of Bradley, IL</strong>. This includes:<br /><strong>Bradley, Bourbonnais, Kankakee, Manteno, Momence, Herscher, Grant Park, Aroma Park, Bonfield, Chebanse, St. Anne</strong>, and nearby towns.</p>",
+              "editor": "<p class=\"ds-markdown-paragraph\">We are proud to be the trusted local handyman for communities throughout a\u00a0<strong>30-mile radius (including nearby Iroquois and Will County communities) of Bradley, IL</strong>. This includes:<br /><strong>Bradley, Bourbonnais, Kankakee, Manteno, Momence, Herscher, Grant Park, Aroma Park, Bonfield, Chebanse, St. Anne</strong>, and nearby towns.</p>",
               "typography_typography": "custom",
               "typography_font_family": "Inter",
               "typography_font_size": {
@@ -1098,7 +1098,7 @@
             "id": "381065e",
             "elType": "widget",
             "settings": {
-              "editor": "<p class=\"ds-markdown-paragraph\">For reliable, skilled, and trustworthy handyman services backed by\u00a0<strong>30 years of community trust</strong>, contact Ken Farris at The Next Level Handyman LLC.</p><p class=\"ds-markdown-paragraph\"><strong>\ud83d\udcde Call or Text for a Fast Quote: <a href=\"tel:(708) 551-8296\">(708) 551-8296</a></strong><br /><strong>\ud83d\udce7 Email:\u00a0<a href=\"mailto:thenextlevelhandymanllc@gmail.com\">thenextlevelhandymanllc@gmail.com</a></strong><br /><strong>\ud83d\udd58 Hours: Monday - Saturday, 8:00 AM - 4:00 PM</strong><br /><strong>\ud83d\udccd Proudly Serving Bradley, IL &amp; Surrounding Communities</strong></p><p class=\"ds-markdown-paragraph\"><em><strong>Licensed \u2022 Insured \u2022 Bonded \u2022 BBB Accredited \u2022 Free Estimates</strong></em></p>",
+              "editor": "<p class=\"ds-markdown-paragraph\">For reliable, skilled, and trustworthy handyman services backed by\u00a0<strong>30 years of community trust</strong>, contact Ken Farris at The Next Level Handyman LLC.</p><p class=\"ds-markdown-paragraph\"><strong>\ud83d\udcde Call or Text for a Fast Quote: <a href=\"tel:+18154012059\">(815) 401-2059</a></strong><br /><strong>\ud83d\udce7 Email:\u00a0<a href=\"mailto:thenextlevelhandymanllc@gmail.com\">thenextlevelhandymanllc@gmail.com</a></strong><br /><strong>\ud83d\udd58 Hours: Monday–Friday: 9 AM–5 PM | Saturday–Sunday: Closed</strong><br /><strong>\ud83d\udccd Proudly Serving Bradley, IL &amp; Surrounding Communities</strong></p><p class=\"ds-markdown-paragraph\"><em><strong>Licensed \u2022 Insured \u2022 Bonded \u2022 BBB Accredited \u2022 Free Estimates</strong></em></p>",
               "typography_typography": "custom",
               "typography_font_family": "Inter",
               "typography_font_size": {

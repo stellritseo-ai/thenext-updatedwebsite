@@ -1,28 +1,58 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import Script from "next/script";
+import React, { useState } from "react";
 import siteData from "@/data/siteData.json";
 
-interface ReviewItem {
+export interface ReviewItem {
   id: string;
   user: string;
-  user_photo: string;
+  user_photo?: string;
   text: string;
   rating: string;
   date: string;
   reply?: string;
+  reviewId?: string;
 }
 
-function StarRow({ rating, color = "#f6bb06" }: { rating: number; color?: string }) {
+function getFirstName(fullName: string): string {
+  const cleaned = (fullName || "Customer").trim();
+  const first = cleaned.split(/\s+/)[0] || "Customer";
+  return first.charAt(0).toUpperCase() + first.slice(1);
+}
+
+function deduplicateReviews(
+  items: { item: ReviewItem; platform: "thumbtack" | "google" | "bbb" }[]
+) {
+  const seen = new Set<string>();
+  const unique: {
+    item: ReviewItem;
+    platform: "thumbtack" | "google" | "bbb";
+  }[] = [];
+  for (const entry of items) {
+    const normText = (entry.item.text || "").trim().toLowerCase().slice(0, 120);
+    const key = entry.item.reviewId || `${entry.platform}:${normText}`;
+    if (!normText || seen.has(key)) continue;
+    seen.add(key);
+    unique.push(entry);
+  }
+  return unique;
+}
+
+function StarRow({
+  rating,
+  color = "#f6bb06",
+}: {
+  rating: number;
+  color?: string;
+}) {
   const full = Math.round(rating);
   return (
     <div className="nlh-stars" aria-label={`${rating} out of 5 stars`}>
       {[1, 2, 3, 4, 5].map((n) => (
         <svg
           key={n}
-          width="17"
-          height="17"
+          width="16"
+          height="16"
           viewBox="0 0 24 24"
           fill={n <= full ? color : "#dcdce6"}
           aria-hidden="true"
@@ -37,34 +67,59 @@ function StarRow({ rating, color = "#f6bb06" }: { rating: number; color?: string
 function ReviewCard({
   item,
   platform,
+  compact = false,
+  blockMode = false,
 }: {
   item: ReviewItem;
-  platform: "thumbtack" | "google";
+  platform: "thumbtack" | "google" | "bbb";
+  compact?: boolean;
+  blockMode?: boolean;
 }) {
   const [expanded, setExpanded] = useState(false);
-  const text = item.text || "";
-  const isLong = text.length > 180;
-  const shownText = !isLong || expanded ? text : `${text.slice(0, 180).trim()}...`;
-  const initials = (item.user || "C")
-    .split(" ")
-    .map((s) => s[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
+  const text = (item.text || "").trim();
+  const limit = compact ? 115 : blockMode ? 165 : 180;
+  const isLong = text.length > limit;
+  const shownText =
+    !isLong || expanded ? text : `${text.slice(0, limit).trim()}...`;
+  const firstName = getFirstName(item.user);
+  const initial = firstName.charAt(0).toUpperCase();
+  const platformLabel =
+    platform === "google"
+      ? "Google"
+      : platform === "bbb"
+        ? "BBB"
+        : "Thumbtack";
+
+  const starColor =
+    platform === "thumbtack"
+      ? "#009FD9"
+      : platform === "bbb"
+        ? "#005A8B"
+        : "#F59E0B";
 
   return (
-    <article className={`nlh-review-card is-${platform}`}>
+    <article
+      className={`nlh-review-card is-${platform}${compact ? " is-compact" : ""}${
+        blockMode ? " is-block-card" : ""
+      }${expanded ? " is-expanded" : ""}`}
+    >
       <div className="nlh-review-header">
-        <div className="nlh-review-avatar" aria-hidden="true">
-          {initials}
+        <div className={`nlh-review-avatar is-${platform}`} aria-hidden="true">
+          {initial}
         </div>
         <div className="nlh-review-meta">
-          <div className="nlh-review-author">{item.user}</div>
-          <div className="nlh-review-date">{item.date}</div>
+          <div className="nlh-review-author">{firstName}</div>
+          <div className="nlh-review-date">
+            {platformLabel} Review · {item.date}
+          </div>
         </div>
-        <div className="nlh-review-badge" aria-label={platform}>
+        <div
+          className="nlh-review-badge"
+          aria-label={`Reviewed on ${platformLabel}`}
+          title={`Verified ${platformLabel} Review`}
+        >
           {platform === "google" ? (
-            <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
               <path
                 fill="#EA4335"
                 d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
@@ -79,9 +134,13 @@ function ReviewCard({
               />
               <path
                 fill="#34A853"
-                d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+                d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l7.98 6.19C6.51 42.62 14.62 48 24 48z"
               />
             </svg>
+          ) : platform === "bbb" ? (
+            <span className="nlh-bbb-pill" title="Verified on BBB">
+              BBB
+            </span>
           ) : (
             <span className="nlh-tt-pill" title="Verified on Thumbtack">
               T
@@ -91,13 +150,8 @@ function ReviewCard({
       </div>
 
       <div className="nlh-review-stars-row">
-        <StarRow
-          rating={parseFloat(item.rating || "5")}
-          color={platform === "thumbtack" ? "#009fd9" : "#f6bb06"}
-        />
-        <span className="nlh-verified-dot" title="Verified Review">
-          ✓
-        </span>
+        <StarRow rating={parseFloat(item.rating || "5")} color={starColor} />
+        <span className="nlh-review-platform-tag">{platformLabel}</span>
       </div>
 
       <p className="nlh-review-text">{shownText}</p>
@@ -106,12 +160,13 @@ function ReviewCard({
           type="button"
           className="nlh-review-readmore"
           onClick={() => setExpanded((p) => !p)}
+          aria-expanded={expanded}
         >
-          {expanded ? "Hide" : "Read more"}
+          {expanded ? "Show less" : "Read more"}
         </button>
       )}
 
-      {item.reply && (
+      {!compact && item.reply && (
         <div className="nlh-review-reply">
           <strong>Owner&apos;s reply:</strong> {item.reply}
         </div>
@@ -125,69 +180,45 @@ export default function ReviewsEmbed({
   layout = "grid",
 }: {
   kind: "thumbtack" | "google" | "bbb";
-  layout?: "grid" | "marquee";
+  layout?: "grid" | "carousel" | "marquee" | "block";
 }) {
-  const [visibleCount, setVisibleCount] = useState(6);
-  const [elfsightLoaded, setElfsightLoaded] = useState(false);
-
-  useEffect(() => {
-    if (kind !== "bbb") return;
-    const t = window.setTimeout(() => {
-      const el = document.querySelector(
-        ".elfsight-app-83492399-919a-4333-8bce-26a41020f932"
-      );
-      if (el && el.children.length > 0) {
-        setElfsightLoaded(true);
-      }
-    }, 2500);
-    return () => window.clearTimeout(t);
-  }, [kind]);
+  const [showAll, setShowAll] = useState(false);
 
   if (kind === "bbb") {
+    const rawBbb =
+      ((siteData.reviews as Record<string, { items?: ReviewItem[] }>).bbb
+        ?.items as ReviewItem[] | undefined) || [];
+    const uniqueBbb = deduplicateReviews(
+      rawBbb
+        .filter((r) => parseFloat(r.rating || "5") >= 4)
+        .map((item) => ({ item, platform: "bbb" as const }))
+    ).map((x) => x.item);
+
     return (
       <div className="nlh-bbb-reviews-wrap">
-        <Script
-          src="https://elfsightcdn.com/platform.js"
-          strategy="lazyOnload"
-          onLoad={() => {
-            window.setTimeout(() => {
-              const el = document.querySelector(
-                ".elfsight-app-83492399-919a-4333-8bce-26a41020f932"
-              );
-              if (el && el.children.length > 0) {
-                setElfsightLoaded(true);
-              }
-            }, 1200);
-          }}
-        />
-        <div
-          className="elfsight-app-83492399-919a-4333-8bce-26a41020f932"
-          data-elfsight-app-lazy=""
-        />
-        {!elfsightLoaded && (
-          <div className="nlh-bbb-summary-card">
-            <img
-              src="/images/bbb-logo.png"
-              alt="BBB Accredited Business"
-              width={64}
-              height={78}
+        <div className="nlh-revp-cards-grid">
+          {(showAll ? uniqueBbb : uniqueBbb.slice(0, 6)).map((item) => (
+            <ReviewCard
+              key={item.reviewId || item.id}
+              item={item}
+              platform="bbb"
+              blockMode
             />
-            <div className="nlh-bbb-summary-info">
-              <h3>The Next Level Handyman LLC — BBB Accredited Business</h3>
-              <StarRow rating={5} color="#005a78" />
-              <p>
-                Licensed, Insured &amp; BBB Accredited in Bradley, IL — 30 Years of
-                Trusted Craftsmanship.
-              </p>
-            </div>
-            <a
-              href="https://www.bbb.org/us/il/bradley/profile/handyman/the-next-level-handyman-llc-0654-1000104199"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="nlh-bbb-btn"
+          ))}
+        </div>
+        {uniqueBbb.length > 6 && (
+          <div className="nlh-revp-more-wrap">
+            <button
+              type="button"
+              className="nlh-revp-more-btn"
+              onClick={() => setShowAll((p) => !p)}
             >
-              View BBB Profile
-            </a>
+              {showAll
+                ? "Show Fewer BBB Reviews"
+                : `Show All ${uniqueBbb.length} BBB Reviews (+${
+                    uniqueBbb.length - 6
+                  } More)`}
+            </button>
           </div>
         )}
       </div>
@@ -195,77 +226,73 @@ export default function ReviewsEmbed({
   }
 
   if (kind === "thumbtack") {
+    const ggItems = (siteData.reviews.google.items as ReviewItem[])
+      .filter((r) => parseFloat(r.rating) >= 4)
+      .map((item) => ({ item, platform: "google" as const }));
     const ttItems = (siteData.reviews.thumbtack.items as ReviewItem[])
       .filter((r) => parseFloat(r.rating) >= 4)
       .map((item) => ({ item, platform: "thumbtack" as const }));
 
-    if (layout === "marquee") {
-      const ggItems = (siteData.reviews.google.items as ReviewItem[]).map(
-        (item) => ({ item, platform: "google" as const })
-      );
-      const combined = [...ttItems, ...ggItems];
-      const mid = Math.ceil(combined.length / 2);
-      const rowOneBase = combined.slice(0, mid);
-      const rowTwoBase =
-        combined.slice(mid).length >= 4
-          ? combined.slice(mid)
-          : [...combined.slice(mid), combined[0]];
+    if (layout === "carousel" || layout === "marquee") {
+      const uniqueTt = deduplicateReviews(ttItems);
+      const uniqueGg = deduplicateReviews(ggItems);
+
+      // Row 1 (Right → Left): Top 12 verified Thumbtack reviews
+      const row1Base = uniqueTt.slice(0, 12);
+      // Row 2 (Left → Right): Top 12 verified Google reviews (balanced speed & width)
+      const row2Base = uniqueGg.slice(0, 12);
 
       return (
         <div className="nlh-rev-marquee-shell">
-          {/* Row 1: Right to Left Infinite */}
           <div
             className="nlh-rev-marquee-viewport"
-            tabIndex={0}
-            aria-label="Client Reviews Row 1"
+            aria-label="Thumbtack Verified Reviews"
           >
             <div className="nlh-rev-marquee-fade-left" aria-hidden="true" />
             <div className="nlh-rev-marquee-fade-right" aria-hidden="true" />
             <div className="nlh-rev-marquee-track is-rtl">
-              {rowOneBase.map(({ item, platform }) => (
+              {row1Base.map(({ item, platform }) => (
                 <div
-                  key={`r1-a-${platform}-${item.id}`}
+                  key={`r1-a-${platform}-${item.reviewId || item.id}`}
                   className="nlh-rev-marquee-slide"
                 >
-                  <ReviewCard item={item} platform={platform} />
+                  <ReviewCard item={item} platform={platform} compact />
                 </div>
               ))}
-              {rowOneBase.map(({ item, platform }) => (
+              {row1Base.map(({ item, platform }) => (
                 <div
-                  key={`r1-b-${platform}-${item.id}`}
+                  key={`r1-b-${platform}-${item.reviewId || item.id}`}
                   className="nlh-rev-marquee-slide"
                   aria-hidden="true"
                 >
-                  <ReviewCard item={item} platform={platform} />
+                  <ReviewCard item={item} platform={platform} compact />
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Row 2: Left to Right Infinite */}
           <div
             className="nlh-rev-marquee-viewport"
-            tabIndex={0}
-            aria-label="Client Reviews Row 2"
+            aria-label="Google Verified Reviews"
           >
             <div className="nlh-rev-marquee-fade-left" aria-hidden="true" />
             <div className="nlh-rev-marquee-fade-right" aria-hidden="true" />
             <div className="nlh-rev-marquee-track is-ltr">
-              {rowTwoBase.map(({ item, platform }) => (
+              {row2Base.map(({ item, platform }) => (
                 <div
-                  key={`r2-a-${platform}-${item.id}`}
+                  key={`r2-a-${platform}-${item.reviewId || item.id}`}
                   className="nlh-rev-marquee-slide"
                 >
-                  <ReviewCard item={item} platform={platform} />
+                  <ReviewCard item={item} platform={platform} compact />
                 </div>
               ))}
-              {rowTwoBase.map(({ item, platform }) => (
+              {row2Base.map(({ item, platform }) => (
                 <div
-                  key={`r2-b-${platform}-${item.id}`}
+                  key={`r2-b-${platform}-${item.reviewId || item.id}`}
                   className="nlh-rev-marquee-slide"
                   aria-hidden="true"
                 >
-                  <ReviewCard item={item} platform={platform} />
+                  <ReviewCard item={item} platform={platform} compact />
                 </div>
               ))}
             </div>
@@ -274,39 +301,34 @@ export default function ReviewsEmbed({
       );
     }
 
-    // Display 4 & 5 star reviews in a clean 3-column soft grid
-    const allItems = ttItems.map((x) => x.item);
-    const shown = allItems.slice(0, visibleCount);
+    const uniqueThumbtack = deduplicateReviews(ttItems).map((x) => x.item);
+    const shown = showAll ? uniqueThumbtack : uniqueThumbtack.slice(0, 6);
 
     return (
-      <div className="nlh-ti-container is-thumbtack">
-        <div className="nlh-ti-summary-bar">
-          <div className="nlh-ti-brand">
-            <span className="nlh-tt-pill is-lg">T</span>
-            <div>
-              <strong>Next Level Handyman LLC</strong>
-              <div className="nlh-ti-sub">
-                <StarRow rating={5} color="#009fd9" />
-                <span>Verified Thumbtack Pros • Bradley, IL</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="nlh-reviews-grid cols-3">
+      <div className="nlh-revp-block-inner">
+        <div className="nlh-revp-cards-grid">
           {shown.map((item) => (
-            <ReviewCard key={item.id} item={item} platform="thumbtack" />
+            <ReviewCard
+              key={item.reviewId || item.id}
+              item={item}
+              platform="thumbtack"
+              blockMode
+            />
           ))}
         </div>
 
-        {visibleCount < allItems.length && (
-          <div className="nlh-ti-loadmore-wrap">
+        {uniqueThumbtack.length > 6 && (
+          <div className="nlh-revp-more-wrap">
             <button
               type="button"
-              className="nlh-ti-loadmore-btn"
-              onClick={() => setVisibleCount((c) => c + 6)}
+              className="nlh-revp-more-btn"
+              onClick={() => setShowAll((p) => !p)}
             >
-              Load more
+              {showAll
+                ? "Show Fewer Thumbtack Reviews"
+                : `Show All ${uniqueThumbtack.length} Thumbtack Reviews (+${
+                    uniqueThumbtack.length - 6
+                  } More)`}
             </button>
           </div>
         )}
@@ -314,33 +336,46 @@ export default function ReviewsEmbed({
     );
   }
 
-  // Google Reviews
-  const googleItems = siteData.reviews.google.items as ReviewItem[];
-  return (
-    <div className="nlh-ti-container is-google">
-      <div className="nlh-google-layout">
-        <div className="nlh-google-summary">
-          <div className="nlh-google-title">EXCELLENT</div>
-          <StarRow rating={5} color="#f6bb06" />
-          <div className="nlh-google-count">
-            Based on verified <strong>Google</strong> reviews
-          </div>
-          <div className="nlh-google-wordmark" aria-label="Google">
-            <span style={{ color: "#4285F4" }}>G</span>
-            <span style={{ color: "#EA4335" }}>o</span>
-            <span style={{ color: "#FBBC05" }}>o</span>
-            <span style={{ color: "#4285F4" }}>g</span>
-            <span style={{ color: "#34A853" }}>l</span>
-            <span style={{ color: "#EA4335" }}>e</span>
-          </div>
-        </div>
+  // Google Reviews Block
+  const googleItems = deduplicateReviews(
+    (siteData.reviews.google.items as ReviewItem[])
+      .filter((r) => parseFloat(r.rating || "5") >= 4)
+      .map((item) => ({
+        item,
+        platform: "google" as const,
+      }))
+  ).map((x) => x.item);
 
-        <div className="nlh-reviews-grid cols-google">
-          {googleItems.map((item) => (
-            <ReviewCard key={item.id} item={item} platform="google" />
-          ))}
-        </div>
+  const shownGoogle = showAll ? googleItems : googleItems.slice(0, 6);
+
+  return (
+    <div className="nlh-revp-block-inner">
+      <div className="nlh-revp-cards-grid">
+        {shownGoogle.map((item) => (
+          <ReviewCard
+            key={item.reviewId || item.id}
+            item={item}
+            platform="google"
+            blockMode
+          />
+        ))}
       </div>
+
+      {googleItems.length > 6 && (
+        <div className="nlh-revp-more-wrap">
+          <button
+            type="button"
+            className="nlh-revp-more-btn"
+            onClick={() => setShowAll((p) => !p)}
+          >
+            {showAll
+              ? "Show Fewer Google Reviews"
+              : `Show All ${googleItems.length} Google Reviews (+${
+                  googleItems.length - 6
+                } More)`}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

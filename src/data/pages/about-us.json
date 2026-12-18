@@ -6,7 +6,7 @@
       "flex_direction": "column",
       "background_background": "classic",
       "background_image": {
-        "url": "/images/broad.jpg",
+        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376645/nextlevelhandy/images/broad__jpg.jpg",
         "id": 644,
         "size": "",
         "alt": "",
@@ -332,7 +332,7 @@
                 "settings": {
                   "image": {
                     "id": 667,
-                    "url": "/images/ken.jpg",
+                    "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376655/nextlevelhandy/images/ken__jpg.jpg",
                     "alt": "",
                     "source": "library",
                     "size": ""
@@ -528,7 +528,7 @@
             "isLinked": false
           },
           "background_image": {
-            "url": "/images/process-bg.png",
+            "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376656/nextlevelhandy/images/process-bg__png.png",
             "id": 287,
             "size": "",
             "alt": "",
@@ -676,7 +676,7 @@
                 "id": "850928a",
                 "elType": "widget",
                 "settings": {
-                  "text": "Call (708) 551-8296",
+                  "text": "Call (815) 401-2059",
                   "selected_icon": {
                     "value": "icon icon-phone-call1",
                     "library": "ekiticons"
@@ -824,7 +824,7 @@
                 "id": "23a2795",
                 "elType": "widget",
                 "settings": {
-                  "editor": "<ul><li><p class=\"ds-markdown-paragraph\"><strong>Three Decades of Mastery:</strong>\u00a030 years of experience means we solve problems efficiently and foresee challenges before they arise.</p></li><li><p class=\"ds-markdown-paragraph\"><strong>Full-Service Solution:</strong>\u00a0We eliminate the hassle of coordinating multiple tradespeople. As your single point of contact for\u00a0<strong>handyman services, remodeling, and general contracting</strong>, we streamline the entire process.</p></li><li><p class=\"ds-markdown-paragraph\"><strong>Residential &amp; Commercial Specialists:</strong>\u00a0Whether it\u2019s updating your kitchen or improving a commercial property, we have the skills and professionalism to deliver.</p></li><li><p class=\"ds-markdown-paragraph\"><strong>Rooted in the Community:</strong>\u00a0We are proud to serve\u00a0<strong>Bradley, Bourbonnais, Kankakee, Manteno, Momence, Herscher, Grant Park</strong>, and all areas within a\u00a0<strong>20-mile radius</strong>. We invest in the community we call home.</p></li></ul>",
+                  "editor": "<ul><li><p class=\"ds-markdown-paragraph\"><strong>Three Decades of Mastery:</strong>\u00a030 years of experience means we solve problems efficiently and foresee challenges before they arise.</p></li><li><p class=\"ds-markdown-paragraph\"><strong>Full-Service Solution:</strong>\u00a0We eliminate the hassle of coordinating multiple tradespeople. As your single point of contact for\u00a0<strong>handyman services, remodeling, and general contracting</strong>, we streamline the entire process.</p></li><li><p class=\"ds-markdown-paragraph\"><strong>Residential &amp; Commercial Specialists:</strong>\u00a0Whether it\u2019s updating your kitchen or improving a commercial property, we have the skills and professionalism to deliver.</p></li><li><p class=\"ds-markdown-paragraph\"><strong>Rooted in the Community:</strong>\u00a0We are proud to serve\u00a0<strong>Bradley, Bourbonnais, Kankakee, Manteno, Momence, Herscher, Grant Park</strong>, and all areas within a\u00a0<strong>30-mile radius (including nearby Iroquois and Will County communities)</strong>. We invest in the community we call home.</p></li></ul>",
                   "typography_typography": "custom",
                   "typography_font_family": "Inter",
                   "typography_font_size": {
@@ -869,7 +869,7 @@
                 "id": "4ecc141",
                 "elType": "widget",
                 "settings": {
-                  "editor": "<p class=\"ds-markdown-paragraph\">We are proud to be the go-to handyman and remodeling experts for our neighbors across Kankakee County and Northern Illinois. Our dedicated service area spans a\u00a0<strong>20-mile radius from Bradley, IL</strong>, ensuring we can bring our trusted services to your doorstep.</p><p class=\"ds-markdown-paragraph\"><strong>We regularly serve:</strong>\u00a0Bradley, Bourbonnais, Kankakee, Manteno, Momence, Herscher, Grant Park, Aroma Park, Bonfield, Chebanse, St. Anne, and surrounding communities.</p>",
+                  "editor": "<p class=\"ds-markdown-paragraph\">We are proud to be the go-to handyman and remodeling experts for our neighbors across Kankakee County and Northern Illinois. Our dedicated service area spans a\u00a0<strong>30-mile radius from Bradley, IL, including nearby towns in Iroquois and Will County</strong>, ensuring we can bring our trusted services to your doorstep.</p><p class=\"ds-markdown-paragraph\"><strong>We regularly serve:</strong>\u00a0Bradley, Bourbonnais, Kankakee, Manteno, Momence, Herscher, Grant Park, Aroma Park, Bonfield, Chebanse, St. Anne, and surrounding communities.</p>",
                   "typography_typography": "custom",
                   "typography_font_family": "Inter",
                   "typography_font_size": {
@@ -914,7 +914,7 @@
                 "id": "d61a391",
                 "elType": "widget",
                 "settings": {
-                  "editor": "<p class=\"ds-markdown-paragraph\">Your vision for your home or business deserves a partner who listens, plans meticulously, and executes flawlessly. At The Next Level Handyman LLC, we don\u2019t just complete projects\u2014we build confidence and create spaces that serve you better for years to come.</p><p class=\"ds-markdown-paragraph\"><strong>Ready to take your property to the next level?</strong><br />Contact Ken today for a free, no-obligation consultation and estimate.</p><p class=\"ds-markdown-paragraph\"><strong>\ud83d\udcde Call Ken Directly: <a href=\"tel:(708) 551-8296\">(708) 551-8296</a></strong><br /><strong>\ud83d\udce7 Email:\u00a0<a href=\"mailto:thenextlevelhandymanllc@gmail.com\">thenextlevelhandymanllc@gmail.com</a></strong><br /><strong>\ud83d\udd58 Hours: Monday - Saturday, 8:00 AM - 4:00 PM</strong><br /><strong>\ud83d\udccd Proudly Serving the Greater Bradley Area for 30 Years.</strong></p>",
+                  "editor": "<p class=\"ds-markdown-paragraph\">Your vision for your home or business deserves a partner who listens, plans meticulously, and executes flawlessly. At The Next Level Handyman LLC, we don\u2019t just complete projects\u2014we build confidence and create spaces that serve you better for years to come.</p><p class=\"ds-markdown-paragraph\"><strong>Ready to take your property to the next level?</strong><br />Contact Ken today for a free, no-obligation consultation and estimate.</p><p class=\"ds-markdown-paragraph\"><strong>\ud83d\udcde Call Ken Directly: <a href=\"tel:+18154012059\">(815) 401-2059</a></strong><br /><strong>\ud83d\udce7 Email:\u00a0<a href=\"mailto:thenextlevelhandymanllc@gmail.com\">thenextlevelhandymanllc@gmail.com</a></strong><br /><strong>\ud83d\udd58 Hours: Monday–Friday: 9 AM–5 PM | Saturday–Sunday: Closed</strong><br /><strong>\ud83d\udccd Proudly Serving the Greater Bradley Area for 30 Years.</strong></p>",
                   "typography_typography": "custom",
                   "typography_font_family": "Inter",
                   "typography_font_size": {

@@ -6,7 +6,7 @@
       "flex_direction": "column",
       "background_background": "classic",
       "background_image": {
-        "url": "/images/broad.jpg",
+        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376645/nextlevelhandy/images/broad__jpg.jpg",
         "id": 644,
         "size": "",
         "alt": "",
@@ -258,7 +258,7 @@
                     "custom_attributes": ""
                   },
                   "__dynamic__": {
-                    "link": "[elementor-tag id=\"8466546\" name=\"contact-url\" settings=\"%7B%22link_type%22%3A%22tel%22%2C%22tel_number%22%3A%22(708)%20551-8296%22%7D\"]"
+                    "link": "[elementor-tag id=\"8466546\" name=\"contact-url\" settings=\"%7B%22link_type%22%3A%22tel%22%2C%22tel_number%22%3A%22(815)%20401-2059%22%7D\"]"
                   }
                 },
                 "elements": [],
@@ -296,7 +296,7 @@
                 "settings": {
                   "image": {
                     "id": 745,
-                    "url": "/images/gen1-2.jpg",
+                    "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376650/nextlevelhandy/images/gen1-2__jpg.jpg",
                     "alt": "",
                     "source": "library",
                     "size": ""
@@ -605,19 +605,19 @@
               "gallery": [
                 {
                   "id": 757,
-                  "url": "/images/gen22.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376651/nextlevelhandy/images/gen22__jpg.jpg"
                 },
                 {
                   "id": 758,
-                  "url": "/images/gen33.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376652/nextlevelhandy/images/gen33__jpg.jpg"
                 },
                 {
                   "id": 759,
-                  "url": "/images/gen44.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376651/nextlevelhandy/images/gen44__jpg.jpg"
                 },
                 {
                   "id": 760,
-                  "url": "/images/gen55.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376651/nextlevelhandy/images/gen55__jpg.jpg"
                 }
               ],
               "galleries": [
@@ -782,7 +782,7 @@
             "id": "5de9aef",
             "elType": "widget",
             "settings": {
-              "editor": "<p>We provide expert general contracting services throughout our\u00a0<strong>20-mile service radius from Bradley, IL</strong>, including:<br /><strong>Bradley, Bourbonnais, Kankakee, Manteno, Momence, Herscher, Grant Park, Aroma Park</strong>, and all surrounding communities in Kankakee County and Northern Illinois.</p>",
+              "editor": "<p>We provide expert general contracting services throughout our\u00a0<strong>30-mile service radius from Bradley, IL (including nearby towns in Iroquois and Will County)</strong>, including:<br /><strong>Bradley, Bourbonnais, Kankakee, Manteno, Momence, Herscher, Grant Park, Aroma Park</strong>, and all surrounding communities in Kankakee County and Northern Illinois.</p>",
               "typography_typography": "custom",
               "typography_font_family": "Inter",
               "typography_font_size": {
@@ -879,7 +879,7 @@
             "id": "1c84a33",
             "elType": "widget",
             "settings": {
-              "editor": "<p class=\"ds-markdown-paragraph\">For a professional consultation and a detailed proposal on your next major project, contact Ken Farris. Let\u2019s build something exceptional together.</p><p class=\"ds-markdown-paragraph\"><strong>\ud83d\udcde Schedule Your Project Consultation: <a href=\"tel:(708) 551-8296\">(708) 551-8296</a></strong><br /><strong>\ud83d\udce7 Email:\u00a0<a href=\"mailto:thenextlevelhandymanllc@gmail.com\">thenextlevelhandymanllc@gmail.com</a></strong><br /><strong>\ud83d\udd58 Hours: Monday - Saturday, 8:00 AM - 4:00 PM</strong><br /><strong>\ud83d\udccd Proudly Serving as General Contractors for the Greater Bradley Area</strong></p><p class=\"ds-markdown-paragraph\"><em><strong>Licensed General Contractor \u2022 Fully Insured &amp; Bonded \u2022 BBB Accredited \u2022 Free Detailed Proposals</strong></em></p><p class=\"ds-markdown-paragraph\">\u00a0</p>",
+              "editor": "<p class=\"ds-markdown-paragraph\">For a professional consultation and a detailed proposal on your next major project, contact Ken Farris. Let\u2019s build something exceptional together.</p><p class=\"ds-markdown-paragraph\"><strong>\ud83d\udcde Schedule Your Project Consultation: <a href=\"tel:+18154012059\">(815) 401-2059</a></strong><br /><strong>\ud83d\udce7 Email:\u00a0<a href=\"mailto:thenextlevelhandymanllc@gmail.com\">thenextlevelhandymanllc@gmail.com</a></strong><br /><strong>\ud83d\udd58 Hours: Monday–Friday: 9 AM–5 PM | Saturday–Sunday: Closed</strong><br /><strong>\ud83d\udccd Proudly Serving as General Contractors for the Greater Bradley Area</strong></p><p class=\"ds-markdown-paragraph\"><em><strong>Licensed General Contractor \u2022 Fully Insured &amp; Bonded \u2022 BBB Accredited \u2022 Free Detailed Proposals</strong></em></p><p class=\"ds-markdown-paragraph\">\u00a0</p>",
               "typography_typography": "custom",
               "typography_font_family": "Inter",
               "typography_font_size": {

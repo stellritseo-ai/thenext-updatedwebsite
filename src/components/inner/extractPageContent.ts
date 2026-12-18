@@ -50,7 +50,8 @@ function stripTags(html: string): string {
 
 export function extractPageContent(
   elements: PageContentNode[],
-  pageTitle: string
+  pageTitle: string,
+  contact?: { phoneDisplay: string; phoneHref: string; email: string }
 ): ExtractedPageData {
   const result: ExtractedPageData = {
     blocks: [],
@@ -222,6 +223,21 @@ export function extractPageContent(
 
   if (pendingHeading) {
     result.blocks.push({ heading: pendingHeading });
+  }
+
+  if (contact) {
+    const swapContact = (raw: string): string =>
+      raw
+        .replace(/tel:\+18154012059/gi, contact.phoneHref)
+        .replace(/\(815\)\s*401-2059/g, contact.phoneDisplay)
+        .replace(/mailto:thenextlevelhandymanllc@gmail\.com/gi, `mailto:${contact.email}`)
+        .replace(/thenextlevelhandymanllc@gmail\.com/gi, contact.email);
+
+    result.blocks = result.blocks.map((b) => ({
+      ...b,
+      heading: b.heading ? swapContact(b.heading) : b.heading,
+      html: b.html ? swapContact(b.html) : b.html,
+    }));
   }
 
   return result;

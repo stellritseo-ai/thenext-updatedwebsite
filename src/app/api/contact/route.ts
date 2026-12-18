@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { getDb } from "@/lib/mongodb";
+import { getCmsContent } from "@/lib/cms";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -31,6 +33,11 @@ function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 }
 
+function findField(rows: LabeledField[], pattern: RegExp): string {
+  const hit = rows.find((r) => pattern.test(r.label));
+  return hit ? hit.value : "";
+}
+
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as ContactPayload;
@@ -41,15 +48,9 @@ export async function POST(request: Request) {
       );
     }
 
-    // Silent drop if hidden honeypot field was filled by a bot
-    if (body.honeypot && body.honeypot.trim().length > 0) {
-      return NextResponse.json({
-        ok: true,
-        message: "Your submission was successful.",
-      });
-    }
-
-    const formName = (body.formName || "Website Contact Form").trim().slice(0, 120);
+    const formName = (body.formName || "Website Contact Form")
+      .trim()
+      .slice(0, 120);
     const pageUrl = (body.pageUrl || "").trim().slice(0, 500);
 
     // Normalize fields into clean label/value rows
@@ -77,30 +78,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const smtpHost = process.env.SMTP_HOST || "smtppro.zoho.com";
-    const smtpPort = Number(process.env.SMTP_PORT || "465");
-    const smtpSecure =
-      process.env.SMTP_SECURE !== undefined
-        ? process.env.SMTP_SECURE === "true"
-        : smtpPort === 465;
-    const smtpUser = process.env.SMTP_USER;
-    const smtpPass = process.env.SMTP_PASS;
-    const fromEmail = process.env.CONTACT_FROM_EMAIL || smtpUser;
-    const toEmail = process.env.CONTACT_TO_EMAIL || "jack@stellrit.com";
-
-    if (!smtpUser || !smtpPass || !fromEmail) {
-      console.error("Missing SMTP_USER or SMTP_PASS environment variables.");
-      return NextResponse.json(
-        {
-          ok: false,
-          message:
-            "Email service is not configured yet. Please call (815) 401-2059 directly.",
-        },
-        { status: 500 }
-      );
-    }
-
-    // Determine visitor Reply-To email if provided
+    // Determine visitor contact info for structured dashboard storage & email reply-to
     let replyTo =
       body.replyTo && isValidEmail(body.replyTo) ? body.replyTo.trim() : undefined;
     if (!replyTo) {
@@ -110,28 +88,87 @@ export async function POST(request: Request) {
       if (emailRow) replyTo = emailRow.value;
     }
 
-    // Extract visitor name for subject line if present
-    const nameRow = rows.find((r) => /name/i.test(r.label));
-    const senderTag = nameRow ? ` — ${nameRow.value.slice(0, 60)}` : "";
-    const subject = `[The Next Level Handyman] ${formName}${senderTag}`;
+    const visitorName =
+      findField(rows, /name/i) ||
+      (replyTo ? replyTo.split("@")[0] : "Website Visitor");
+    const visitorPhone = findField(rows, /phone|tel|mobile|number/i);
+    const visitorEmail = replyTo || findField(rows, /email/i);
+    const service = findField(rows, /service|project|subject|category/i);
+    const message = findField(rows, /message|detail|note|comment|describe/i);
 
-    const submittedAt = new Date().toLocaleString("en-US", {
-      timeZone: "America/Chicago",
-      dateStyle: "medium",
-      timeStyle: "short",
-    });
+    const cms = await getCmsContent();
+    const sitePhone = cms.business.phoneDisplay || "(815) 401-2059";
+    const siteEmail = cms.business.email || "";
 
-    const plainTextLines = [
-      `New submission from ${formName}`,
-      `Submitted: ${submittedAt} (CT)`,
-      pageUrl ? `Page: ${pageUrl}` : "",
-      "",
-      ...rows.map((r) => `${r.label}: ${r.value}`),
-    ].filter(Boolean);
+    const smtpHost = process.env.SMTP_HOST || "smtppro.zoho.com";
+    const smtpPort = Number(process.env.SMTP_PORT || "465");
+    const smtpSecure =
+      process.env.SMTP_SECURE !== undefined
+        ? process.env.SMTP_SECURE === "true"
+        : smtpPort === 465;
+    const smtpUser = process.env.SMTP_USER;
+    const smtpPass = process.env.SMTP_PASS;
+    const fromEmail = process.env.CONTACT_FROM_EMAIL || smtpUser;
+    const toEmail = siteEmail || process.env.CONTACT_TO_EMAIL || "jack@stellrit.com";
+    const ccEmail =
+      process.env.CONTACT_TO_EMAIL &&
+      process.env.CONTACT_TO_EMAIL.toLowerCase() !== toEmail.toLowerCase()
+        ? process.env.CONTACT_TO_EMAIL
+        : undefined;
 
-    const htmlRows = rows
-      .map(
-        (r) => `
+    // 1. ALWAYS save submission to MongoDB Atlas FIRST so it appears immediately in /admin -> Form Submissions
+    let savedLeadId: unknown = null;
+    if (process.env.MONGODB_URI) {
+      try {
+        const db = await getDb();
+        const insertRes = await db.collection("leads").insertOne({
+          formName,
+          pageUrl,
+          visitorName,
+          visitorPhone,
+          visitorEmail,
+          service,
+          message,
+          replyTo: replyTo || null,
+          fields: rows,
+          values: body.values || null,
+          deliveredTo: toEmail,
+          emailDelivered: false,
+          status: "new",
+          isRead: false,
+          notes: "",
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        });
+        savedLeadId = insertRes.insertedId;
+      } catch (dbErr) {
+        console.error("MongoDB lead save error:", dbErr);
+      }
+    }
+
+    // 2. Deliver email notification via Zoho SMTP if configured
+    let emailDelivered = false;
+    if (smtpUser && smtpPass && fromEmail) {
+      try {
+        const senderTag = visitorName ? ` — ${visitorName.slice(0, 60)}` : "";
+        const subject = `[The Next Level Handyman] ${formName}${senderTag}`;
+        const submittedAt = new Date().toLocaleString("en-US", {
+          timeZone: "America/Chicago",
+          dateStyle: "medium",
+          timeStyle: "short",
+        });
+
+        const plainTextLines = [
+          `New submission from ${formName}`,
+          `Submitted: ${submittedAt} (CT)`,
+          pageUrl ? `Page: ${pageUrl}` : "",
+          "",
+          ...rows.map((r) => `${r.label}: ${r.value}`),
+        ].filter(Boolean);
+
+        const htmlRows = rows
+          .map(
+            (r) => `
           <tr>
             <td style="padding:12px 16px;border-bottom:1px solid #E2E8F0;width:34%;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#475569;vertical-align:top;background:#F8FAFC;">
               ${escapeHtml(r.label)}
@@ -140,10 +177,10 @@ export async function POST(request: Request) {
               ${escapeHtml(r.value)}
             </td>
           </tr>`
-      )
-      .join("");
+          )
+          .join("");
 
-    const html = `
+        const html = `
       <!doctype html>
       <html>
         <body style="margin:0;padding:24px;background:#F1F5F9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
@@ -177,7 +214,7 @@ export async function POST(request: Request) {
               <td style="padding:14px 28px;background:#F8FAFC;border-top:1px solid #E2E8F0;font-size:11px;color:#64748B;">
                 Reply directly to this email to respond to the visitor${
                   replyTo ? ` (${escapeHtml(replyTo)})` : ""
-                }.
+                }. Also saved in your Admin Dashboard under Form Submissions.
               </td>
             </tr>
           </table>
@@ -185,31 +222,76 @@ export async function POST(request: Request) {
       </html>
     `;
 
-    const transporter = nodemailer.createTransport({
-      host: smtpHost,
-      port: smtpPort,
-      secure: smtpSecure,
-      auth: {
-        user: smtpUser,
-        pass: smtpPass,
-      },
-    });
+        const transporter = nodemailer.createTransport({
+          host: smtpHost,
+          port: smtpPort,
+          secure: smtpSecure,
+          auth: { user: smtpUser, pass: smtpPass },
+        });
 
-    await transporter.sendMail({
-      from: `"The Next Level Handyman Website" <${fromEmail}>`,
-      to: toEmail,
-      replyTo,
-      subject,
-      text: plainTextLines.join("\n"),
-      html,
-    });
+        await transporter.sendMail({
+          from: `"The Next Level Handyman Website" <${fromEmail}>`,
+          to: toEmail,
+          cc: ccEmail,
+          replyTo,
+          subject,
+          text: plainTextLines.join("\n"),
+          html,
+        });
+        emailDelivered = true;
+
+        // Also send a confirmation copy to the visitor for Instant Quote Bookings
+        if (
+          replyTo &&
+          replyTo.toLowerCase() !== toEmail.toLowerCase() &&
+          /quote|booking/i.test(formName)
+        ) {
+          try {
+            await transporter.sendMail({
+              from: `"The Next Level Handyman LLC" <${fromEmail}>`,
+              to: replyTo,
+              replyTo: toEmail,
+              subject: `Your Request Was Received — The Next Level Handyman LLC`,
+              text: `Hi ${visitorName},\n\nThank you for reaching out to The Next Level Handyman LLC! We have received your ${formName} and will follow up shortly during business hours (Mon-Fri, 9 AM-5 PM).\n\nQuestions? Call Ken directly at ${sitePhone}.`,
+            });
+          } catch (custErr) {
+            console.error("Quote customer confirmation warning:", custErr);
+          }
+        }
+
+        if (savedLeadId && process.env.MONGODB_URI) {
+          const db = await getDb();
+          await db
+            .collection("leads")
+            .updateOne(
+              { _id: savedLeadId as never },
+              { $set: { emailDelivered: true } }
+            );
+        }
+      } catch (mailErr) {
+        console.error("Contact form SMTP warning (saved to MongoDB):", mailErr);
+      }
+    }
+
+    if (!savedLeadId && !emailDelivered) {
+      return NextResponse.json(
+        {
+          ok: false,
+          message:
+            `We could not submit your request right now. Please call ${sitePhone} directly.`,
+        },
+        { status: 500 }
+      );
+    }
 
     return NextResponse.json({
       ok: true,
-      message: "Thank you! Your message has been sent successfully.",
+      id: savedLeadId ? String(savedLeadId) : null,
+      emailDelivered,
+      message: "Thank you! Your request has been received and saved.",
     });
   } catch (err) {
-    console.error("Contact form email error:", err);
+    console.error("Contact form submission error:", err);
     return NextResponse.json(
       {
         ok: false,

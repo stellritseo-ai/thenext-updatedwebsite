@@ -1,279 +1,235 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import Link from "next/link";
+import {
+  CmsSiteContent,
+  DEFAULT_CMS_CONTENT,
+  HOUSECALL_PRO_BOOKING_URL,
+} from "@/lib/cms-defaults";
 
-interface ServiceItem {
-  containerId: string;
-  imgWidgetId: string;
-  headingWidgetId: string;
-  img: string;
-  title: string;
-  href: string;
-}
+const INITIAL_VISIBLE_COUNT = 8; // 2 rows × 4 cards per row
 
-const ROW_ONE_SERVICES: ServiceItem[] = [
-  {
-    containerId: "119b539",
-    imgWidgetId: "b3234e2",
-    headingWidgetId: "fc190cb",
-    img: "/images/service1-1.png",
-    title: "Handyman",
-    href: "/handyman/",
-  },
-  {
-    containerId: "0e41308",
-    imgWidgetId: "9235b2c",
-    headingWidgetId: "37030f5",
-    img: "/images/service2-1.png",
-    title: "General Contractor",
-    href: "/general-contractor/",
-  },
-  {
-    containerId: "ad06ba1",
-    imgWidgetId: "e7a922f",
-    headingWidgetId: "c46a371",
-    img: "/images/service3-1.png",
-    title: "Drywall Contractors",
-    href: "/drywall-contractors/",
-  },
-];
+export default function ServicesSection({
+  data = DEFAULT_CMS_CONTENT.popularServices,
+  bookingUrl = HOUSECALL_PRO_BOOKING_URL,
+}: {
+  data?: CmsSiteContent["popularServices"];
+  bookingUrl?: string;
+}) {
+  const [showAll, setShowAll] = useState(false);
 
-const ROW_TWO_SERVICES: ServiceItem[] = [
-  {
-    containerId: "5c799a3",
-    imgWidgetId: "374405d",
-    headingWidgetId: "db6f096",
-    img: "/images/service4.png",
-    title: "Bathroom Remodel",
-    href: "/bathroom-remodel/",
-  },
-  {
-    containerId: "4819f34",
-    imgWidgetId: "36dcc74",
-    headingWidgetId: "b19bf59",
-    img: "/images/service5.png",
-    title: "Window Installation",
-    href: "/window-installation/",
-  },
-  {
-    containerId: "2965535",
-    imgWidgetId: "760071d",
-    headingWidgetId: "b437f1d",
-    img: "/images/service6.png",
-    title: "Kitchen Remodel",
-    href: "/kitchen-remodel/",
-  },
-  {
-    containerId: "3c23b7f",
-    imgWidgetId: "0c4a950",
-    headingWidgetId: "917d594",
-    img: "/images/service7.png",
-    title: "Floor Installation",
-    href: "/floor-installation/",
-  },
-];
+  const visibleItems = showAll
+    ? data.items
+    : data.items.slice(0, INITIAL_VISIBLE_COUNT);
+  const hiddenCount = Math.max(0, data.items.length - INITIAL_VISIBLE_COUNT);
 
-function ServiceCard({
-  containerId,
-  imgWidgetId,
-  headingWidgetId,
-  img,
-  title,
-  href,
-  isAriaHidden,
-}: ServiceItem & { isAriaHidden?: boolean }) {
-  return (
-    <Link
-      href={href}
-      className={`elementor-element elementor-element-${containerId} e-con-full e-flex e-con e-child nlh-service-card`}
-      data-id={containerId}
-      data-element_type="container"
-      aria-label={`View ${title} service details`}
-      tabIndex={isAriaHidden ? -1 : undefined}
-      aria-hidden={isAriaHidden ? "true" : undefined}
-    >
-      <div
-        className={`elementor-element elementor-element-${imgWidgetId} elementor-widget elementor-widget-image nlh-service-card-media`}
-        data-id={imgWidgetId}
-        data-element_type="widget"
-        data-widget_type="image.default"
-      >
-        <div className="elementor-widget-container nlh-service-card-img-wrap">
-          <img
-            src={img}
-            alt={isAriaHidden ? "" : title}
-            loading="lazy"
-            className="nlh-service-card-img"
-          />
-          <div className="nlh-service-card-overlay" aria-hidden="true" />
-        </div>
-      </div>
-
-      <div
-        className={`elementor-element elementor-element-${headingWidgetId} elementor-widget elementor-widget-heading nlh-service-card-heading-widget`}
-        data-id={headingWidgetId}
-        data-element_type="widget"
-        data-widget_type="heading.default"
-      >
-        <div className="elementor-widget-container nlh-service-card-footer">
-          <h3 className="elementor-heading-title elementor-size-default nlh-service-card-title">
-            <span>{title}</span>
-          </h3>
-          <span className="nlh-service-card-arrow" aria-hidden="true">
-            <svg viewBox="0 0 20 20" fill="currentColor">
-              <path
-                fillRule="evenodd"
-                d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
-                clipRule="evenodd"
-              />
-            </svg>
-          </span>
-        </div>
-      </div>
-      <div className="nlh-service-card-bottom-line" aria-hidden="true" />
-    </Link>
-  );
-}
-
-export default function ServicesSection() {
   return (
     <section
-      className="elementor-element elementor-element-b7c137b e-con-boxed e-flex e-con e-parent nlh-services-section"
-      data-id="b7c137b"
-      data-element_type="container"
-      aria-label="Core Services"
+      id="popular-services"
+      className="nlh-popsvc-section"
+      aria-label="Popular Handyman Services with Upfront Prices"
     >
-      <div className="e-con-inner nlh-services-inner">
-        <div
-          className="elementor-element elementor-element-5680610 e-con-full e-flex e-con e-child nlh-services-container"
-          data-id="5680610"
-          data-element_type="container"
-        >
-          {/* Row 1: Intro Column + 3 Service Cards */}
-          <div
-            className="elementor-element elementor-element-5fd5c14 e-con-full e-flex e-con e-child nlh-services-row-one"
-            data-id="5fd5c14"
-            data-element_type="container"
-          >
-            {/* Left Intro Box */}
-            <div
-              className="elementor-element elementor-element-2f718e4 e-con-full e-flex e-con e-child nlh-services-intro"
-              data-id="2f718e4"
-              data-element_type="container"
-            >
-              <div
-                className="elementor-element elementor-element-0eb876f elementor-widget elementor-widget-button"
-                data-id="0eb876f"
-                data-element_type="widget"
-                data-widget_type="button.default"
+      <div className="nlh-popsvc-dots" aria-hidden="true" />
+
+      <div className="nlh-popsvc-container">
+        {/* Centered Premium Header */}
+        <div className="nlh-popsvc-header">
+          <div className="nlh-popsvc-badge">
+            <span className="nlh-popsvc-badge-dot" aria-hidden="true" />
+            <span>{data.badge}</span>
+          </div>
+
+          <h2 className="nlh-popsvc-title">{data.heading}</h2>
+
+          <div className="nlh-popsvc-bars" aria-hidden="true">
+            <span className="nlh-popsvc-bar-primary" />
+            <span className="nlh-popsvc-bar-secondary" />
+          </div>
+
+          <p className="nlh-popsvc-intro">{data.intro}</p>
+
+          {/* Upfront Pricing Guarantee Strip */}
+          <div className="nlh-popsvc-guarantees">
+            <span className="nlh-popsvc-guar-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Zero Material Markups
+            </span>
+            <span className="nlh-popsvc-guar-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              $125 1-Hr Visit Minimum
+            </span>
+            <span className="nlh-popsvc-guar-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Pay When Work Is Complete
+            </span>
+          </div>
+        </div>
+
+        {/* 4-Column Flat-Rate Service Cards Grid (2 Rows Initial + Show More) */}
+        <div className="nlh-popsvc-grid">
+          {visibleItems.map((svc) => (
+            <article key={svc.id} className="nlh-popsvc-card">
+              <Link
+                href={svc.href || `/quote/?service=${svc.id}`}
+                className="nlh-popsvc-media"
               >
-                <div className="elementor-widget-container">
-                  <div className="nlh-services-badge">
-                    <span className="nlh-services-badge-dot" aria-hidden="true" />
-                    <span>Our Core Services</span>
+                <img
+                  src={svc.image}
+                  alt={`${svc.name} in Bradley, IL — starting at ${svc.startingPrice}`}
+                  loading="lazy"
+                  className="nlh-popsvc-img"
+                />
+                <div className="nlh-popsvc-media-grad" aria-hidden="true" />
+
+                <span className="nlh-popsvc-cat">{svc.category}</span>
+
+                {svc.estimatedTime && (
+                  <span className="nlh-popsvc-time-chip">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    {svc.estimatedTime}
+                  </span>
+                )}
+
+                <span className="nlh-popsvc-price-pill">
+                  <small>From</small>
+                  <strong>{svc.startingPrice}</strong>
+                </span>
+              </Link>
+
+              <div className="nlh-popsvc-body">
+                <h3 className="nlh-popsvc-card-title">
+                  <Link href={svc.href || `/quote/?service=${svc.id}`}>
+                    {svc.name}
+                  </Link>
+                </h3>
+                <p className="nlh-popsvc-card-desc">{svc.description}</p>
+
+                {svc.included && (
+                  <div className="nlh-popsvc-included">
+                    <span className="nlh-popsvc-inc-check" aria-hidden="true">
+                      ✓
+                    </span>
+                    <span>{svc.included}</span>
                   </div>
-                </div>
-              </div>
+                )}
 
-              <div
-                className="elementor-element elementor-element-098fd85 elementor-widget elementor-widget-heading"
-                data-id="098fd85"
-                data-element_type="widget"
-                data-widget_type="heading.default"
-              >
-                <div className="elementor-widget-container">
-                  <h2 className="elementor-heading-title elementor-size-default nlh-services-title">
-                    Complete Home Improvement &amp;{" "}
-                    <span className="nlh-services-title-accent">
-                      Handyman Services
-                    </span>
-                  </h2>
-                </div>
-              </div>
-
-              <div
-                className="elementor-element elementor-element-6cde6ad elementor-widget elementor-widget-text-editor"
-                data-id="6cde6ad"
-                data-element_type="widget"
-                data-widget_type="text-editor.default"
-              >
-                <div className="elementor-widget-container">
-                  <p className="nlh-services-desc">
-                    At <strong>The Next Level Handyman LLC</strong>, we offer a full
-                    range of home improvement solutions designed to enhance your space
-                    and simplify repairs. Whether you’re dreaming of a kitchen
-                    upgrade, a bathroom makeover, or need trusted Handyman
-                    Services in Bradley, we’re here to help with honest pricing
-                    and dependable service.
-                  </p>
-                </div>
-              </div>
-
-              <div
-                className="elementor-element elementor-element-b5cf37a elementor-widget elementor-widget-button"
-                data-id="b5cf37a"
-                data-element_type="widget"
-                data-widget_type="button.default"
-              >
-                <div className="elementor-widget-container">
+                <div className="nlh-popsvc-card-footer">
                   <Link
-                    href="/services/"
-                    className="elementor-button elementor-button-link elementor-size-sm nlh-services-btn"
+                    href={svc.href || `/quote/?service=${svc.id}`}
+                    className="nlh-popsvc-link"
                   >
-                    <span className="elementor-button-content-wrapper">
-                      <span className="elementor-button-text">
-                        View All Services
-                      </span>
-                      <span className="elementor-button-icon" aria-hidden="true">
-                        <svg viewBox="0 0 20 20" fill="currentColor">
-                          <path
-                            fillRule="evenodd"
-                            d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
-                            clipRule="evenodd"
-                          />
-                        </svg>
-                      </span>
-                    </span>
+                    <span>See Details</span>
+                    <svg
+                      width="13"
+                      height="13"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </Link>
+                  <Link
+                    href={`/quote/?service=${encodeURIComponent(svc.id)}`}
+                    className="nlh-popsvc-book-mini"
+                  >
+                    Book →
                   </Link>
                 </div>
               </div>
-            </div>
+            </article>
+          ))}
+        </div>
 
-            {/* 3 Service Cards in Row 1 */}
-            {ROW_ONE_SERVICES.map((svc) => (
-              <ServiceCard key={svc.containerId} {...svc} />
-            ))}
-          </div>
-
-          {/* Row 2: Infinite Scrolling Marquee of Service Cards */}
-          <div
-            className="elementor-element elementor-element-860e9f4 e-con-full e-flex e-con e-child nlh-services-row-two"
-            data-id="860e9f4"
-            data-element_type="container"
-          >
-            <div
-              className="nlh-services-marquee-viewport"
-              tabIndex={0}
-              aria-label="Additional Home Improvement Services Carousel"
+        {/* Show More / Show Less Toggle Button */}
+        {hiddenCount > 0 && (
+          <div className="nlh-popsvc-more-wrap">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="nlh-popsvc-more-btn"
+              aria-expanded={showAll}
             >
-              <div className="nlh-services-marquee-track">
-                {/* First set of cards */}
-                {[...ROW_TWO_SERVICES, ...ROW_TWO_SERVICES].map((svc, idx) => (
-                  <ServiceCard
-                    key={`set1-${svc.containerId}-${idx}`}
-                    {...svc}
-                  />
-                ))}
+              <span>
+                {showAll
+                  ? "Show Less"
+                  : `Show More (+${hiddenCount} More Services)`}
+              </span>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className={showAll ? "is-rotated" : ""}
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+          </div>
+        )}
 
-                {/* Duplicated set for seamless infinite loop */}
-                {[...ROW_TWO_SERVICES, ...ROW_TWO_SERVICES].map((svc, idx) => (
-                  <ServiceCard
-                    key={`set2-${svc.containerId}-${idx}`}
-                    {...svc}
-                    isAriaHidden={true}
-                  />
-                ))}
-              </div>
-            </div>
+        {/* Premium Midnight-Navy Bottom Conversion Banner */}
+        <div className="nlh-popsvc-bottom-bar">
+          <div className="nlh-popsvc-bottom-glow" aria-hidden="true" />
+          <div className="nlh-popsvc-bottom-text">
+            <span className="nlh-popsvc-bottom-eyebrow">
+              Custom Projects &amp; Multi-Job Discounts
+            </span>
+            <strong>{data.bottomNote}</strong>
+            <span>
+              Combine multiple tasks in one visit with our Instant Price
+              Calculator or book your opening directly online.
+            </span>
+          </div>
+          <div className="nlh-popsvc-bottom-actions">
+            <Link href="/quote/" className="nlh-popsvc-btn-orange">
+              <span>Instant Price Calculator</span>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </Link>
+            <Link href="/free-estimate/" className="nlh-popsvc-btn-outline">
+              Request Estimate
+            </Link>
+            <a
+              href={bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nlh-popsvc-btn-dark"
+            >
+              Book Online Now
+            </a>
           </div>
         </div>
       </div>

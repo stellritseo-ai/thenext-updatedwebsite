@@ -1,13 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
+import { usePathname } from "next/navigation";
 import siteData from "@/data/siteData.json";
 
 export default function ChatyWidget() {
+  const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
   const { chaty } = siteData;
 
-  if (!chaty.active) return null;
+  if (!chaty.active || pathname.startsWith("/admin")) return null;
 
   return (
     <div className="chaty-widget-root" aria-label="Quick Contact">

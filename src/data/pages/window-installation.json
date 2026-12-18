@@ -6,7 +6,7 @@
       "flex_direction": "column",
       "background_background": "classic",
       "background_image": {
-        "url": "/images/broad.jpg",
+        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376645/nextlevelhandy/images/broad__jpg.jpg",
         "id": 644,
         "size": "",
         "alt": "",
@@ -267,7 +267,7 @@
                         "isLinked": true
                       },
                       "link": {
-                        "url": "tel:(708) 551-8296",
+                        "url": "tel:+18154012059",
                         "is_external": "",
                         "nofollow": "",
                         "custom_attributes": ""
@@ -308,7 +308,7 @@
                     "settings": {
                       "image": {
                         "id": 825,
-                        "url": "/images/win.jpg",
+                        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376657/nextlevelhandy/images/win__jpg.jpg",
                         "alt": "",
                         "source": "library",
                         "size": ""
@@ -567,19 +567,19 @@
               "gallery": [
                 {
                   "id": 833,
-                  "url": "/images/win1.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376658/nextlevelhandy/images/win1__jpg.jpg"
                 },
                 {
                   "id": 834,
-                  "url": "/images/win2.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376658/nextlevelhandy/images/win2__jpg.jpg"
                 },
                 {
                   "id": 835,
-                  "url": "/images/win3.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376658/nextlevelhandy/images/win3__jpg.jpg"
                 },
                 {
                   "id": 836,
-                  "url": "/images/win4.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376658/nextlevelhandy/images/win4__jpg.jpg"
                 }
               ],
               "galleries": [
@@ -794,7 +794,7 @@
                 "id": "58bfb19",
                 "elType": "widget",
                 "settings": {
-                  "editor": "<p>We install and replace windows for homeowners and businesses throughout our\u00a0<strong>20-mile service radius from Bradley, IL</strong>, including:<br /><strong>Bradley, Bourbonnais, Kankakee, Manteno, Momence, Herscher, Grant Park, Aroma Park, Bonfield, Chebanse</strong>, and all surrounding Northern Illinois communities.</p>",
+                  "editor": "<p>We install and replace windows for homeowners and businesses throughout our\u00a0<strong>30-mile service radius from Bradley, IL (including nearby towns in Iroquois and Will County)</strong>, including:<br /><strong>Bradley, Bourbonnais, Kankakee, Manteno, Momence, Herscher, Grant Park, Aroma Park, Bonfield, Chebanse</strong>, and all surrounding Northern Illinois communities.</p>",
                   "typography_typography": "custom",
                   "typography_font_family": "Inter",
                   "typography_font_size": {
@@ -910,7 +910,7 @@
                 "id": "c19f14c",
                 "elType": "widget",
                 "settings": {
-                  "editor": "<p class=\"ds-markdown-paragraph\">Ready to see the difference quality windows can make? Contact Ken Farris for a consultation.</p><p class=\"ds-markdown-paragraph\"><strong>\ud83d\udcde Call for a Free, No-Obligation Quote: <a href=\"tel:(708) 551-8296\">(708) 551-8296</a></strong><br /><strong>\ud83d\udce7 Email:\u00a0<a href=\"mailto:thenextlevelhandymanllc@gmail.com\">thenextlevelhandymanllc@gmail.com</a></strong><br /><strong>\ud83d\udd58 Hours: Monday - Saturday, 8:00 AM - 4:00 PM</strong><br /><strong>\ud83d\udccd Expert Window Installation for the Bradley Region</strong></p><p class=\"ds-markdown-paragraph\"><em><strong>Licensed &amp; Insured Window Installer \u2022 BBB Accredited \u2022 Quality Materials \u2022 Free Measurements &amp; Estimates</strong></em></p>",
+                  "editor": "<p class=\"ds-markdown-paragraph\">Ready to see the difference quality windows can make? Contact Ken Farris for a consultation.</p><p class=\"ds-markdown-paragraph\"><strong>\ud83d\udcde Call for a Free, No-Obligation Quote: <a href=\"tel:+18154012059\">(815) 401-2059</a></strong><br /><strong>\ud83d\udce7 Email:\u00a0<a href=\"mailto:thenextlevelhandymanllc@gmail.com\">thenextlevelhandymanllc@gmail.com</a></strong><br /><strong>\ud83d\udd58 Hours: Monday–Friday: 9 AM–5 PM | Saturday–Sunday: Closed</strong><br /><strong>\ud83d\udccd Expert Window Installation for the Bradley Region</strong></p><p class=\"ds-markdown-paragraph\"><em><strong>Licensed &amp; Insured Window Installer \u2022 BBB Accredited \u2022 Quality Materials \u2022 Free Measurements &amp; Estimates</strong></em></p>",
                   "typography_typography": "custom",
                   "typography_font_family": "Inter",
                   "typography_font_size": {

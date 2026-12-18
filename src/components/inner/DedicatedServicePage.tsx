@@ -3,40 +3,31 @@ import Link from "next/link";
 import GalleryWithLightbox from "@/components/GalleryWithLightbox";
 import ProcessSection from "@/components/home/ProcessSection";
 import CtaSection from "@/components/home/CtaSection";
+import { getCmsContent } from "@/lib/cms";
 import PageHeader from "./PageHeader";
 import { extractPageContent, PageContentNode } from "./extractPageContent";
 
 const ALL_SERVICE_LINKS = [
   { label: "Handyman Services", href: "/handyman/", slug: "handyman" },
   {
-    label: "General Contractor",
-    href: "/general-contractor/",
-    slug: "general-contractor",
-  },
-  {
-    label: "Drywall Contractors",
+    label: "Drywall Patch & Repair",
     href: "/drywall-contractors/",
     slug: "drywall-contractors",
   },
   {
-    label: "Bathroom Remodel",
-    href: "/bathroom-remodel/",
-    slug: "bathroom-remodel",
-  },
-  {
-    label: "Window Installation",
+    label: "Doors & Windows",
     href: "/window-installation/",
     slug: "window-installation",
   },
   {
-    label: "Kitchen Remodel",
-    href: "/kitchen-remodel/",
-    slug: "kitchen-remodel",
+    label: "Instant Price Calculator",
+    href: "/quote/",
+    slug: "quote",
   },
   {
-    label: "Floor Installation",
-    href: "/floor-installation/",
-    slug: "floor-installation",
+    label: "All Upfront Prices",
+    href: "/services/",
+    slug: "services",
   },
 ];
 
@@ -46,9 +37,11 @@ const QUICK_TOWNS = [
   "Kankakee",
   "Manteno",
   "Momence",
-  "Herscher",
-  "Grant Park",
-  "Aroma Park",
+  "Peotone",
+  "Beecher",
+  "Monee",
+  "Clifton",
+  "Watseka",
 ];
 
 interface ParsedBlockItem {
@@ -110,7 +103,7 @@ function isClosingBlock(heading?: string, html?: string): boolean {
   );
 }
 
-export default function DedicatedServicePage({
+export default async function DedicatedServicePage({
   slug,
   pageTitle,
   elements,
@@ -121,7 +114,13 @@ export default function DedicatedServicePage({
   elements: PageContentNode[];
   isArticle?: boolean;
 }) {
-  const data = extractPageContent(elements, pageTitle);
+  const cms = await getCmsContent();
+  const { phoneDisplay, phoneHref, email } = cms.business;
+  const data = extractPageContent(elements, pageTitle, {
+    phoneDisplay,
+    phoneHref,
+    email,
+  });
   const introBlock = data.blocks[0];
   const detailBlocks = data.blocks.slice(1);
 
@@ -204,7 +203,7 @@ export default function DedicatedServicePage({
                       <polyline points="12 5 19 12 12 19" />
                     </svg>
                   </Link>
-                  <a href="tel:(815) 401-2059" className="nlh-dp-btn-outline">
+                  <a href={phoneHref} className="nlh-dp-btn-outline">
                     <svg
                       width="15"
                       height="15"
@@ -218,7 +217,7 @@ export default function DedicatedServicePage({
                     >
                       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                     </svg>
-                    <span>Call (815) 401-2059</span>
+                    <span>Call {phoneDisplay}</span>
                   </a>
                 </div>
 
@@ -248,7 +247,7 @@ export default function DedicatedServicePage({
                     />
                     <div className="nlh-dp-photo-chip">
                       <span className="nlh-dp-chip-dot" aria-hidden="true" />
-                      <span>Bradley &amp; 20-Mile Radius</span>
+                      <span>Bradley &amp; 30-Mile Radius</span>
                     </div>
                     <div className="nlh-dp-photo-glass">
                       <span className="nlh-dp-glass-eyebrow">
@@ -357,10 +356,10 @@ export default function DedicatedServicePage({
                             </svg>
                           </Link>
                           <a
-                            href="tel:(815) 401-2059"
+                            href={phoneHref}
                             className="nlh-dp-btn-glass"
                           >
-                            Call Ken: (815) 401-2059
+                            Call Ken: {phoneDisplay}
                           </a>
                         </div>
                       </div>
@@ -491,7 +490,7 @@ export default function DedicatedServicePage({
                     </Link>
 
                     <a
-                      href="tel:(815) 401-2059"
+                      href={phoneHref}
                       className="nlh-dp-btn-glass is-full"
                     >
                       <svg
@@ -507,7 +506,7 @@ export default function DedicatedServicePage({
                       >
                         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                       </svg>
-                      <span>Call (815) 401-2059</span>
+                      <span>Call {phoneDisplay}</span>
                     </a>
 
                     <Link
@@ -551,7 +550,7 @@ export default function DedicatedServicePage({
                         <circle cx="12" cy="12" r="10" />
                         <polyline points="12 6 12 12 16 14" />
                       </svg>
-                      <span>Mon – Sat · 8:00 AM – 4:00 PM</span>
+                      <span>Mon–Fri: 9 AM–5 PM · Sat–Sun: Closed</span>
                     </div>
                     <div className="nlh-dp-side-trust-row">
                       <svg
@@ -623,11 +622,11 @@ export default function DedicatedServicePage({
               {/* Service Coverage Card */}
               <div className="nlh-dp-side-card">
                 <h4 className="nlh-dp-side-card-title">
-                  20-Mile Service Radius
+                  30-Mile Service Radius
                 </h4>
                 <p className="nlh-dp-side-area-sub">
-                  Proudly serving homeowners &amp; businesses across Kankakee
-                  County:
+                  Proudly serving Kankakee County plus nearby towns in Iroquois
+                  &amp; Will County:
                 </p>
                 <div className="nlh-dp-side-towns">
                   {QUICK_TOWNS.map((t) => (

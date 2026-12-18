@@ -43,6 +43,7 @@ const BLOCKED_ROBOTS = [
 
 export default function robots(): MetadataRoute.Robots {
   return {
+    sitemap: "https://thenextlevelhandymanllc.com/sitemap.xml",
     rules: [
       ...BLOCKED_ROBOTS.map((userAgent) => ({
         userAgent,
@@ -51,12 +52,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: ["Googlebot", "Bingbot", "Applebot", "DuckDuckBot"],
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/admin/"],
       },
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/_next/"],
+        disallow: ["/api/", "/admin/", "/_next/"],
       },
     ],
   };

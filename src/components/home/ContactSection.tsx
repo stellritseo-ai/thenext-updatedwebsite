@@ -1,8 +1,11 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import ContactEstimateForm, {
   ElementorFormField,
 } from "@/components/ContactEstimateForm";
+import { useSiteContact } from "@/components/SiteContactProvider";
 
 const CONTACT_BULLETS = [
   "Serving Bradley, IL & Surrounding Communities",
@@ -57,6 +60,7 @@ const HOME_CONTACT_FIELDS: ElementorFormField[] = [
 ];
 
 export default function ContactSection() {
+  const { phoneDisplay, phoneHref, email, emailHref } = useSiteContact();
   return (
     <section
       id="get-in-touch"
@@ -113,7 +117,7 @@ export default function ContactSection() {
               <ul className="nlh-con2-contact-list" role="list">
                 <li>
                   <a
-                    href="tel:(815) 401-2059"
+                    href={phoneHref}
                     className="nlh-con2-contact-row is-link"
                   >
                     <span
@@ -138,7 +142,7 @@ export default function ContactSection() {
                         Call or Text Ken
                       </span>
                       <span className="nlh-con2-contact-val is-phone">
-                        (815) 401-2059
+                        {phoneDisplay}
                       </span>
                     </span>
                   </a>
@@ -146,7 +150,7 @@ export default function ContactSection() {
 
                 <li>
                   <a
-                    href="mailto:thenextlevelhandymanllc@gmail.com"
+                    href={emailHref}
                     className="nlh-con2-contact-row is-link"
                   >
                     <span className="nlh-con2-icon-pod" aria-hidden="true">
@@ -167,7 +171,7 @@ export default function ContactSection() {
                     <span className="nlh-con2-contact-meta">
                       <span className="nlh-con2-contact-label">Email Us</span>
                       <span className="nlh-con2-contact-val is-email">
-                        thenextlevelhandymanllc@gmail.com
+                        {email}
                       </span>
                     </span>
                   </a>
@@ -195,7 +199,7 @@ export default function ContactSection() {
                         Service Area
                       </span>
                       <span className="nlh-con2-contact-val">
-                        Bradley, IL &amp; 20-Mile Radius
+                        Bradley, IL &amp; 30-Mile Radius (Kankakee, Iroquois &amp; Will Co.)
                       </span>
                     </span>
                   </div>
@@ -223,7 +227,7 @@ export default function ContactSection() {
                         Working Hours
                       </span>
                       <span className="nlh-con2-contact-val">
-                        Mon – Sat · 8:00 AM – 4:00 PM
+                        Mon–Fri: 9 AM–5 PM · Sat–Sun: Closed
                       </span>
                     </span>
                   </div>

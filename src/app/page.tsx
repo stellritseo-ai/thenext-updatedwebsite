@@ -1,4 +1,5 @@
 import React from "react";
+import { getCmsContent } from "@/lib/cms";
 import {
   HeroSection,
   WelcomeSection,
@@ -13,19 +14,29 @@ import {
   ContactSection,
 } from "@/components/home";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const cms = await getCmsContent();
+
   return (
     <div className="elementor elementor-15 nlh-home-root">
-      <HeroSection />
+      <HeroSection hero={cms.hero} business={cms.business} />
       <WelcomeSection />
-      <ServicesSection />
-      <ProcessSection />
+      <ServicesSection
+        data={cms.popularServices}
+        bookingUrl={cms.business.bookingUrl}
+      />
+      <ProcessSection data={cms.howItWorks} />
       <RecentProjectSection />
-      <WhyChooseUsSection />
-      <CtaSection />
-      <ReviewsSection />
-      <ServiceAreasSection />
-      <FaqsSection />
+      <WhyChooseUsSection
+        data={cms.whyChooseUs}
+        bookingUrl={cms.business.bookingUrl}
+      />
+      <ReviewsSection googleReviewsUrl={cms.business.googleReviewsUrl} />
+      <ServiceAreasSection data={cms.serviceArea} business={cms.business} />
+      <FaqsSection data={cms.faqs} business={cms.business} />
+      <CtaSection data={cms.closingCta} business={cms.business} />
       <ContactSection />
     </div>
   );

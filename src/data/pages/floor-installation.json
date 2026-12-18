@@ -6,7 +6,7 @@
       "flex_direction": "column",
       "background_background": "classic",
       "background_image": {
-        "url": "/images/broad.jpg",
+        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376645/nextlevelhandy/images/broad__jpg.jpg",
         "id": 644,
         "size": "",
         "alt": "",
@@ -269,7 +269,7 @@
                         "isLinked": true
                       },
                       "link": {
-                        "url": "tel:(708) 551-8296",
+                        "url": "tel:+18154012059",
                         "is_external": "",
                         "nofollow": "",
                         "custom_attributes": ""
@@ -310,7 +310,7 @@
                     "settings": {
                       "image": {
                         "id": 882,
-                        "url": "/images/floor.jpg",
+                        "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376647/nextlevelhandy/images/floor__jpg.jpg",
                         "alt": "",
                         "source": "library",
                         "size": ""
@@ -585,19 +585,19 @@
               "gallery": [
                 {
                   "id": 897,
-                  "url": "/images/floor1.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376647/nextlevelhandy/images/floor1__jpg.jpg"
                 },
                 {
                   "id": 899,
-                  "url": "/images/floor2.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376648/nextlevelhandy/images/floor2__jpg.jpg"
                 },
                 {
                   "id": 900,
-                  "url": "/images/floor3.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376648/nextlevelhandy/images/floor3__jpg.jpg"
                 },
                 {
                   "id": 901,
-                  "url": "/images/floor4.jpg"
+                  "url": "https://res.cloudinary.com/ifarew1o/image/upload/f_auto,q_auto/v1797376648/nextlevelhandy/images/floor4__jpg.jpg"
                 }
               ],
               "galleries": [
@@ -724,7 +724,7 @@
             "id": "10e5db0",
             "elType": "widget",
             "settings": {
-              "editor": "<p class=\"ds-markdown-paragraph\">We install beautiful, durable floors for homeowners and businesses throughout our\u00a0<strong>20-mile service radius from Bradley, IL</strong>, including:<br /><strong>Bradley, Bourbonnais, Kankakee, Manteno, Momence, Herscher, Grant Park, Aroma Park, Bonfield, Chebanse, St. Anne</strong>, and all surrounding Northern Illinois communities.</p><hr />",
+              "editor": "<p class=\"ds-markdown-paragraph\">We install beautiful, durable floors for homeowners and businesses throughout our\u00a0<strong>30-mile service radius from Bradley, IL (including nearby towns in Iroquois and Will County)</strong>, including:<br /><strong>Bradley, Bourbonnais, Kankakee, Manteno, Momence, Herscher, Grant Park, Aroma Park, Bonfield, Chebanse, St. Anne</strong>, and all surrounding Northern Illinois communities.</p><hr />",
               "typography_typography": "custom",
               "typography_font_family": "Inter",
               "typography_font_size": {
@@ -840,7 +840,7 @@
             "id": "ebf991c",
             "elType": "widget",
             "settings": {
-              "editor": "<p class=\"ds-markdown-paragraph\">Ready to transform your space from the ground up? Contact Ken Farris for a professional consultation.</p><p class=\"ds-markdown-paragraph\"><strong>\ud83d\udcde Call for a Free, Precise Measurement &amp; Quote:<a href=\"tel:(708) 551-8296\"> (708) 551-8296</a></strong><br /><strong>\ud83d\udce7 Email:\u00a0<a href=\"mailto:thenextlevelhandymanllc@gmail.com\">thenextlevelhandymanllc@gmail.com</a></strong><br /><strong>\ud83d\udd58 Hours: Monday - Saturday, 8:00 AM - 4:00 PM</strong><br /><strong>\ud83d\udccd Expert Floor Installation for the Bradley Region</strong></p><p class=\"ds-markdown-paragraph\"><em><strong>Licensed &amp; Insured Flooring Installer \u2022 BBB Accredited \u2022 Quality Craftsmanship \u2022 Free Estimates &amp; Measurements</strong></em></p><p class=\"ds-markdown-paragraph\">\u00a0</p>",
+              "editor": "<p class=\"ds-markdown-paragraph\">Ready to transform your space from the ground up? Contact Ken Farris for a professional consultation.</p><p class=\"ds-markdown-paragraph\"><strong>\ud83d\udcde Call for a Free, Precise Measurement &amp; Quote:<a href=\"tel:+18154012059\"> (815) 401-2059</a></strong><br /><strong>\ud83d\udce7 Email:\u00a0<a href=\"mailto:thenextlevelhandymanllc@gmail.com\">thenextlevelhandymanllc@gmail.com</a></strong><br /><strong>\ud83d\udd58 Hours: Monday–Friday: 9 AM–5 PM | Saturday–Sunday: Closed</strong><br /><strong>\ud83d\udccd Expert Floor Installation for the Bradley Region</strong></p><p class=\"ds-markdown-paragraph\"><em><strong>Licensed &amp; Insured Flooring Installer \u2022 BBB Accredited \u2022 Quality Craftsmanship \u2022 Free Estimates &amp; Measurements</strong></em></p><p class=\"ds-markdown-paragraph\">\u00a0</p>",
               "typography_typography": "custom",
               "typography_font_family": "Inter",
               "typography_font_size": {
